@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;700&family=Noto+Serif+Bengali:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <style>
 :root, :root[data-theme="light"]{
   --bg:#f6fdf7; --bg2:#e8f8ec; --surface:#ffffff; --surface2:#eaf7ee;
@@ -342,6 +344,20 @@ footer{border-top:1px solid var(--line); padding:36px 0 44px; background:var(--b
 .add-task{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
 .add-task input[type=text]{flex:1 1 220px; background:var(--bg); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 12px; font-size:16px}
 .g-actions{position:absolute; top:8px; right:8px; display:flex; gap:6px}
+
+/* Admin dashboard */
+.admin-wrap{display:none; margin-top:22px; margin-bottom:8px}
+.admin-wrap.show{display:block}
+.admin-card{background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+.admin-card h2{margin:0; font-family:'Lora',Georgia,serif; font-size:22px}
+.admin-sub{color:var(--muted); font-size:14.5px; margin:8px 0 0}
+.admin-h{font-size:16.5px; margin:24px 0 10px}
+.admin-actions{display:flex; gap:8px; flex-wrap:wrap}
+.admin-user-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:14.5px}
+.firebase-box{background:var(--bg); border:1px dashed var(--gold); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink2); line-height:1.6}
+.firebase-box ol{margin:8px 0 0; padding-left:20px}
+.firebase-box li{margin:4px 0}
+.firebase-box code{background:var(--surface2); padding:1px 6px; border-radius:6px; font-size:13px}
 @media (max-width:900px){ .auth-area .hide-m{display:none} .user-chip .uplan{display:none} }
 
 /* Toast */
@@ -475,6 +491,42 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
         <a class="btn btn-ghost btn-sm" href="#planner">View planner</a>
         <button class="btn btn-gold btn-sm" id="dashUpgrade">See Pro plan</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD (visible only when logged in as Admin) -->
+  <div class="wrap admin-wrap" id="adminPanel">
+    <div class="admin-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <h2>Admin Dashboard</h2>
+        <span class="tag gold">ADMIN · FULL ACCESS</span>
+      </div>
+      <p class="admin-sub">Signed in as <b id="adminEmailLabel">admin@wazmedia.app</b> — every feature is unlocked for you: all 8 paper themes, watermark-free downloads, bulk ZIP packs, and full control of users, Done marks and the planner below.</p>
+      <div class="dash-stats">
+        <div class="dash-stat"><b id="aStatTotal">0</b><span>Sayings in library</span></div>
+        <div class="dash-stat"><b id="aStatUsed">0</b><span>Used — Done</span></div>
+        <div class="dash-stat"><b id="aStatFresh">0</b><span>Fresh left</span></div>
+        <div class="dash-stat"><b id="aStatGallery">0</b><span>Gallery posters</span></div>
+        <div class="dash-stat"><b id="aStatDownloads">0</b><span>Downloads</span></div>
+        <div class="dash-stat"><b id="aStatUsers">0</b><span>Registered users</span></div>
+        <div class="dash-stat"><b id="aStatPlan">0</b><span>Planner tasks done</span></div>
+        <div class="dash-stat"><b id="aStatPack">None</b><span>Current bulk pack</span></div>
+      </div>
+      <h3 class="admin-h">Registered users — plan control</h3>
+      <div id="adminUsers"></div>
+      <h3 class="admin-h">Quick actions</h3>
+      <div class="admin-actions">
+        <button class="btn btn-primary btn-sm" id="adminGenWeekly" type="button">Generate Weekly pack</button>
+        <button class="btn btn-primary btn-sm" id="adminGenMonthly" type="button">Generate Monthly pack</button>
+        <button class="btn btn-gold btn-sm" id="adminZip" type="button">Download pack ZIP</button>
+        <button class="btn btn-ghost btn-sm" id="adminClearUsed" type="button">Clear all Done marks</button>
+        <button class="btn btn-ghost btn-sm" id="adminResetPlan" type="button">Reset planner ticks</button>
+        <button class="btn btn-ghost btn-sm" id="adminClearGallery" type="button">Clear gallery</button>
+      </div>
+      <h3 class="admin-h">Used / Done sayings</h3>
+      <div id="adminUsedList"></div>
+      <h3 class="admin-h">Firebase connection</h3>
+      <div class="firebase-box" id="firebaseBox"></div>
     </div>
   </div>
 
@@ -733,7 +785,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
 
 <dialog id="aboutDlg"><h3>About us</h3><p>Waz Media is a small tool built so that mosques, madrasas, page admins and everyday Muslims can easily make beautiful posters with verified verses, hadith and duas. Every saying carries its reference, so you can check it yourself before sharing.</p><p><button class="btn btn-primary" data-close>Close</button></p></dialog>
 <dialog id="termsDlg"><h3>Terms of Service</h3><ul><li>Sayings from the library may be shared freely for religious and educational use; keeping the reference is appreciated.</li><li>Posters must not alter the meaning of a saying or use an incorrect reference.</li><li>The Pro plan period is counted from the day the payment is verified.</li></ul><p><button class="btn btn-primary" data-close>Close</button></p></dialog>
-<dialog id="privacyDlg"><h3>Privacy Policy</h3><p>On this page, your favourites list and gallery stay only in this browser session — nothing is sent to a server. Information provided at payment time is used only for verification and is never sold to third parties.</p><p><button class="btn btn-primary" data-close>Close</button></p></dialog>
+<dialog id="privacyDlg"><h3>Privacy Policy</h3><p>Your favourites, gallery and Done marks stay in this browser session. When Firebase is connected, sign-in is handled securely by Firebase Authentication and your account survives reloads; until then, accounts also last only for this session. Information provided at payment time is used only for verification and is never sold to third parties.</p><p><button class="btn btn-primary" data-close>Close</button></p></dialog>
 <dialog id="refundDlg"><h3>Refund Policy</h3><p>The Pro plan costs ৳199 per month or ৳1,990 per year. Payment is made manually via bKash. If you contact support within 7 days of activation, the full amount will be refunded to the same bKash number. If a payment goes to a wrong number, let us know with the transaction ID and we will verify and resolve it.</p><p><button class="btn btn-primary" data-close>Close</button></p></dialog>
 <dialog id="supportDlg"><h3>Contact us for the Pro plan</h3><p>Copy the details below and send them through your preferred channel (page inbox / email). We will verify and let you know the activation steps. We do not publish personal mobile numbers on the website.</p><div class="field"><textarea id="supportText" rows="4" readonly>Assalamu Alaikum, I would like to get the Waz Media Pro plan.
 Plan: Monthly (৳199)
@@ -759,6 +811,7 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
       <button class="btn btn-ghost" type="button" id="demoLoginBtn">Enter with demo account</button>
     </p>
     <p style="margin:10px 0 0"><button class="link-btn" type="button" id="forgotBtn">Forgot your password?</button></p>
+    <p id="authFbStatus" style="margin:12px 0 0;font-size:13px;color:var(--muted)"></p>
     <div id="resetBox" style="display:none">
       <div class="field"><label for="resetPass">New password (for an account created in this browser)</label><input type="password" id="resetPass" placeholder="At least 6 characters"></div>
       <button class="btn btn-gold btn-sm" type="button" id="resetBtn">Change password &amp; log in</button>
@@ -850,6 +903,33 @@ var favs = {}, gallery = [], doneTasks = {};
 var usedItems = {}; /* id -> {count, lastRef, when} — marks a saying as Done so it is not reused */
 var hideUsed = false;
 var usersDB = [], currentUser = null, downloadCount = 0;
+
+/* ============================================================
+   FIREBASE CONFIG — the real config for the "waz-media-6d6c6"
+   project (console.firebase.google.com → Project settings →
+   Your apps → Web app (</>) → firebaseConfig).
+   Email/Password sign-in is enabled in that project, so login /
+   sign-up / admin sign-in run on Firebase Auth and survive
+   reloads. If Firebase ever fails to load, the site falls back
+   to session-only login automatically.
+   ============================================================ */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCbAGJGIsfSvjGc3izUQnRpZZXCuE0J3EY",
+  authDomain: "waz-media-6d6c6.firebaseapp.com",
+  projectId: "waz-media-6d6c6",
+  storageBucket: "waz-media-6d6c6.firebasestorage.app",
+  messagingSenderId: "249154642944",
+  appId: "1:249154642944:web:23d383bc6f00f4818524e5",
+  measurementId: "G-DRJW7688JX"
+};
+/* Admin account — full dashboard access, Pro unlocked.
+   The admin password is NEVER stored in this page. Create the admin
+   user in Firebase Console → Authentication → Users with this email
+   and a password you choose there; signing in with that email through
+   Firebase Auth is what unlocks the Admin Dashboard. */
+var ADMIN_EMAIL = "admin@wazmedia.app";
+var firebaseReady = false, fbAuth = null;
+function isAdminUser(u){ return !!u && (u.role==="admin" || (u.email||"").toLowerCase()===ADMIN_EMAIL); }
 var state = {cat:"all", topic:"all", query:"", shown:6, theme:0, ratio:"r11", size:100, item:ITEMS[0], billing:"monthly"};
 function isUsed(id){ return !!usedItems[id]; }
 function usedCount(){ var n=0; for(var k in usedItems) if(usedItems[k]) n++; return n; }
@@ -1366,12 +1446,15 @@ function setCurrentUser(u){
   document.getElementById("signupBtn").style.display = u ? "none" : "";
   chip.classList.toggle("show", !!u);
   if(u){
+    if(isAdminUser(u)){ u.plan="pro"; u.role="admin"; }
     document.getElementById("userAvatar").textContent = (u.name||"?").trim().charAt(0).toUpperCase();
     document.getElementById("userName").textContent = u.name;
-    document.getElementById("userPlan").textContent = u.plan==="pro" ? "Pro Plan" : "Free Plan";
+    document.getElementById("userPlan").textContent = u.role==="admin" ? "Admin · Pro" : (u.plan==="pro" ? "Pro Plan" : "Free Plan");
     document.getElementById("dashName").textContent = u.name;
-    document.getElementById("dashPlan").textContent = u.plan==="pro" ? "Pro Plan" : "Free Plan";
+    document.getElementById("dashPlan").textContent = u.role==="admin" ? "Admin · Pro Plan — Full Access" : (u.plan==="pro" ? "Pro Plan" : "Free Plan");
   }
+  var ap=document.getElementById("adminPanel");
+  if(ap) ap.classList.toggle("show", isAdminUser(u));
   document.getElementById("dashboard").classList.toggle("show", !!u);
   updateDashboard();
 }
@@ -1386,6 +1469,7 @@ function updateDashboard(){
   document.getElementById("dashGallery").textContent = bn(gallery.length);
   document.getElementById("dashDownloads").textContent = bn(downloadCount);
   document.getElementById("dashPlanDone").textContent = bn(doneN);
+  if(typeof renderAdmin==="function") renderAdmin();
 }
 document.getElementById("loginBtn").addEventListener("click", function(){ openAuth("login"); });
 document.getElementById("signupBtn").addEventListener("click", function(){ openAuth("register"); });
@@ -1396,6 +1480,12 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
   var email=document.getElementById("loginEmail").value, pass=document.getElementById("loginPass").value;
   if(!validEmail(email)){ authErr("Please enter a valid email address."); return; }
+  if(firebaseReady && fbAuth){
+    fbAuth.signInWithEmailAndPassword(email.trim().toLowerCase(), pass).then(function(){
+      document.getElementById("authDlg").close(); toast("Welcome — you are logged in");
+    }).catch(function(err){ authErr(fbErrMsg(err)); });
+    return;
+  }
   var u=findUser(email);
   if(!u){ authErr("No account was found with this email. Create an account from 'New account' first, or enter with the demo account."); return; }
   if(u.pass!==pass){ authErr("Password did not match. Try again, or use 'Forgot your password?'."); return; }
@@ -1408,16 +1498,38 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
   if(!validEmail(email)){ authErr("Please enter a valid email address."); return; }
   if(p1.length<6){ authErr("Password must be at least 6 characters."); return; }
   if(p1!==p2){ authErr("The two passwords did not match."); return; }
+  if(firebaseReady && fbAuth){
+    fbAuth.createUserWithEmailAndPassword(email.toLowerCase(), p1).then(function(cred){
+      if(cred.user && cred.user.updateProfile) cred.user.updateProfile({displayName:name}).catch(function(){});
+      var adm = email.toLowerCase()===ADMIN_EMAIL;
+      var fu={name:name, email:email.toLowerCase(), pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", _fb:true};
+      if(!findUser(fu.email)) usersDB.push(fu);
+      setCurrentUser(fu); document.getElementById("authDlg").close(); toast("Account created in Firebase — welcome, "+name);
+    }).catch(function(err){ authErr(fbErrMsg(err)); });
+    return;
+  }
   if(findUser(email)){ authErr("An account with this email already exists. Please log in."); return; }
   var u={name:name, email:email.toLowerCase(), pass:p1, plan:"free"};
   usersDB.push(u); setCurrentUser(u); document.getElementById("authDlg").close(); toast("Account created — welcome, "+name);
 });
 document.getElementById("demoLoginBtn").addEventListener("click", function(){
+  if(firebaseReady && fbAuth){
+    fbAuth.signInAnonymously().then(function(){ document.getElementById("authDlg").close(); toast("Logged in with the demo account"); }).catch(function(err){ authErr(fbErrMsg(err)); });
+    return;
+  }
   var u=findUser("demo@wazmedia.local");
   if(!u){ u={name:"Demo User", email:"demo@wazmedia.local", pass:"demo123", plan:"free"}; usersDB.push(u); }
   setCurrentUser(u); document.getElementById("authDlg").close(); toast("Logged in with the demo account");
 });
-document.getElementById("forgotBtn").addEventListener("click", function(){ document.getElementById("resetBox").style.display=""; clearAuthMsg(); });
+document.getElementById("forgotBtn").addEventListener("click", function(){
+  if(firebaseReady && fbAuth){
+    var em=document.getElementById("loginEmail").value.trim();
+    if(!validEmail(em)){ authErr("Enter your account email above first — Firebase will email you a password-reset link."); return; }
+    fbAuth.sendPasswordResetEmail(em).then(function(){ authOk("Password reset email sent by Firebase — check your inbox."); }).catch(function(err){ authErr(fbErrMsg(err)); });
+    return;
+  }
+  document.getElementById("resetBox").style.display=""; clearAuthMsg();
+});
 document.getElementById("resetBtn").addEventListener("click", function(){
   var email=document.getElementById("loginEmail").value, np=document.getElementById("resetPass").value;
   var u=findUser(email||"");
@@ -1425,7 +1537,7 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   if(np.length<6){ authErr("New password must be at least 6 characters."); return; }
   u.pass=np; setCurrentUser(u); document.getElementById("authDlg").close(); toast("Password changed and you are logged in");
 });
-document.getElementById("logoutBtn").addEventListener("click", function(){ setCurrentUser(null); toast("Logged out — see you again"); });
+document.getElementById("logoutBtn").addEventListener("click", function(){ if(firebaseReady && fbAuth){ fbAuth.signOut().catch(function(){}); } setCurrentUser(null); toast("Logged out — see you again"); });
 document.getElementById("dashUpgrade").addEventListener("click", function(){ document.getElementById("pricing").scrollIntoView({behavior:"smooth"}); });
 
 /* Planner: custom task + dashboard sync */
@@ -1975,10 +2087,169 @@ function renderDashboardSchedule(){
   if(seg) seg.addEventListener("click", function(){ setTimeout(function(){ if(dashSize) dashSize.value=bulk.mode; updateBulkEndLabel(); renderDashboardSchedule(); }, 50); });
 })();
 
+/* ---------- Firebase Auth wiring ---------- */
+function fbErrMsg(err){
+  var c = err && err.code ? err.code : "";
+  if(c==="auth/user-not-found") return "No Firebase account with this email. Create one from 'New account' first.";
+  if(c==="auth/wrong-password" || c==="auth/invalid-credential") return "Password did not match. Try again, or use 'Forgot your password?'.";
+  if(c==="auth/email-already-in-use") return "An account with this email already exists in Firebase. Please log in.";
+  if(c==="auth/weak-password") return "Password is too weak — use at least 6 characters.";
+  if(c==="auth/network-request-failed") return "Network problem — check your connection and try again.";
+  if(c==="auth/operation-not-allowed") return "Email/Password sign-in is not enabled in your Firebase project yet. Enable it in Firebase Console → Authentication → Sign-in method.";
+  return "Firebase error: " + (err && err.message ? err.message : (c || "unknown"));
+}
+function initFirebase(){
+  var statusEl = document.getElementById("authFbStatus");
+  try{
+    var cfgOk = window.firebase && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf("YOUR_")!==0 && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.projectId.indexOf("YOUR_")!==0;
+    if(cfgOk){
+      firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      try{ fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
+      firebaseReady = true;
+      fbAuth.onAuthStateChanged(function(fbUser){
+        if(fbUser){
+          if(!fbUser.email){ setCurrentUser({name:"Demo User", email:"", pass:"", plan:"free", role:"user", _fb:true}); return; }
+          var email = fbUser.email.toLowerCase();
+          var adm = email===ADMIN_EMAIL;
+          var u = findUser(email);
+          if(!u){ u={name:fbUser.displayName || (adm ? "Site Admin" : "User"), email:email, pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", _fb:true}; usersDB.push(u); }
+          if(adm){ u.plan="pro"; u.role="admin"; }
+          u._fb = true;
+          setCurrentUser(u);
+        } else if(currentUser && currentUser._fb){
+          setCurrentUser(null);
+        }
+      });
+      if(statusEl) statusEl.textContent = "Firebase connected — accounts now survive reloads.";
+    } else {
+      if(statusEl) statusEl.textContent = "Firebase is not configured yet — accounts last for this session only. The Admin Dashboard has the 5 setup steps to switch on permanent login.";
+    }
+  }catch(e){
+    firebaseReady = false;
+    if(statusEl) statusEl.textContent = "Firebase could not start — session login is active instead.";
+  }
+}
+
+/* ---------- Admin Dashboard ---------- */
+function renderAdmin(){
+  var panel = document.getElementById("adminPanel");
+  if(!panel) return;
+  var admin = isAdminUser(currentUser);
+  panel.classList.toggle("show", admin);
+  if(!admin) return;
+  var set = function(id, v){ var el=document.getElementById(id); if(el) el.textContent = v; };
+  set("adminEmailLabel", currentUser.email || ADMIN_EMAIL);
+  set("aStatTotal", bn(ITEMS.length));
+  set("aStatUsed", bn(usedCount()));
+  set("aStatFresh", bn(ITEMS.length - usedCount()));
+  set("aStatGallery", bn(gallery.length));
+  set("aStatDownloads", bn(downloadCount));
+  set("aStatUsers", bn(usersDB.length));
+  var pd=0, pt=0;
+  PLAN.forEach(function(d){ pt += d.tasks.length; });
+  for(var k in doneTasks) if(doneTasks[k]) pd++;
+  set("aStatPlan", bn(pd) + " / " + bn(pt));
+  set("aStatPack", (typeof bulk!=="undefined" && bulk.entries && bulk.entries.length) ? (bn(bulk.entries.length) + " posters" + (bulk.booked ? " · Booked" : "")) : "None");
+  /* Users list with plan control */
+  var uw = document.getElementById("adminUsers");
+  if(uw){
+    uw.innerHTML = "";
+    usersDB.forEach(function(usr){
+      var row = document.createElement("div"); row.className = "admin-user-row";
+      var info = document.createElement("div"); info.style.cssText = "flex:1 1 200px;min-width:0";
+      var nm = document.createElement("b"); nm.textContent = usr.name || "User";
+      var em = document.createElement("span"); em.style.cssText = "color:var(--muted);font-size:13.5px"; em.textContent = " " + (usr.email || "");
+      info.appendChild(nm); info.appendChild(em); row.appendChild(info);
+      var badge = document.createElement("span"); badge.className = "tag" + (usr.role==="admin" ? " gold" : "");
+      badge.textContent = usr.role==="admin" ? "Admin · Pro" : (usr.plan==="pro" ? "Pro" : "Free");
+      row.appendChild(badge);
+      if(usr.role!=="admin"){
+        var tp = document.createElement("button"); tp.className = "btn btn-ghost btn-sm";
+        tp.textContent = usr.plan==="pro" ? "Make Free" : "Make Pro";
+        tp.addEventListener("click", function(){
+          usr.plan = usr.plan==="pro" ? "free" : "pro";
+          if(currentUser===usr) setCurrentUser(usr);
+          renderAdmin(); toast(usr.name + " is now on the " + usr.plan + " plan");
+        });
+        row.appendChild(tp);
+        var rm = document.createElement("button"); rm.className = "btn btn-ghost btn-sm"; rm.textContent = "Remove";
+        rm.addEventListener("click", function(){
+          var ix = usersDB.indexOf(usr); if(ix>-1) usersDB.splice(ix,1);
+          if(currentUser===usr) setCurrentUser(null);
+          renderAdmin(); toast("User removed");
+        });
+        row.appendChild(rm);
+      }
+      uw.appendChild(row);
+    });
+    if(firebaseReady){
+      var note = document.createElement("p"); note.style.cssText = "font-size:13.5px;color:var(--muted);margin:6px 0 0";
+      note.textContent = "Firebase mode: the full user list lives in Firebase Console → Authentication. Users shown here are the ones seen in this session.";
+      uw.appendChild(note);
+    }
+  }
+  /* Used / Done list with per-item undo */
+  var ul = document.getElementById("adminUsedList");
+  if(ul){
+    ul.innerHTML = "";
+    var ids = [];
+    for(var key in usedItems) if(usedItems[key]) ids.push(key);
+    if(!ids.length){
+      ul.innerHTML = "<p style='color:var(--muted);font-size:14.5px;margin:0'>Nothing marked Done yet.</p>";
+    }
+    ids.forEach(function(id){
+      var it = null;
+      for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===+id) it = ITEMS[i];
+      if(!it) return;
+      var row = document.createElement("div"); row.className = "admin-user-row";
+      var info = document.createElement("div"); info.style.cssText = "flex:1 1 220px;min-width:0";
+      var b1 = document.createElement("b"); b1.textContent = CATNAME[it.cat] + " · " + it.topic;
+      var s1 = document.createElement("span"); s1.style.cssText = "color:var(--muted);font-size:13.5px";
+      s1.textContent = " " + it.ref + " · used " + bn(usedItems[id].count) + "× · " + (usedItems[id].when || "");
+      info.appendChild(b1); info.appendChild(s1); row.appendChild(info);
+      var un = document.createElement("button"); un.className = "btn btn-ghost btn-sm"; un.textContent = "Undo Done";
+      un.addEventListener("click", function(){ unmarkUsed(it.id); renderLibrary(); renderAdmin(); toast("Done mark removed — " + it.ref); });
+      row.appendChild(un);
+      ul.appendChild(row);
+    });
+  }
+  /* Firebase status / setup steps */
+  var fb = document.getElementById("firebaseBox");
+  if(fb){
+    if(firebaseReady){
+      fb.innerHTML = "<b style='color:var(--accent)'>Firebase Auth is connected.</b> Login, sign-up and the admin account are stored in your Firebase project and survive reloads. Manage every user in Firebase Console → Authentication.";
+    } else {
+      fb.innerHTML = "<b>Firebase is not connected yet</b> — right now accounts last only for this browser session. To switch on permanent Firebase login:" +
+        "<ol>" +
+        "<li>Go to <b>console.firebase.google.com</b> → <b>Add project</b> (any name, e.g. waz-media).</li>" +
+        "<li>Open <b>Build → Authentication → Get started</b> and enable <b>Email/Password</b>.</li>" +
+        "<li>Open <b>Project settings → Your apps → Web app (&lt;/&gt;)</b>, register the app and copy the <code>firebaseConfig</code> values.</li>" +
+        "<li>Paste them into <code>FIREBASE_CONFIG</code> near the top of this page's script — apiKey, authDomain, projectId, appId.</li>" +
+        "<li>In <b>Authentication → Users → Add user</b>, create the admin account with the email <code>" + ADMIN_EMAIL + "</code> and a password you choose — it stays only in Firebase, never in this page. Signing in with that email unlocks the Admin Dashboard.</li>" +
+        "</ol>Reload the page after that — login, sign-up and admin access will then survive reloads automatically.";
+    }
+  }
+}
+function adminSetPackMode(mode){
+  bulk.mode = mode;
+  var all = document.querySelectorAll("#bulkModeSeg button");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i].getAttribute("data-bmode")===mode);
+  var ds = document.getElementById("dashPackSize"); if(ds) ds.value = mode;
+  generateBulk(false);
+  document.getElementById("bulk").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("adminGenWeekly").addEventListener("click", function(){ adminSetPackMode("weekly"); });
+document.getElementById("adminGenMonthly").addEventListener("click", function(){ adminSetPackMode("monthly"); });
+document.getElementById("adminZip").addEventListener("click", function(){ document.getElementById("dashZipBtn").click(); });
+document.getElementById("adminClearUsed").addEventListener("click", function(){ document.getElementById("clearUsedBtn").click(); renderAdmin(); });
+document.getElementById("adminResetPlan").addEventListener("click", function(){ document.getElementById("planReset").click(); renderAdmin(); });
+document.getElementById("adminClearGallery").addEventListener("click", function(){ gallery = []; renderGallery(); updateDashboard(); renderAdmin(); toast("Gallery cleared"); });
+
 /* ---------- Init ---------- */
 document.getElementById("statTotal").textContent = bn(ITEMS.length) + "+";
 (function(){ var seen={}, n=0; ITEMS.forEach(function(it){ if(!seen[it.topic]){ seen[it.topic]=1; n++; } }); document.getElementById("statTopics").textContent = bn(n); })();
-renderDaily(); renderLibrary(); loadIntoStudio(ITEMS[0]); renderPlanner(); renderGallery(); setBilling("monthly"); updateBulkEndLabel(); renderDashboardSchedule();
+renderDaily(); renderLibrary(); loadIntoStudio(ITEMS[0]); renderPlanner(); renderGallery(); setBilling("monthly"); updateBulkEndLabel(); renderDashboardSchedule(); initFirebase();
 </script>
 </body>
 </html>
