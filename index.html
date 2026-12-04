@@ -434,6 +434,57 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
   .bulk-bar .btn, .bulk-bar .seg{flex:1 1 auto}
   .date-controls .btn{flex:1 1 100%}
 }
+
+/* ===== Full Quran & Hadith Books (API readers) ===== */
+.qstats{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px}
+.qstat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 16px; font-size:14.5px; color:var(--muted)}
+.qstat b{display:block; font-size:20px; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.25}
+.surah-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:12px}
+.surah-card{display:flex; align-items:center; gap:13px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 15px; cursor:pointer; color:var(--ink); transition:border-color .2s ease, box-shadow .2s ease}
+.surah-card:hover{border-color:var(--accent); box-shadow:var(--shadow)}
+.surah-num{flex:none; width:42px; height:42px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; font-weight:800; font-size:15.5px; font-variant-numeric:tabular-nums}
+.surah-main{flex:1 1 auto; min-width:0}
+.surah-main b{display:block; font-size:15.5px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.surah-main span{font-size:13px; color:var(--muted)}
+.surah-ar{flex:none; font-family:"Amiri",serif; font-size:21px; font-weight:700; color:var(--ink); direction:rtl}
+.reader{margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
+.reader-head{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:var(--surface2)}
+.reader-head h3{margin:0; font-family:"Lora",Georgia,serif; font-size:23px; line-height:1.35}
+.reader-head .rmeta{color:var(--muted); font-size:14px; margin-top:4px}
+.reader-tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center}
+.reader-body{padding:10px 22px 22px}
+.bismillah{font-family:"Amiri",serif; font-size:27px; font-weight:700; text-align:center; direction:rtl; padding:20px 10px 6px; color:var(--ink)}
+.ayah-row{padding:18px 0 16px; border-bottom:1px solid var(--line)}
+.ayah-row:last-child{border-bottom:0}
+.ayah-top{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.ayah-num{flex:none; min-width:34px; height:34px; padding:0 8px; border-radius:999px; background:var(--accent); color:var(--accent-ink); display:inline-grid; place-items:center; font-weight:800; font-size:14px; font-variant-numeric:tabular-nums}
+.ayah-row .a-ar{font-family:"Amiri",serif; font-size:24px; line-height:2.05; font-weight:700; direction:rtl; text-align:right; color:var(--ink); margin:0}
+.ayah-row .a-bn{font-family:"Noto Sans Bengali",system-ui,sans-serif; font-size:16.5px; line-height:1.9; color:var(--ink2); margin:10px 0 0}
+.ayah-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.api-status{padding:16px 0 6px; color:var(--muted); font-size:15px}
+.api-status.err{color:var(--danger)}
+.spin{display:inline-block; width:17px; height:17px; border:2.5px solid var(--line); border-top-color:var(--accent); border-radius:50%; vertical-align:-3px; margin-right:8px; animation:wm-spin .8s linear infinite}
+@keyframes wm-spin{to{transform:rotate(360deg)}}
+.book-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px}
+.book-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:7px; transition:border-color .2s ease, box-shadow .2s ease}
+.book-card:hover{border-color:var(--gold); box-shadow:var(--shadow)}
+.book-card .b-bn{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif; font-size:20px; font-weight:800; line-height:1.4}
+.book-card .b-en{font-size:14px; color:var(--muted)}
+.book-card .b-desc{font-size:14px; color:var(--ink2); line-height:1.6; flex:1}
+.lang-chip{align-self:flex-start; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold)}
+.h-row{padding:16px 0 14px; border-bottom:1px solid var(--line)}
+.h-row:last-child{border-bottom:0}
+.h-row .h-text{font-family:"Noto Sans Bengali",system-ui,sans-serif; font-size:16px; line-height:1.95; color:var(--ink2); margin:8px 0 0; overflow-wrap:break-word}
+.h-row .h-grade{font-size:13px; color:var(--gold); font-weight:700; margin-top:6px}
+.pager{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:16px 0 4px}
+.pager .p-info{font-size:14px; color:var(--muted)}
+.api-note{font-size:13.5px; color:var(--muted); margin-top:14px; line-height:1.6}
+.api-note a{font-weight:600}
+@media (max-width:900px){
+  .mobile-nav a{min-width:0; flex:1 1 0; padding:6px 1px; font-size:10.5px}
+  .reader-body{padding:8px 16px 18px}
+  .reader-head{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -448,6 +499,8 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="#library">Library</a>
+      <a href="#quran">Full Quran</a>
+      <a href="#hadith">Hadith Books</a>
       <a href="#studio">Poster Studio</a>
       <a href="#bulk">Bulk Pack</a>
       <a href="#planner">Planner</a>
@@ -478,13 +531,13 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
     <div class="wrap hero-grid">
       <div>
         <h1><span class="hl">Beautiful</span> Islamic posters for every day, in just a few clicks</h1>
-        <p class="lead">Choose from a verified collection of Quran verses, authentic hadith and duas, style them in your favourite colours and size, then share them on Facebook or Instagram. No design skills needed.</p>
+        <p class="lead">Choose from a verified collection of Quran verses, authentic hadith and duas, style them in your favourite colours and size, then share them on Facebook or Instagram. No design skills needed. Plus the <b>complete Quran — all 114 surahs, 6,236 ayahs</b> — and the <b>major hadith books</b> (Bukhari, Muslim &amp; more), free to read and turn into posters.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#studio">Create a poster now</a>
           <a class="btn btn-ghost" href="#library">Browse the library</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><b id="statTotal">—</b><span>Verified sayings &amp; captions</span></div>
+          <div class="stat"><b id="statTotal">—</b><span>Quran ayahs — complete Quran inside</span></div>
           <div class="stat"><b id="statTopics">—</b><span>Topics in the collection</span></div>
           <div class="stat"><b>8</b><span>Paper poster themes</span></div>
           <div class="stat"><b id="statUsed">০</b><span>Already used (Done)</span></div>
@@ -625,6 +678,96 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
       <div style="text-align:center; margin-top:24px">
         <button class="btn btn-ghost" id="loadMoreBtn">Show more</button>
       </div>
+    </div>
+  </section>
+
+  <!-- FULL QURAN -->
+  <section id="quran" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Full Quran — সম্পূর্ণ কুরআন</h2>
+        <p>The <b>complete Quran</b> is here — every surah, every ayah, with the original Arabic (Uthmani script) and a full Bangla translation side by side. Tap any surah to read it in full, search any Bangla word across all 6,236 ayahs, and turn any ayah into a poster with one tap.</p>
+      </div>
+      <div class="qstats">
+        <div class="qstat"><b>১১৪</b>Surahs — সূরা</div>
+        <div class="qstat"><b>৬,২৩৬</b>Ayahs — মোট আয়াত</div>
+        <div class="qstat"><b>৩০</b>Juz — পারা</div>
+        <div class="qstat"><b>আরবি + বাংলা</b>Arabic text &amp; Bangla meaning</div>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="qSurahSearch" placeholder="Find a surah — e.g. কাহফ, Kahf, 18" aria-label="Search surahs by name or number">
+        </div>
+      </div>
+      <div id="quranReader" class="reader" hidden>
+        <div class="reader-head">
+          <h3 id="qReaderTitle">Surah</h3>
+          <p class="rmeta" id="qReaderMeta"></p>
+          <div class="reader-tools">
+            <button class="btn btn-ghost btn-sm" id="qPrevSurah" type="button">← Previous surah</button>
+            <button class="btn btn-ghost btn-sm" id="qNextSurah" type="button">Next surah →</button>
+            <button class="btn btn-ghost btn-sm" id="qCloseReader" type="button">✕ Close reader</button>
+          </div>
+        </div>
+        <div class="reader-body">
+          <div class="bismillah" id="qBismillah" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+          <div class="api-status" id="qReaderStatus"></div>
+          <div id="qAyahList"></div>
+        </div>
+      </div>
+      <div class="surah-grid" id="surahGrid" style="margin-top:20px"></div>
+      <div style="margin-top:34px">
+        <h3 style="font-family:'Lora',Georgia,serif; font-size:21px; margin:0 0 6px">Search the whole Quran — পুরো কুরআনে খুঁজুন</h3>
+        <p style="color:var(--ink2); margin:0 0 14px; max-width:62ch">Write a Bangla word or phrase — e.g. <b>ধৈর্য</b>, <b>রিজিক</b>, <b>ক্ষমা</b> — and every matching ayah from all 114 surahs will appear with its reference.</p>
+        <div class="toolbar" style="margin-bottom:6px">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="qSearchInput" placeholder="Bangla word — e.g. ধৈর্য" aria-label="Search all Quran ayahs in Bangla">
+          </div>
+          <button class="btn btn-primary" id="qSearchBtn" type="button">Search all ayahs</button>
+        </div>
+        <div class="api-status" id="qSearchStatus"></div>
+        <div id="qSearchResults"></div>
+      </div>
+      <p class="api-note">Quran text &amp; Bangla translation load live from the <a href="https://alquran.cloud/api" target="_blank" rel="noopener">AlQuran Cloud API</a> — so the first time you open a surah you need an internet connection. Nothing is shortened: you always get the full surah.</p>
+    </div>
+  </section>
+
+  <!-- HADITH BOOKS -->
+  <section id="hadith">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Hadith Books — হাদিসের কিতাব</h2>
+        <p>The most loved hadith collections in one place — the <b>Sihah Sittah</b> (the six canonical books) plus Muwatta Malik, Imam Nawawi's Forty Hadith and more. Most books open in full <b>Bangla translation</b>; open a book, pick a chapter (অধ্যায়), search inside it, and make a poster from any hadith.</p>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div id="hadithReader" class="reader" hidden>
+        <div class="reader-head">
+          <h3 id="hReaderTitle">Hadith book</h3>
+          <p class="rmeta" id="hReaderMeta"></p>
+          <div class="reader-tools">
+            <select class="sel" id="hSectionSel" aria-label="Choose a chapter" style="max-width:100%"></select>
+            <button class="btn btn-ghost btn-sm" id="hCloseReader" type="button">✕ Close book</button>
+          </div>
+          <div class="reader-tools">
+            <div class="search" style="flex:1 1 240px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="hSearchInput" placeholder="Search inside this book — word or hadith number" aria-label="Search inside the open hadith book">
+            </div>
+          </div>
+        </div>
+        <div class="reader-body">
+          <div class="api-status" id="hReaderStatus"></div>
+          <div id="hList"></div>
+          <div class="pager" id="hPager" hidden>
+            <button class="btn btn-ghost btn-sm" id="hPrevPage" type="button">← Previous</button>
+            <span class="p-info" id="hPageInfo"></span>
+            <button class="btn btn-ghost btn-sm" id="hNextPage" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+      <p class="api-note">Hadith texts load live from the open <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">Hadith API</a> (jsDelivr CDN). A big book like Sahih al-Bukhari downloads in full the first time you open it — that can take a few seconds — then chapter browsing and search inside it are instant.</p>
     </div>
   </section>
 
@@ -896,6 +1039,8 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 
 <nav class="mobile-nav" aria-label="Quick navigation">
   <a href="#library" data-spy="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><span>Library</span></a>
+  <a href="#quran" data-spy="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6c-1.5-1.2-3.5-1.8-6-1.8v13c2.5 0 4.5.6 6 1.8 1.5-1.2 3.5-1.8 6-1.8v-13c-2.5 0-4.5.6-6 1.8Z"/><path d="M12 6v13"/></svg><span>Quran</span></a>
+  <a href="#hadith" data-spy="hadith"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>Hadith</span></a>
   <a href="#studio" data-spy="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Studio</span></a>
   <a href="#bulk" data-spy="bulk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Bulk Pack</span></a>
   <a href="#planner" data-spy="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Planner</span></a>
@@ -1014,7 +1159,7 @@ function markUsed(it, source){
 function unmarkUsed(id){ delete usedItems[id]; updateUsedSummary(); updateDashboard(); }
 function updateUsedSummary(){
   var el = document.getElementById("usedSummary");
-  if(el) el.textContent = usedCount() ? (bn(usedCount()) + " of " + bn(ITEMS.length) + " already used — " + bn(ITEMS.length-usedCount()) + " fresh left") : "Nothing used yet — every saying is fresh.";
+  if(el){ var lu=0; ITEMS.forEach(function(x){ if(isUsed(x.id)) lu++; }); var extra = usedCount()-lu; el.textContent = usedCount() ? (bn(lu) + " of " + bn(ITEMS.length) + " library sayings used — " + bn(ITEMS.length-lu) + " fresh left" + (extra>0 ? " · plus " + bn(extra) + " from Full Quran / Hadith Books" : "")) : "Nothing used yet — every saying is fresh."; }
   var su = document.getElementById("statUsed"); if(su) su.textContent = bn(usedCount());
   var banner = document.getElementById("studioUsedBanner");
   if(banner && state.item){
@@ -2372,7 +2517,7 @@ document.getElementById("adminClearGallery").addEventListener("click", function(
       for(var k in seen){ if(seen[k] > bestR){ bestR = seen[k]; best = k; } }
       if(best) setActive(best);
     }, {rootMargin:"-30% 0px -55% 0px", threshold:[0, .25, .5]});
-    ["library","studio","bulk","planner","gallery","pricing"].forEach(function(id){
+    ["library","quran","hadith","studio","bulk","planner","gallery","pricing"].forEach(function(id){
       var s = document.getElementById(id); if(s) io.observe(s);
     });
   }
@@ -2403,9 +2548,365 @@ document.getElementById("adminClearGallery").addEventListener("click", function(
 })();
 
 /* ---------- Init ---------- */
-document.getElementById("statTotal").textContent = bn(ITEMS.length) + "+";
+document.getElementById("statTotal").textContent = bn(6236) + "+";
 (function(){ var seen={}, n=0; ITEMS.forEach(function(it){ if(!seen[it.topic]){ seen[it.topic]=1; n++; } }); document.getElementById("statTopics").textContent = bn(n); })();
 renderDaily(); renderLibrary(); loadIntoStudio(ITEMS[0]); renderPlanner(); renderGallery(); setBilling("monthly"); updateBulkEndLabel(); renderDashboardSchedule(); initFirebase();
+</script>
+<script>
+"use strict";
+/* ================================================================
+   FULL QURAN — all 114 surahs / 6,236 ayahs via AlQuran Cloud API
+   (Arabic: quran-uthmani · Bangla: bn.bengali). Surah index below
+   is built in, so the list always works; the ayah text of a surah
+   loads live when you open it and is cached for this session.
+   ================================================================ */
+var SURAHS = [
+[1,"الفاتحة","Al-Faatiha","আল-ফাতিহা",7,"Makki"],[2,"البقرة","Al-Baqara","আল-বাকারা",286,"Madani"],[3,"آل عمران","Aal-i-Imraan","আলে ইমরান",200,"Madani"],[4,"النساء","An-Nisaa","আন-নিসা",176,"Madani"],[5,"المائدة","Al-Maaida","আল-মায়িদা",120,"Madani"],[6,"الأنعام","Al-An'aam","আল-আনআম",165,"Makki"],[7,"الأعراف","Al-A'raaf","আল-আরাফ",206,"Makki"],[8,"الأنفال","Al-Anfaal","আল-আনফাল",75,"Madani"],[9,"التوبة","At-Tawba","আত-তাওবা",129,"Madani"],[10,"يونس","Yunus","ইউনুস",109,"Makki"],
+[11,"هود","Hud","হুদ",123,"Makki"],[12,"يوسف","Yusuf","ইউসুফ",111,"Makki"],[13,"الرعد","Ar-Ra'd","আর-রাদ",43,"Madani"],[14,"إبراهيم","Ibrahim","ইবরাহিম",52,"Makki"],[15,"الحجر","Al-Hijr","আল-হিজর",99,"Makki"],[16,"النحل","An-Nahl","আন-নাহল",128,"Makki"],[17,"الإسراء","Al-Israa","আল-ইসরা",111,"Makki"],[18,"الكهف","Al-Kahf","আল-কাহফ",110,"Makki"],[19,"مريم","Maryam","মারইয়াম",98,"Makki"],[20,"طه","Taa-Haa","ত্ব-হা",135,"Makki"],
+[21,"الأنبياء","Al-Anbiyaa","আল-আম্বিয়া",112,"Makki"],[22,"الحج","Al-Hajj","আল-হাজ্জ",78,"Madani"],[23,"المؤمنون","Al-Muminoon","আল-মুমিনুন",118,"Makki"],[24,"النور","An-Noor","আন-নূর",64,"Madani"],[25,"الفرقان","Al-Furqaan","আল-ফুরকান",77,"Makki"],[26,"الشعراء","Ash-Shu'araa","আশ-শুআরা",227,"Makki"],[27,"النمل","An-Naml","আন-নামল",93,"Makki"],[28,"القصص","Al-Qasas","আল-কাসাস",88,"Makki"],[29,"العنكبوت","Al-Ankaboot","আল-আনকাবুত",69,"Makki"],[30,"الروم","Ar-Room","আর-রূম",60,"Makki"],
+[31,"لقمان","Luqman","লুকমান",34,"Makki"],[32,"السجدة","As-Sajda","আস-সাজদা",30,"Makki"],[33,"الأحزاب","Al-Ahzaab","আল-আহযাব",73,"Madani"],[34,"سبأ","Saba","সাবা",54,"Makki"],[35,"فاطر","Faatir","ফাতির",45,"Makki"],[36,"يس","Yaa-Seen","ইয়াসিন",83,"Makki"],[37,"الصافات","As-Saaffaat","আস-সাফফাত",182,"Makki"],[38,"ص","Saad","সোয়াদ",88,"Makki"],[39,"الزمر","Az-Zumar","আয-যুমার",75,"Makki"],[40,"غافر","Ghaafir","গাফির",85,"Makki"],
+[41,"فصلت","Fussilat","ফুসসিলাত",54,"Makki"],[42,"الشورى","Ash-Shura","আশ-শূরা",53,"Makki"],[43,"الزخرف","Az-Zukhruf","আয-যুখরুফ",89,"Makki"],[44,"الدخان","Ad-Dukhaan","আদ-দুখান",59,"Makki"],[45,"الجاثية","Al-Jaathiya","আল-জাসিয়া",37,"Makki"],[46,"الأحقاف","Al-Ahqaf","আল-আহকাফ",35,"Makki"],[47,"محمد","Muhammad","মুহাম্মদ",38,"Madani"],[48,"الفتح","Al-Fath","আল-ফাতহ",29,"Madani"],[49,"الحجرات","Al-Hujuraat","আল-হুজুরাত",18,"Madani"],[50,"ق","Qaaf","কাফ",45,"Makki"],
+[51,"الذاريات","Adh-Dhaariyaat","আয-যারিয়াত",60,"Makki"],[52,"الطور","At-Tur","আত-তূর",49,"Makki"],[53,"النجم","An-Najm","আন-নাজম",62,"Makki"],[54,"القمر","Al-Qamar","আল-কামার",55,"Makki"],[55,"الرحمن","Ar-Rahmaan","আর-রাহমান",78,"Madani"],[56,"الواقعة","Al-Waaqia","আল-ওয়াকিয়া",96,"Makki"],[57,"الحديد","Al-Hadeed","আল-হাদিদ",29,"Madani"],[58,"المجادلة","Al-Mujaadila","আল-মুজাদালা",22,"Madani"],[59,"الحشر","Al-Hashr","আল-হাশর",24,"Madani"],[60,"الممتحنة","Al-Mumtahana","আল-মুমতাহিনা",13,"Madani"],
+[61,"الصف","As-Saff","আস-সাফ",14,"Madani"],[62,"الجمعة","Al-Jumu'a","আল-জুমুআ",11,"Madani"],[63,"المنافقون","Al-Munaafiqoon","আল-মুনাফিকুন",11,"Madani"],[64,"التغابن","At-Taghaabun","আত-তাগাবুন",18,"Madani"],[65,"الطلاق","At-Talaaq","আত-তালাক",12,"Madani"],[66,"التحريم","At-Tahrim","আত-তাহরিম",12,"Madani"],[67,"الملك","Al-Mulk","আল-মুলক",30,"Makki"],[68,"القلم","Al-Qalam","আল-কলম",52,"Makki"],[69,"الحاقة","Al-Haaqqa","আল-হাক্কা",52,"Makki"],[70,"المعارج","Al-Ma'aarij","আল-মাআরিজ",44,"Makki"],
+[71,"نوح","Nooh","নূহ",28,"Makki"],[72,"الجن","Al-Jinn","আল-জিন",28,"Makki"],[73,"المزمل","Al-Muzzammil","আল-মুযযাম্মিল",20,"Makki"],[74,"المدثر","Al-Muddaththir","আল-মুদ্দাসসির",56,"Makki"],[75,"القيامة","Al-Qiyaama","আল-কিয়ামা",40,"Makki"],[76,"الإنسان","Al-Insaan","আল-ইনসান",31,"Madani"],[77,"المرسلات","Al-Mursalaat","আল-মুরসালাত",50,"Makki"],[78,"النبأ","An-Naba","আন-নাবা",40,"Makki"],[79,"النازعات","An-Naazi'aat","আন-নাযিআত",46,"Makki"],[80,"عبس","Abasa","আবাসা",42,"Makki"],
+[81,"التكوير","At-Takwir","আত-তাকভীর",29,"Makki"],[82,"الانفطار","Al-Infitaar","আল-ইনফিতার",19,"Makki"],[83,"المطففين","Al-Mutaffifin","আল-মুতাফফিফিন",36,"Makki"],[84,"الانشقاق","Al-Inshiqaaq","আল-ইনশিকাক",25,"Makki"],[85,"البروج","Al-Burooj","আল-বুরুজ",22,"Makki"],[86,"الطارق","At-Taariq","আত-তারিক",17,"Makki"],[87,"الأعلى","Al-A'laa","আল-আলা",19,"Makki"],[88,"الغاشية","Al-Ghaashiya","আল-গাশিয়া",26,"Makki"],[89,"الفجر","Al-Fajr","আল-ফাজর",30,"Makki"],[90,"البلد","Al-Balad","আল-বালাদ",20,"Makki"],
+[91,"الشمس","Ash-Shams","আশ-শামস",15,"Makki"],[92,"الليل","Al-Layl","আল-লাইল",21,"Makki"],[93,"الضحى","Ad-Dhuhaa","আদ-দুহা",11,"Makki"],[94,"الشرح","Ash-Sharh","আশ-শারহ",8,"Makki"],[95,"التين","At-Tin","আত-তীন",8,"Makki"],[96,"العلق","Al-Alaq","আল-আলাক",19,"Makki"],[97,"القدر","Al-Qadr","আল-কদর",5,"Makki"],[98,"البينة","Al-Bayyina","আল-বাইয়িনা",8,"Madani"],[99,"الزلزلة","Az-Zalzala","আয-যালযালা",8,"Madani"],[100,"العاديات","Al-Aadiyaat","আল-আদিয়াত",11,"Makki"],
+[101,"القارعة","Al-Qaari'a","আল-কারিয়া",11,"Makki"],[102,"التكاثر","At-Takaathur","আত-তাকাসুর",8,"Makki"],[103,"العصر","Al-Asr","আল-আসর",3,"Makki"],[104,"الهمزة","Al-Humaza","আল-হুমাযা",9,"Makki"],[105,"الفيل","Al-Fil","আল-ফীল",5,"Makki"],[106,"قريش","Quraysh","কুরাইশ",4,"Makki"],[107,"الماعون","Al-Maa'un","আল-মাউন",7,"Makki"],[108,"الكوثر","Al-Kawthar","আল-কাওসার",3,"Makki"],[109,"الكافرون","Al-Kaafiroon","আল-কাফিরুন",6,"Makki"],[110,"النصر","An-Nasr","আন-নাসর",3,"Madani"],
+[111,"المسد","Al-Masad","আল-মাসাদ",5,"Makki"],[112,"الإخلاص","Al-Ikhlaas","আল-ইখলাস",4,"Makki"],[113,"الفلق","Al-Falaq","আল-ফালাক",5,"Makki"],[114,"الناس","An-Naas","আন-নাস",6,"Makki"]
+];
+var quranCache = {}, qCurrent = 0;
+function renderSurahGrid(){
+  var input = document.getElementById("qSurahSearch");
+  var q = (input.value || "").trim().toLowerCase();
+  var grid = document.getElementById("surahGrid");
+  grid.innerHTML = "";
+  var shown = 0;
+  SURAHS.forEach(function(s){
+    var hay = (s[0] + " " + s[1] + " " + s[2] + " " + s[3]).toLowerCase();
+    if(q && hay.indexOf(q) === -1) return;
+    shown++;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "surah-card";
+    b.setAttribute("aria-label", "Open Surah " + s[2] + ", " + s[4] + " ayahs");
+    var num = document.createElement("span"); num.className = "surah-num"; num.textContent = bn(s[0]);
+    var main = document.createElement("span"); main.className = "surah-main";
+    var nm = document.createElement("b"); nm.textContent = s[2] + " · " + s[3];
+    var mt = document.createElement("span"); mt.textContent = bn(s[4]) + " আয়াত · " + (s[5] === "Makki" ? "মাক্কী" : "মাদানী");
+    main.appendChild(nm); main.appendChild(mt);
+    var ar = document.createElement("span"); ar.className = "surah-ar"; ar.textContent = s[1];
+    b.appendChild(num); b.appendChild(main); b.appendChild(ar);
+    b.addEventListener("click", function(){ openSurah(s[0]); });
+    grid.appendChild(b);
+  });
+  if(!shown){
+    var e = document.createElement("div"); e.className = "empty";
+    e.textContent = "No surah matched that name. Try the surah number, English name or Bangla name.";
+    grid.appendChild(e);
+  }
+}
+function stripBismillah(text, surahN, ayahNum){
+  if(ayahNum !== 1 || surahN === 1 || surahN === 9) return text;
+  var parts = text.split(/\s+/);
+  if(parts.length > 5 && parts[0].indexOf("بِسْم") !== -1) return parts.slice(4).join(" ");
+  return text;
+}
+function ayahPosterItem(surahN, ayah){
+  var meta = SURAHS[surahN - 1];
+  return {id:"q" + surahN + "-" + ayah.num, cat:"quran", topic:meta[3], ar:stripBismillah(ayah.ar, surahN, ayah.num), bnText:ayah.bn, ref:"সূরা " + meta[3] + ", আয়াত " + bn(ayah.num)};
+}
+function buildAyahRow(surahN, ayah){
+  var row = document.createElement("div"); row.className = "ayah-row";
+  var top = document.createElement("div"); top.className = "ayah-top";
+  var badge = document.createElement("span"); badge.className = "ayah-num"; badge.textContent = bn(ayah.num);
+  var lbl = document.createElement("span"); lbl.style.cssText = "font-size:13.5px;color:var(--muted);font-weight:600";
+  lbl.textContent = "আয়াত " + bn(ayah.num);
+  top.appendChild(badge); top.appendChild(lbl); row.appendChild(top);
+  var ar = document.createElement("p"); ar.className = "a-ar"; ar.textContent = stripBismillah(ayah.ar, surahN, ayah.num); row.appendChild(ar);
+  if(ayah.bn){ var bnp = document.createElement("p"); bnp.className = "a-bn"; bnp.textContent = ayah.bn; row.appendChild(bnp); }
+  var acts = document.createElement("div"); acts.className = "ayah-acts";
+  var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-primary btn-sm"; pb.textContent = "Make poster";
+  pb.addEventListener("click", function(){ loadIntoStudio(ayahPosterItem(surahN, ayah)); document.getElementById("studio").scrollIntoView({behavior:"smooth"}); });
+  var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn btn-ghost btn-sm"; cp.textContent = "Copy";
+  cp.addEventListener("click", function(){ copyText(captionOf(ayahPosterItem(surahN, ayah))); });
+  acts.appendChild(pb); acts.appendChild(cp); row.appendChild(acts);
+  return row;
+}
+function renderAyahs(n, ayahs){
+  var status = document.getElementById("qReaderStatus");
+  status.className = "api-status"; status.textContent = bn(ayahs.length) + " ayahs — full surah loaded. Tap “Make poster” on any ayah to design it.";
+  var list = document.getElementById("qAyahList");
+  list.innerHTML = "";
+  ayahs.forEach(function(a){ list.appendChild(buildAyahRow(n, a)); });
+}
+async function openSurah(n){
+  qCurrent = n;
+  var meta = SURAHS[n - 1];
+  var reader = document.getElementById("quranReader");
+  reader.hidden = false;
+  document.getElementById("qReaderTitle").textContent = "সূরা " + meta[3] + " — " + meta[2];
+  document.getElementById("qReaderMeta").textContent = "Surah " + bn(n) + " of 114 · " + bn(meta[4]) + " ayahs · " + (meta[5] === "Makki" ? "মাক্কী — revealed in Makkah" : "মাদানী — revealed in Madinah") + " · Arabic + Bangla";
+  document.getElementById("qPrevSurah").disabled = n <= 1;
+  document.getElementById("qNextSurah").disabled = n >= 114;
+  document.getElementById("qBismillah").hidden = !(n !== 1 && n !== 9);
+  reader.scrollIntoView({behavior:"smooth", block:"start"});
+  if(quranCache[n]){ renderAyahs(n, quranCache[n]); return; }
+  var status = document.getElementById("qReaderStatus");
+  document.getElementById("qAyahList").innerHTML = "";
+  status.className = "api-status";
+  status.innerHTML = "<span class='spin'></span>Loading the full surah from AlQuran Cloud…";
+  try{
+    var res = await fetch("https://api.alquran.cloud/v1/surah/" + n + "/editions/quran-uthmani,bn.bengali");
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    var j = await res.json();
+    var arEd = null, bnEd = null;
+    (j.data || []).forEach(function(ed){ if(ed.edition && ed.edition.identifier === "quran-uthmani") arEd = ed; else if(ed.edition && ed.edition.identifier === "bn.bengali") bnEd = ed; });
+    if(!arEd || !bnEd) throw new Error("Editions missing");
+    var ayahs = arEd.ayahs.map(function(a, i){ return {num:a.numberInSurah, global:a.number, ar:a.text, bn:(bnEd.ayahs[i] ? bnEd.ayahs[i].text : "")}; });
+    quranCache[n] = ayahs;
+    if(qCurrent === n) renderAyahs(n, ayahs);
+  }catch(e){
+    if(qCurrent !== n) return;
+    status.className = "api-status err";
+    status.innerHTML = "";
+    var msg = document.createElement("span");
+    msg.textContent = "Could not load this surah — check your internet connection and try again. ";
+    var rb = document.createElement("button"); rb.type = "button"; rb.className = "btn btn-primary btn-sm"; rb.textContent = "Retry";
+    rb.addEventListener("click", function(){ openSurah(n); });
+    status.appendChild(msg); status.appendChild(rb);
+  }
+}
+async function quranSearch(){
+  var input = document.getElementById("qSearchInput");
+  var q = input.value.trim();
+  var status = document.getElementById("qSearchStatus");
+  var box = document.getElementById("qSearchResults");
+  if(!q){ toast("Write a Bangla word first — e.g. ধৈর্য"); input.focus(); return; }
+  box.innerHTML = "";
+  status.className = "api-status";
+  status.innerHTML = "<span class='spin'></span>Searching all 6,236 ayahs…";
+  try{
+    var res = await fetch("https://api.alquran.cloud/v1/search/" + encodeURIComponent(q) + "/all/bn.bengali");
+    if(!res.ok){ status.textContent = "No ayah matched “" + q + "”. Try another word or spelling."; return; }
+    var j = await res.json();
+    var matches = (j.data && j.data.matches) || [];
+    if(!matches.length){ status.textContent = "No ayah matched “" + q + "”. Try another word or spelling."; return; }
+    status.textContent = bn(j.data.count) + " ayahs matched “" + q + "”" + (matches.length > 60 ? " — showing the first 60" : "") + ".";
+    matches.slice(0, 60).forEach(function(m){
+      var meta = SURAHS[m.surah.number - 1];
+      var row = document.createElement("div"); row.className = "ayah-row";
+      var top = document.createElement("div"); top.className = "ayah-top";
+      var badge = document.createElement("span"); badge.className = "ayah-num"; badge.textContent = bn(m.numberInSurah);
+      var lbl = document.createElement("span"); lbl.style.cssText = "font-size:13.5px;color:var(--accent);font-weight:700";
+      lbl.textContent = "সূরা " + (meta ? meta[3] : m.surah.englishName) + ", আয়াত " + bn(m.numberInSurah);
+      top.appendChild(badge); top.appendChild(lbl); row.appendChild(top);
+      var bnp = document.createElement("p"); bnp.className = "a-bn"; bnp.style.marginTop = "0"; bnp.textContent = m.text; row.appendChild(bnp);
+      var acts = document.createElement("div"); acts.className = "ayah-acts";
+      var ob = document.createElement("button"); ob.type = "button"; ob.className = "btn btn-ghost btn-sm"; ob.textContent = "Open this surah";
+      ob.addEventListener("click", function(){ openSurah(m.surah.number); });
+      var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-primary btn-sm"; pb.textContent = "Make poster";
+      pb.addEventListener("click", async function(){
+        pb.disabled = true; pb.textContent = "Loading Arabic…";
+        var arText = "";
+        try{
+          var r2 = await fetch("https://api.alquran.cloud/v1/ayah/" + m.number + "/quran-uthmani");
+          if(r2.ok){ var j2 = await r2.json(); arText = (j2.data && j2.data.text) || ""; }
+        }catch(e2){}
+        var it = {id:"q" + m.surah.number + "-" + m.numberInSurah, cat:"quran", topic:(meta ? meta[3] : m.surah.englishName), ar:stripBismillah(arText, m.surah.number, m.numberInSurah), bnText:m.text, ref:"সূরা " + (meta ? meta[3] : m.surah.englishName) + ", আয়াত " + bn(m.numberInSurah)};
+        loadIntoStudio(it);
+        document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+        pb.disabled = false; pb.textContent = "Make poster";
+      });
+      acts.appendChild(ob); acts.appendChild(pb); row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }catch(e){
+    status.className = "api-status err";
+    status.textContent = "Search failed — check your internet connection and try again.";
+  }
+}
+document.getElementById("qSurahSearch").addEventListener("input", renderSurahGrid);
+document.getElementById("qSearchBtn").addEventListener("click", quranSearch);
+document.getElementById("qSearchInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); quranSearch(); } });
+document.getElementById("qPrevSurah").addEventListener("click", function(){ if(qCurrent > 1) openSurah(qCurrent - 1); });
+document.getElementById("qNextSurah").addEventListener("click", function(){ if(qCurrent < 114) openSurah(qCurrent + 1); });
+document.getElementById("qCloseReader").addEventListener("click", function(){ document.getElementById("quranReader").hidden = true; document.getElementById("quran").scrollIntoView({behavior:"smooth"}); });
+renderSurahGrid();
+
+/* ================================================================
+   HADITH BOOKS — full books via the open Hadith API (jsDelivr).
+   Bangla editions are used where they exist (Bukhari, Muslim, Abu
+   Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta, Nawawi); Qudsi and
+   Dehlawi open in their English editions. A book downloads in
+   full once, then chapters + search + paging run locally.
+   ================================================================ */
+var HBOOKS = [
+ {slug:"bukhari", bn:"সহীহ বুখারী", en:"Sahih al-Bukhari", lang:"ben", desc:"সবচেয়ে নির্ভরযোগ্য হাদিস গ্রন্থ — ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারী (রহ.) সংকলিত।"},
+ {slug:"muslim", bn:"সহীহ মুসলিম", en:"Sahih Muslim", lang:"ben", desc:"ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)-এর সংকলন — সহীহ হাদিসের দ্বিতীয় প্রধান গ্রন্থ।"},
+ {slug:"abudawud", bn:"সুনান আবু দাউদ", en:"Sunan Abu Dawud", lang:"ben", desc:"ফিকহ ও আমলের হাদিসের অন্যতম প্রধান সংকলন — সিহাহ সিত্তার একটি।"},
+ {slug:"tirmidhi", bn:"জামি আত-তিরমিজি", en:"Jami' at-Tirmidhi", lang:"ben", desc:"ইমাম তিরমিজি (রহ.)-এর জামি — সিহাহ সিত্তার একটি প্রধান গ্রন্থ।"},
+ {slug:"nasai", bn:"সুনান আন-নাসাঈ", en:"Sunan an-Nasa'i", lang:"ben", desc:"ইমাম নাসাঈ (রহ.) সংকলিত — সিহাহ সিত্তার অন্যতম গ্রন্থ।"},
+ {slug:"ibnmajah", bn:"সুনান ইবনে মাজাহ", en:"Sunan Ibn Majah", lang:"ben", desc:"সিহাহ সিত্তার ষষ্ঠ গ্রন্থ — ইমাম ইবনে মাজাহ (রহ.) সংকলিত।"},
+ {slug:"malik", bn:"মুয়াত্তা মালিক", en:"Muwatta Malik", lang:"ben", desc:"ইমাম মালিক ইবনে আনাস (রহ.)-এর মুয়াত্তা — প্রাচীনতম হাদিস সংকলনগুলোর একটি।"},
+ {slug:"nawawi", bn:"আরবাইন নববী — ৪০ হাদিস", en:"40 Hadith of Imam Nawawi", lang:"ben", desc:"ইমাম নববী (রহ.)-এর বিশ্ববিখ্যাত চল্লিশ হাদিসের ছোট্ট সংকলন।"},
+ {slug:"qudsi", bn:"৪০ কুদসী হাদিস", en:"40 Qudsi Hadith", lang:"eng", desc:"হাদিসে কুদসীর সংকলন — বাংলা সংস্করণ না থাকায় এই বইটি English edition-এ খুলবে।"},
+ {slug:"dehlawi", bn:"শাহ ওয়ালিউল্লাহর ৪০ হাদিস", en:"40 Hadith of Shah Waliullah Dehlawi", lang:"eng", desc:"শাহ ওয়ালিউল্লাহ দেহলভী (রহ.)-এর চল্লিশ হাদিস — English edition-এ খুলবে।"}
+];
+var hCache = {};
+var hState = {book:null, hadiths:[], sections:{}, secDetails:{}, filtered:[], page:1, per:15, lang:"ben"};
+function renderBookGrid(){
+  var grid = document.getElementById("bookGrid");
+  grid.innerHTML = "";
+  HBOOKS.forEach(function(b){
+    var card = document.createElement("div"); card.className = "book-card";
+    var chip = document.createElement("span"); chip.className = "lang-chip"; chip.textContent = b.lang === "ben" ? "বাংলা সংস্করণ" : "English edition";
+    var t = document.createElement("div"); t.className = "b-bn"; t.textContent = b.bn;
+    var en = document.createElement("div"); en.className = "b-en"; en.textContent = b.en;
+    var d = document.createElement("p"); d.className = "b-desc"; d.style.margin = "0"; d.textContent = b.desc;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-primary btn-sm"; btn.textContent = "Open the full book";
+    btn.addEventListener("click", function(){ openBook(b.slug); });
+    card.appendChild(chip); card.appendChild(t); card.appendChild(en); card.appendChild(d); card.appendChild(btn);
+    grid.appendChild(card);
+  });
+}
+function hBookBySlug(slug){ for(var i = 0; i < HBOOKS.length; i++) if(HBOOKS[i].slug === slug) return HBOOKS[i]; return null; }
+async function openBook(slug){
+  var book = hBookBySlug(slug); if(!book) return;
+  hState.book = book; hState.page = 1;
+  var reader = document.getElementById("hadithReader");
+  reader.hidden = false;
+  document.getElementById("hReaderTitle").textContent = book.bn + " — " + book.en;
+  document.getElementById("hReaderMeta").textContent = "Full book · " + (book.lang === "ben" ? "Bangla edition" : "English edition");
+  document.getElementById("hList").innerHTML = "";
+  document.getElementById("hPager").hidden = true;
+  var status = document.getElementById("hReaderStatus");
+  status.className = "api-status";
+  reader.scrollIntoView({behavior:"smooth", block:"start"});
+  if(hCache[slug]){ setupBook(slug, hCache[slug]); return; }
+  status.innerHTML = "<span class='spin'></span>Downloading the full book — বড় বই হলে কয়েক সেকেন্ড লাগতে পারে। It downloads only once.";
+  var langs = book.lang === "ben" ? ["ben", "eng"] : ["eng", "ben"];
+  var data = null, usedLang = "";
+  for(var i = 0; i < langs.length; i++){
+    try{
+      var r = await fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/" + langs[i] + "-" + slug + ".min.json");
+      if(r.ok){ data = await r.json(); usedLang = langs[i]; break; }
+    }catch(e){}
+  }
+  if(!data || !data.hadiths){
+    status.className = "api-status err";
+    status.innerHTML = "";
+    var msg = document.createElement("span");
+    msg.textContent = "Could not download this book — check your internet connection and try again. ";
+    var rb = document.createElement("button"); rb.type = "button"; rb.className = "btn btn-primary btn-sm"; rb.textContent = "Retry";
+    rb.addEventListener("click", function(){ openBook(slug); });
+    status.appendChild(msg); status.appendChild(rb);
+    return;
+  }
+  hCache[slug] = {data:data, lang:usedLang};
+  if(hState.book && hState.book.slug === slug) setupBook(slug, hCache[slug]);
+}
+function setupBook(slug, pack){
+  var d = pack.data;
+  hState.hadiths = d.hadiths || [];
+  hState.sections = (d.metadata && d.metadata.sections) || {};
+  hState.secDetails = (d.metadata && d.metadata.section_details) || {};
+  hState.lang = pack.lang; hState.page = 1;
+  var secCount = 0;
+  for(var k in hState.sections) if(hState.sections[k]) secCount++;
+  document.getElementById("hReaderMeta").textContent = bn(hState.hadiths.length) + " hadiths in total · " + (secCount ? bn(secCount) + " chapters (অধ্যায়) · " : "") + (pack.lang === "ben" ? "Bangla edition" : "English edition");
+  var sel = document.getElementById("hSectionSel");
+  sel.innerHTML = "";
+  var all = document.createElement("option"); all.value = "all"; all.textContent = "All chapters — সব অধ্যায়"; sel.appendChild(all);
+  Object.keys(hState.sections).sort(function(a, b){ return (+a) - (+b); }).forEach(function(key){
+    var name = hState.sections[key];
+    if(!name) return;
+    var o = document.createElement("option"); o.value = key;
+    var det = hState.secDetails[key];
+    o.textContent = bn(+key) + ". " + name + (det ? " (হাদিস " + bn(det.hadithnumber_first) + "–" + bn(det.hadithnumber_last) + ")" : "");
+    sel.appendChild(o);
+  });
+  sel.style.display = secCount ? "" : "none";
+  document.getElementById("hSearchInput").value = "";
+  applyHFilter();
+}
+function hSectionNameOf(num){
+  for(var key in hState.secDetails){
+    var det = hState.secDetails[key];
+    if(det && num >= det.hadithnumber_first && num <= det.hadithnumber_last) return hState.sections[key] || "";
+  }
+  return "";
+}
+function applyHFilter(){
+  var sec = document.getElementById("hSectionSel").value;
+  var q = document.getElementById("hSearchInput").value.trim().toLowerCase();
+  var det = sec !== "all" ? hState.secDetails[sec] : null;
+  hState.filtered = hState.hadiths.filter(function(h){
+    if(det && !(h.hadithnumber >= det.hadithnumber_first && h.hadithnumber <= det.hadithnumber_last)) return false;
+    if(q && ((h.text || "") + " " + h.hadithnumber).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  hState.page = 1;
+  renderHPage();
+}
+function renderHPage(){
+  var book = hState.book;
+  var status = document.getElementById("hReaderStatus");
+  var list = document.getElementById("hList");
+  var pager = document.getElementById("hPager");
+  list.innerHTML = "";
+  var total = hState.filtered.length;
+  var pages = Math.max(1, Math.ceil(total / hState.per));
+  if(hState.page > pages) hState.page = pages;
+  status.className = "api-status";
+  status.textContent = total ? (bn(total) + " hadiths" + (document.getElementById("hSectionSel").value !== "all" || document.getElementById("hSearchInput").value.trim() ? " matched your chapter / search" : " in this book") + " — page " + bn(hState.page) + " of " + bn(pages)) : "";
+  if(!total){
+    var e = document.createElement("div"); e.className = "empty";
+    e.textContent = "No hadith matched. Try a different chapter, or clear the search box.";
+    list.appendChild(e);
+    pager.hidden = true;
+    return;
+  }
+  var start = (hState.page - 1) * hState.per;
+  hState.filtered.slice(start, start + hState.per).forEach(function(h){
+    var row = document.createElement("div"); row.className = "h-row";
+    var top = document.createElement("div"); top.className = "ayah-top";
+    var badge = document.createElement("span"); badge.className = "ayah-num"; badge.textContent = bn(h.hadithnumber);
+    var lbl = document.createElement("span"); lbl.style.cssText = "font-size:13.5px;color:var(--accent);font-weight:700";
+    var secName = hSectionNameOf(h.hadithnumber);
+    lbl.textContent = book.bn + ", হাদিস " + bn(h.hadithnumber) + (secName ? " · " + secName : "");
+    top.appendChild(badge); top.appendChild(lbl); row.appendChild(top);
+    var tx = document.createElement("p"); tx.className = "h-text"; tx.textContent = h.text || ""; row.appendChild(tx);
+    if(h.grades && h.grades.length){
+      var g = document.createElement("div"); g.className = "h-grade";
+      g.textContent = h.grades.map(function(x){ return x.name + ": " + x.grade; }).join(" · ");
+      row.appendChild(g);
+    }
+    var acts = document.createElement("div"); acts.className = "ayah-acts";
+    var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-primary btn-sm"; pb.textContent = "Make poster";
+    pb.addEventListener("click", function(){
+      var full = h.text || "";
+      var clipped = full.length > 650 ? full.slice(0, 650).trim() + "…" : full;
+      var it = {id:"h-" + book.slug + "-" + h.hadithnumber, cat:"hadith", topic:book.bn, ar:"", bnText:clipped, ref:book.bn + ", হাদিস " + bn(h.hadithnumber)};
+      loadIntoStudio(it);
+      if(clipped !== full) toast("Long hadith — the poster uses the first part; the full text stays here in the book");
+      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+    });
+    var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn btn-ghost btn-sm"; cp.textContent = "Copy";
+    cp.addEventListener("click", function(){ copyText((h.text || "") + "\n— " + book.bn + ", হাদিস " + bn(h.hadithnumber)); });
+    acts.appendChild(pb); acts.appendChild(cp); row.appendChild(acts);
+    list.appendChild(row);
+  });
+  pager.hidden = pages <= 1;
+  document.getElementById("hPageInfo").textContent = "Page " + bn(hState.page) + " / " + bn(pages) + " · " + bn(total) + " hadiths";
+  document.getElementById("hPrevPage").disabled = hState.page <= 1;
+  document.getElementById("hNextPage").disabled = hState.page >= pages;
+}
+var hSearchTimer;
+document.getElementById("hSectionSel").addEventListener("change", applyHFilter);
+document.getElementById("hSearchInput").addEventListener("input", function(){ clearTimeout(hSearchTimer); hSearchTimer = setTimeout(applyHFilter, 250); });
+document.getElementById("hPrevPage").addEventListener("click", function(){ if(hState.page > 1){ hState.page--; renderHPage(); document.getElementById("hadithReader").scrollIntoView({behavior:"smooth", block:"start"}); } });
+document.getElementById("hNextPage").addEventListener("click", function(){ hState.page++; renderHPage(); document.getElementById("hadithReader").scrollIntoView({behavior:"smooth", block:"start"}); });
+document.getElementById("hCloseReader").addEventListener("click", function(){ document.getElementById("hadithReader").hidden = true; document.getElementById("hadith").scrollIntoView({behavior:"smooth"}); });
+renderBookGrid();
 </script>
 </body>
 </html>
