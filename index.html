@@ -1293,6 +1293,7 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
             <p id="apUserCount" style="color:var(--muted); font-size:14px; margin:0 0 12px" aria-live="polite"></p>
             <div id="adminUsers"></div>
             <p class="ap-note" id="apUsersNote" style="margin-top:6px"></p>
+            <div id="apFsHelp"></div>
           </section>
 
           <!-- CONTENT & PACKS -->
@@ -2987,6 +2988,16 @@ function renderDashboardSchedule(){
    are failure-safe: if Firestore is not enabled yet, the panel falls
    back to this session's accounts and says so in the panel. */
 var fsUsersLoaded = false, fsUsersError = "", fsLoadInFlight = false;
+var fsUsersCount = -1, fsWriteError = "", fsLastSync = "", fsUnsub = null;
+/* A failed Firestore write is NEVER swallowed silently any more: the
+   error code is kept and shown in the Admin Panel, so a blocked save
+   (usually security rules) is visible instead of users "vanishing". */
+function noteFsWrite(err){
+  var code = err ? ((err && err.code) ? err.code : "write-failed") : "";
+  if(code === fsWriteError) return;
+  fsWriteError = code;
+  if(document.body.classList.contains("admin-open") && typeof renderAdmin === "function") renderAdmin();
+}
 function profilePayload(u){
   return {name:u.name||"", email:(u.email||"").toLowerCase(), uid:u.uid||"", plan:u.plan||"free", role:u.role||"user", verified:!!u.verified, status:u.status||"active", planExpires:u.planExpires||"", joined:u.joined||todayStr(), updatedAt:todayStr()};
 }
@@ -2994,12 +3005,12 @@ function saveUserProfile(u){
   if(!fbDb || !u || !u.email) return;
   var payload = profilePayload(u);
   try{
-    if(u.uid){ fbDb.collection("users").doc(u.uid).set(payload, {merge:true}).catch(function(){}); return; }
+    if(u.uid){ fbDb.collection("users").doc(u.uid).set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); return; }
     fbDb.collection("users").where("email","==",payload.email).limit(1).get().then(function(qs){
-      if(!qs.empty){ qs.forEach(function(doc){ u.uid = doc.id; payload.uid = doc.id; doc.ref.set(payload, {merge:true}).catch(function(){}); }); }
-      else { fbDb.collection("users").doc(payload.email).set(payload, {merge:true}).catch(function(){}); }
-    }).catch(function(){});
-  }catch(e){}
+      if(!qs.empty){ qs.forEach(function(doc){ u.uid = doc.id; payload.uid = doc.id; doc.ref.set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); }); }
+      else { fbDb.collection("users").doc(payload.email).set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); }
+    }).catch(function(err){ noteFsWrite(err); });
+  }catch(e){ noteFsWrite(e); }
 }
 /* On login: load this user's stored profile (admin-set plan / verified /
    blocked win over fresh-session defaults), or create it if it is new. */
@@ -3055,62 +3066,137 @@ function syncOwnProfile(fbUser, localU){
             setCurrentUser(null);
             return;
           }
-          ref.set(profilePayload(localU), {merge:true}).catch(function(){});
+          ref.set(profilePayload(localU), {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
           setCurrentUser(localU);
         }).catch(function(){
           localU.uid = fbUser.uid;
           normUser(localU);
-          ref.set(profilePayload(localU), {merge:true}).catch(function(){});
+          ref.set(profilePayload(localU), {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
         });
       }
     }).catch(function(){});
   }catch(e){}
 }
-/* Read EVERY profile in the collection and merge it into usersDB. */
-function loadAllUsersFromFirestore(){
-  if(!fbDb || fsLoadInFlight) return;
-  fsLoadInFlight = true;
+/* Merge ONE Firestore profile doc into usersDB. A doc whose data has
+   no email field is still used when its document id IS the email
+   (profiles the admin added for Console-created accounts). */
+function mergeFsUserDoc(doc){
+  var d = doc.data() || {};
+  var email = (d.email || "").toLowerCase();
+  if(!email && doc.id && doc.id.indexOf("@") > 0) email = doc.id.toLowerCase();
+  if(!email) return;
+  var docUid = (doc.id && doc.id.indexOf("@") < 0) ? doc.id : (d.uid || "");
+  var u = findUser(email);
+  if(u){
+    if(d.name) u.name = d.name;
+    if(docUid) u.uid = docUid;
+    if(d.plan) u.plan = d.plan;
+    if(d.role) u.role = d.role;
+    if(d.verified !== undefined) u.verified = !!d.verified;
+    if(d.status) u.status = d.status;
+    if(d.planExpires !== undefined) u.planExpires = d.planExpires || "";
+    if(d.joined) u.joined = d.joined;
+    u._fb = true; u._fs = true;
+    normUser(u);
+  } else {
+    var nu = {name:d.name || email.split("@")[0], email:email, pass:"", uid:docUid, plan:d.plan || "free", role:d.role || "user", verified:!!d.verified, status:d.status || "active", planExpires:d.planExpires || "", joined:d.joined || "", _fb:true, _fs:true};
+    normUser(nu); usersDB.push(nu);
+  }
+}
+function applyFsSnapshot(qs){
+  fsUsersLoaded = true; fsUsersError = ""; fsUsersCount = qs.size;
+  fsLastSync = new Date().toLocaleTimeString("en-GB");
+  qs.forEach(mergeFsUserDoc);
+  updateDashboard();
+}
+function fsFail(err){
+  fsUsersError = (err && err.code) ? err.code : "firestore-unavailable";
+  updateDashboard();
+}
+/* Read EVERY profile in the "users" collection. A live listener keeps
+   the panel in sync the moment Firestore changes, and opening the
+   panel (or the Reload button) also forces a fresh read straight from
+   the server, so a stale cache can never hide a user. */
+function loadAllUsersFromFirestore(force){
+  if(!fbDb) return;
+  if(force){
+    try{ fbDb.collection("users").get({source:"server"}).then(applyFsSnapshot).catch(fsFail); }
+    catch(e){ fsFail(e); }
+  }
+  if(fsUnsub) return;
   try{
-    fbDb.collection("users").get().then(function(qs){
-      fsLoadInFlight = false; fsUsersLoaded = true; fsUsersError = "";
-      qs.forEach(function(doc){
-        var d = doc.data() || {};
-        var email = (d.email || "").toLowerCase();
-        if(!email) return;
-        var u = findUser(email);
-        if(u){
-          if(d.name) u.name = d.name;
-          u.uid = d.uid || doc.id;
-          if(d.plan) u.plan = d.plan;
-          if(d.role) u.role = d.role;
-          if(d.verified !== undefined) u.verified = !!d.verified;
-          if(d.status) u.status = d.status;
-          if(d.planExpires !== undefined) u.planExpires = d.planExpires || "";
-          if(d.joined) u.joined = d.joined;
-          u._fb = true; u._fs = true;
-          normUser(u);
-        } else {
-          var nu = {name:d.name || email.split("@")[0], email:email, pass:"", uid:d.uid || doc.id, plan:d.plan || "free", role:d.role || "user", verified:!!d.verified, status:d.status || "active", planExpires:d.planExpires || "", joined:d.joined || "", _fb:true, _fs:true};
-          normUser(nu); usersDB.push(nu);
-        }
-      });
-            updateDashboard();
-    }).catch(function(err){
-      fsLoadInFlight = false;
-      fsUsersError = (err && err.code) ? err.code : "firestore-unavailable";
-            updateDashboard();
+    fsUnsub = fbDb.collection("users").onSnapshot(applyFsSnapshot, function(err){
+      fsUnsub = null;
+      fsFail(err);
     });
-  }catch(e){ fsLoadInFlight = false; fsUsersError = "firestore-unavailable"; }
+  }catch(e){ fsFail(e); }
+}
+/* The exact Firestore security rules this app needs. Shown in the
+   panel whenever Firestore answers "permission-denied": the database
+   exists, but its rules block the panel until these are published. */
+var FS_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{docId} {\n      allow read, write: if request.auth != null && request.auth.token.email == '" + ADMIN_EMAIL + "';\n      allow read, write: if request.auth != null && (request.auth.uid == docId || request.auth.token.email == docId);\n    }\n  }\n}";
+var apFsSig = "";
+function renderFsHelp(){
+  var box = document.getElementById("apFsHelp"); if(!box) return;
+  if(!firebaseReady){ if(apFsSig){ box.innerHTML = ""; apFsSig = ""; } return; }
+  var showRules = fsUsersError === "permission-denied" || fsUsersError === "not-found" || fsWriteError === "permission-denied";
+  var sig = fsUsersError + "|" + fsWriteError + "|" + fsUsersCount + "|" + fsLastSync + "|" + (showRules ? "R" : "");
+  if(sig === apFsSig) return;
+  apFsSig = sig;
+  box.innerHTML = "";
+  var row = document.createElement("div");
+  row.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0";
+  var st = document.createElement("span");
+  st.style.cssText = "font-size:13.5px;color:var(--muted)";
+  if(fsUsersError) st.textContent = "Firestore user list: could not load — " + fsUsersError + ".";
+  else if(fsUsersCount >= 0) st.textContent = "Firestore user list: " + bn(fsUsersCount) + (fsUsersCount === 1 ? " profile" : " profiles") + " loaded" + (fsLastSync ? " · synced " + fsLastSync : "") + ".";
+  else st.textContent = "Firestore user list: loading…";
+  row.appendChild(st);
+  var rb = document.createElement("button"); rb.type = "button"; rb.className = "btn btn-ghost btn-sm"; rb.textContent = "↻ Reload user list";
+  rb.addEventListener("click", function(){
+    apFsSig = "";
+    loadAllUsersFromFirestore(true);
+    renderAdmin();
+    toast("Reloading the user list from Firestore…");
+  });
+  row.appendChild(rb);
+  box.appendChild(row);
+  if(fsWriteError && fsWriteError !== fsUsersError){
+    var w = document.createElement("p"); w.className = "ap-note"; w.style.cssText = "margin:8px 0 0;color:var(--danger)";
+    w.textContent = "Saving changes to Firestore is failing (" + fsWriteError + ") — verify / plan / block changes are not being stored. This is the Firestore security rules: publish the rules below to fix it.";
+    box.appendChild(w);
+  }
+  if(showRules){
+    var card = document.createElement("div"); card.className = "ap-card"; card.style.marginTop = "12px";
+    var h = document.createElement("h3"); h.textContent = "Fix: publish these Firestore rules (one time)";
+    var p = document.createElement("p"); p.className = "ap-note";
+    p.textContent = "Your Firestore database already exists — nothing to create. Open Firebase Console → Firestore Database → Rules, replace everything with the text below, and click Publish. Then tap “Reload user list” above. These rules let signed-in users keep their own profile and let only the admin account (" + ADMIN_EMAIL + ") read and manage the full user list.";
+    var ta = document.createElement("textarea"); ta.className = "ap-input"; ta.readOnly = true; ta.rows = 10;
+    ta.style.cssText = "width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;white-space:pre";
+    ta.value = FS_RULES;
+    var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn btn-gold btn-sm"; cp.textContent = "Copy rules";
+    cp.style.marginTop = "10px";
+    cp.addEventListener("click", function(){
+      ta.select();
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(FS_RULES).then(function(){ toast("Rules copied — paste them in Firestore → Rules → Publish"); }, function(){ toast("Rules selected — press Ctrl+C to copy"); });
+      } else {
+        try{ document.execCommand("copy"); toast("Rules copied — paste them in Firestore → Rules → Publish"); }catch(e){ toast("Rules selected — press Ctrl+C to copy"); }
+      }
+    });
+    card.appendChild(h); card.appendChild(p); card.appendChild(ta); card.appendChild(cp);
+    box.appendChild(card);
+  }
 }
 /* Admin actions on a user record are saved back to Firestore. */
 function persistUserChange(u){ saveUserProfile(u); }
 function deleteUserProfile(u){
   if(!fbDb || !u || !u.email) return;
   try{
-    if(u.uid) fbDb.collection("users").doc(u.uid).delete().catch(function(){});
+    if(u.uid) fbDb.collection("users").doc(u.uid).delete().catch(function(err){ noteFsWrite(err); });
     fbDb.collection("users").where("email","==",u.email.toLowerCase()).limit(5).get().then(function(qs){
-      qs.forEach(function(doc){ doc.ref.delete().catch(function(){}); });
-    }).catch(function(){});
+      qs.forEach(function(doc){ doc.ref.delete().catch(function(err){ noteFsWrite(err); }); });
+    }).catch(function(err){ noteFsWrite(err); });
   }catch(e){}
 }
 
@@ -3209,8 +3295,9 @@ function openAdminPanel(){
   document.body.classList.add("admin-open");
     renderAdmin();
   /* Pull the FULL Firestore user list — every Firebase user, not just
-     the accounts this session has seen — then re-render with it. */
-  loadAllUsersFromFirestore();
+     the accounts this session has seen — fresh from the server, then
+     re-render with it. */
+  loadAllUsersFromFirestore(true);
   window.scrollTo(0,0);
 }
 function closeAdminPanel(){ document.body.classList.remove("admin-open"); }
@@ -3664,12 +3751,17 @@ function renderAdmin(){
   if(note){
     if(!firebaseReady){
       note.textContent = "Session mode: Firebase is not connected, so accounts created here last only for this browser session.";
+    } else if(fsUsersError === "permission-denied"){
+      note.textContent = "Firestore is created and connected — but its security rules are blocking this panel (error: permission-denied), so the user list cannot be read and changes cannot be saved. Nothing to create: publish the rules shown below once (Firebase Console → Firestore Database → Rules → Publish), then tap “Reload user list”.";
+    } else if(fsUsersError === "not-found"){
+      note.textContent = "Firebase Auth is connected, but Firestore reports no database for this project yet (not-found). Create it once: Firebase Console → Build → Firestore Database → Create database → Start in production mode — then paste the rules shown below in the Rules tab, Publish, and tap “Reload user list”.";
     } else if(fsUsersError){
-      note.textContent = "Firebase Auth is connected, but the shared user list (Firestore) could not be loaded — " + fsUsersError + ". Enable Cloud Firestore in Firebase Console → Build → Firestore Database → Create database, then reopen this panel. Until then, this panel shows this session's accounts plus any profiles already saved in Firestore.";
+      note.textContent = "Firebase Auth is connected, but the Firestore user list could not be loaded (" + fsUsersError + "). Check your connection, then tap “Reload user list” below. Until it loads, this panel shows the accounts seen in this session.";
     } else {
       note.textContent = "User list source: the shared Firestore “users” collection. Every sign-up and login saves a profile there, so this panel shows ALL Firebase users and the list survives reloads, code pushes and redeploys. An account created directly in Firebase Console joins the list on its next login — or right away, if you add its email once in “Add a user created in Firebase Console” under Create User ID. Verify / plan / block changes are saved back to Firestore. Deleting removes the profile from this panel and Firestore — to erase the Firebase login itself, also delete it in Firebase Console → Authentication → Users.";
     }
   }
+  renderFsHelp();
 
   /* Used / Done list with per-item undo */
   var ul = document.getElementById("adminUsedList");
@@ -3700,7 +3792,13 @@ function renderAdmin(){
   var fb = document.getElementById("firebaseBox");
   if(fb){
     if(firebaseReady){
-      fb.innerHTML = "<b style='color:var(--accent)'>Firebase Auth is connected.</b> Login, sign-up and the admin account are stored in your Firebase project and survive reloads. Every account's profile is also saved to the Firestore <b>users</b> collection, so the Admin Panel lists <b>all</b> users — not just the ones seen in this session. If the panel reports a Firestore error, create the database in Firebase Console → Build → Firestore Database → Create database, then reopen the panel.";
+      var fsLine = "";
+      if(fsUsersError === "permission-denied") fsLine = " <b style='color:var(--danger)'>Firestore is created, but its security rules block this panel (permission-denied)</b> — publish the rules shown under the Users tab once, then reload the user list.";
+      else if(fsUsersError === "not-found") fsLine = " <b style='color:var(--danger)'>Firestore reports no database yet (not-found)</b> — create it in Firebase Console → Build → Firestore Database → Create database, publish the rules shown under the Users tab, then reload the user list.";
+      else if(fsUsersError) fsLine = " <b style='color:var(--danger)'>Firestore user list could not be loaded (" + fsUsersError + ")</b> — use “Reload user list” under the Users tab.";
+      else if(fsUsersCount >= 0) fsLine = " Firestore <b>users</b> collection: <b>" + bn(fsUsersCount) + " profile" + (fsUsersCount === 1 ? "" : "s") + "</b> loaded" + (fsLastSync ? " · synced " + fsLastSync : "") + ".";
+      if(fsWriteError) fsLine += " <b style='color:var(--danger)'>Saving profiles to Firestore is failing (" + fsWriteError + ")</b> — publish the rules shown under the Users tab to fix saving.";
+      fb.innerHTML = "<b style='color:var(--accent)'>Firebase Auth is connected.</b> Login, sign-up and the admin account are stored in your Firebase project and survive reloads. Every account's profile is also saved to the Firestore <b>users</b> collection, so the Admin Panel lists <b>all</b> users — not just the ones seen in this session." + fsLine;
     } else {
       fb.innerHTML = "<b>Firebase is not connected yet</b> — right now accounts last only for this browser session. To switch on permanent Firebase login:" +
         "<ol>" +
