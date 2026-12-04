@@ -345,15 +345,159 @@ footer{border-top:1px solid var(--line); padding:36px 0 44px; background:var(--b
 .add-task input[type=text]{flex:1 1 220px; background:var(--bg); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 12px; font-size:16px}
 .g-actions{position:absolute; top:8px; right:8px; display:flex; gap:6px}
 
-/* Admin dashboard */
-.admin-wrap{display:none; margin-top:22px; margin-bottom:8px}
-.admin-wrap.show{display:block}
-.admin-card{background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
-.admin-card h2{margin:0; font-family:'Lora',Georgia,serif; font-size:22px}
-.admin-sub{color:var(--muted); font-size:14.5px; margin:8px 0 0}
-.admin-h{font-size:16.5px; margin:24px 0 10px}
+/* ===== Admin Panel — a separate full-screen view, apart from the site ===== */
+#adminView{display:none}
+body.admin-open #adminView{display:block}
+body.admin-open main, body.admin-open footer, body.admin-open .mobile-nav, body.admin-open .back-top{display:none !important}
+.ap-shell{max-width:1240px; margin:22px auto 40px; padding:0 14px}
+.ap-frame{display:grid; grid-template-columns:248px minmax(0,1fr); background:var(--surface); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); overflow:hidden; min-height:78vh}
+/* Sidebar */
+.ap-side{border-right:1px solid var(--line); background:var(--bg); padding:20px 14px; display:flex; flex-direction:column; gap:2px}
+.ap-brand{display:flex; align-items:center; gap:10px; padding:2px 8px 18px; font-family:'Lora',Georgia,serif; font-weight:700; font-size:18px; color:var(--ink)}
+.ap-shield{width:38px; height:38px; border-radius:10px; background:var(--gold); color:#1c1607; display:grid; place-items:center; flex:none}
+.ap-shield svg{width:21px; height:21px}
+.ap-sec{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:14px 10px 6px}
+.ap-tab{display:flex; align-items:center; gap:11px; width:100%; text-align:left; background:transparent; border:1.5px solid transparent; border-radius:12px; padding:10px 12px; font-size:15px; font-weight:600; color:var(--ink2); cursor:pointer; min-height:46px}
+.ap-tab svg{width:19px; height:19px; flex:none}
+.ap-tab:hover{background:var(--surface2); color:var(--ink)}
+.ap-tab.active{background:var(--surface); color:var(--ink); border-color:var(--accent); box-shadow:0 2px 10px rgba(0,120,60,.10)}
+.ap-count{margin-left:auto; background:var(--gold); color:#1c1607; font-size:12px; font-weight:700; border-radius:999px; padding:1px 8px; min-width:22px; text-align:center}
+.ap-side-foot{margin-top:auto; padding-top:18px}
+.ap-profile{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:10px}
+.ap-profile .avatar{width:38px; height:38px; font-size:16px}
+.ap-profile b{display:block; font-size:14.5px; line-height:1.25; overflow-wrap:anywhere}
+.ap-profile span{display:block; font-size:12.5px; color:var(--muted); overflow-wrap:anywhere}
+.ap-side-foot .btn{width:100%}
+/* Main column + top bar */
+.ap-main{min-width:0; display:flex; flex-direction:column}
+.ap-topbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:18px 24px; border-bottom:1px solid var(--line)}
+.ap-greet h2{margin:0; font-size:21px; font-weight:700; line-height:1.25}
+.ap-greet p{margin:1px 0 0; color:var(--muted); font-size:13.5px}
+.ap-topsearch{margin-left:auto; position:relative; flex:0 1 300px; min-width:190px}
+.ap-topsearch svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none}
+.ap-topsearch input{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:999px; color:var(--ink); padding:10px 64px 10px 40px; font-size:15px; min-height:46px}
+.ap-kbd{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:2px 7px; pointer-events:none}
+.ap-iconbtn{position:relative}
+.ap-iconbtn .dot{position:absolute; top:7px; right:7px; min-width:17px; height:17px; border-radius:999px; background:var(--gold); color:#1c1607; font-size:10.5px; font-weight:800; display:grid; place-items:center; padding:0 4px}
+.ap-body{padding:22px 24px 26px}
+.ap-page[hidden]{display:none}
+.ap-page-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+.ap-page-head h3{margin:0; font-family:'Lora',Georgia,serif; font-size:24px}
+.ap-pill{font-size:13px; font-weight:700; background:var(--surface2); color:var(--ink2); border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+.ap-page-sub{color:var(--muted); font-size:14.5px; margin:0 0 18px}
+/* Stat cards */
+.ap-stat-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:16px}
+.ap-stat-card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px 20px; box-shadow:0 4px 18px rgba(6,40,22,.05)}
+.ap-stat-label{font-size:14.5px; font-weight:600; color:var(--ink2)}
+.ap-stat-num{font-size:clamp(28px,3.4vw,38px); font-weight:800; line-height:1.15; margin:6px 0 2px; font-variant-numeric:tabular-nums}
+.ap-stat-num small{font-size:.52em; color:var(--muted); font-weight:700}
+.ap-stat-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:8px}
+.ap-stat-sub{font-size:13.5px; color:var(--muted)}
+.ap-stat-sub b{color:var(--accent)}
+.ap-bars{display:flex; align-items:flex-end; gap:5px; height:44px; flex:none}
+.ap-bars i{display:block; width:15px; border-radius:4px 4px 2px 2px; background:var(--accent-soft); min-height:5px}
+.ap-bars i:last-child{background:var(--gold)}
+.ap-split{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.ap-split .vs{align-self:center; width:30px; height:30px; flex:none; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface)}
+.ap-splitbar{display:flex; gap:5px; margin-top:14px}
+.ap-splitbar i{display:block; height:11px; border-radius:99px; background:var(--accent)}
+.ap-splitbar i:last-child{background:var(--gold-bright)}
+.ap-mini-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:12px; margin-bottom:16px}
+.ap-mini{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.ap-mini b{display:block; font-size:21px; color:var(--accent); font-variant-numeric:tabular-nums}
+.ap-mini span{font-size:12.5px; color:var(--muted)}
+/* Overview grid: table + donut */
+.ap-ov-grid{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:16px; align-items:stretch}
+.ap-card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px; box-shadow:0 4px 18px rgba(6,40,22,.05); margin-bottom:16px}
+.ap-ov-grid .ap-card{margin-bottom:0}
+.ap-card h3{margin:0 0 6px; font-family:'Lora',Georgia,serif; font-size:19px}
+.ap-card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.ap-card-head h3{margin:0}
+.ap-note{color:var(--muted); font-size:14px; margin:0 0 14px}
+.ap-tablewrap{overflow-x:auto}
+table.ap-table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:520px}
+.ap-table th{text-align:left; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line)}
+.ap-table td{padding:10px; border-bottom:1px solid var(--line); vertical-align:middle}
+.ap-table tr:last-child td{border-bottom:0}
+.ap-table .who{display:flex; align-items:center; gap:10px; min-width:0}
+.ap-table .who .avatar{width:34px; height:34px; font-size:14px}
+.ap-table .who b{display:block; line-height:1.3; overflow-wrap:anywhere}
+.ap-table .who span{display:block; font-size:12.5px; color:var(--muted); overflow-wrap:anywhere}
+.ap-pager{display:flex; align-items:center; gap:6px; margin-top:14px; flex-wrap:wrap}
+.ap-pager .info{font-size:13.5px; color:var(--muted); margin-right:auto}
+.ap-pager button{min-width:36px; height:36px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink2); font-weight:600; cursor:pointer; padding:0 8px}
+.ap-pager button.active{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.ap-pager button:disabled{opacity:.4; cursor:default}
+.pill{font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.pill svg{width:12px; height:12px}
+.pill.green{background:var(--accent-soft); color:var(--accent)}
+.pill.gold{background:var(--gold-soft); color:var(--gold)}
+.pill.red{background:color-mix(in srgb, var(--danger) 13%, transparent); color:var(--danger)}
+.pill.gray{background:var(--surface2); color:var(--ink2)}
+/* Donut */
+.ap-donut-wrap{display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:6px}
+.ap-donut{position:relative; width:190px; height:190px}
+.ap-donut svg{transform:rotate(-90deg)}
+.ap-donut-c{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.ap-donut-c b{font-size:34px; font-weight:800; color:var(--accent); line-height:1}
+.ap-donut-c span{font-size:12.5px; color:var(--muted); margin-top:4px}
+.ap-legend{display:flex; gap:22px; flex-wrap:wrap; justify-content:center; margin-top:10px}
+.ap-legend div{text-align:center; font-size:13.5px; color:var(--muted)}
+.ap-legend b{display:block; font-size:16px; color:var(--ink)}
+.ap-legend .ld{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px}
+/* CTA banner */
+.ap-cta{margin-top:16px; border-radius:18px; padding:24px; background:linear-gradient(115deg, var(--hero1), var(--hero2) 60%, var(--hero3)); border:1px solid var(--line); display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.ap-cta h3{margin:0 0 4px; font-family:'Lora',Georgia,serif; font-size:21px}
+.ap-cta p{margin:0; color:var(--ink2); font-size:14.5px; max-width:52ch}
+.ap-cta .btn{margin-left:auto}
+/* Users management */
 .admin-actions{display:flex; gap:8px; flex-wrap:wrap}
 .admin-user-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:14.5px}
+.ap-form-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px}
+.ap-input{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 12px; font-size:16px; line-height:1.6}
+.ap-toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px}
+.ap-search{flex:1 1 220px; position:relative}
+.ap-search input{width:100%; background:var(--surface); border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 12px 10px 40px; font-size:16px; min-height:46px}
+.ap-search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:19px; height:19px; color:var(--muted); pointer-events:none}
+.ap-user{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px}
+.ap-user.is-blocked{opacity:.78; border-color:var(--danger)}
+.ap-user-top{display:flex; gap:12px; align-items:flex-start}
+.ap-user .avatar{width:42px; height:42px; font-size:17px}
+.ap-user-id{min-width:0; flex:1 1 auto}
+.ap-user-id b{font-size:16px; overflow-wrap:anywhere}
+.ap-user-id .em{display:block; color:var(--muted); font-size:13.5px; overflow-wrap:anywhere}
+.ap-user-id .meta{display:block; color:var(--muted); font-size:12.5px; margin-top:2px}
+.ap-badges{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+.vbadge{font-size:12px; font-weight:700; letter-spacing:.02em; padding:3px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px}
+.vbadge svg{width:12px; height:12px}
+.vbadge.ok{background:var(--accent-soft); color:var(--accent)}
+.vbadge.pend{background:var(--gold-soft); color:var(--gold)}
+.vbadge.block{background:color-mix(in srgb, var(--danger) 13%, transparent); color:var(--danger)}
+.vbadge.plan{background:var(--surface2); color:var(--ink2)}
+.vbadge.plan.pro{background:var(--gold-soft); color:var(--gold)}
+.ap-user-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); align-items:center}
+.ap-user-actions .sel{min-height:38px; padding:5px 10px; font-size:14px}
+.btn-danger{background:transparent; color:var(--danger); border:1px solid var(--danger)}
+.btn-danger:hover{background:color-mix(in srgb, var(--danger) 10%, transparent)}
+.btn-danger-solid{background:var(--danger); color:#fff}
+.btn-danger-solid:hover{filter:brightness(1.08)}
+.ap-empty{color:var(--muted); font-size:14.5px; border:1px dashed var(--line); border-radius:12px; padding:16px; text-align:center; margin:0}
+@media (max-width:1020px){
+  .ap-stat-grid{grid-template-columns:1fr}
+  .ap-ov-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .ap-frame{grid-template-columns:1fr; min-height:0}
+  .ap-side{border-right:0; border-bottom:1px solid var(--line); padding:14px}
+  .ap-brand{padding-bottom:10px}
+  .ap-sec{display:none}
+  .ap-tab{width:auto; display:inline-flex; margin:0 4px 6px 0}
+  .ap-side-foot{display:none}
+  .ap-body{padding:16px}
+  .ap-topbar{padding:14px 16px}
+  .ap-topsearch{margin-left:0; flex:1 1 100%; order:3}
+  .ap-cta .btn{margin-left:0}
+}
 .firebase-box{background:var(--bg); border:1px dashed var(--gold); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink2); line-height:1.6}
 .firebase-box ol{margin:8px 0 0; padding-left:20px}
 .firebase-box li{margin:4px 0}
@@ -517,6 +661,7 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
       <span class="user-chip" id="userChip">
         <span class="avatar" id="userAvatar">?</span>
         <span><span class="uname" id="userName"></span><br><span class="uplan" id="userPlan"></span></span>
+        <button class="btn btn-gold btn-sm" id="adminOpenBtn" type="button" style="display:none">Admin Panel</button>
         <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
       </span>
     </div>
@@ -598,43 +743,8 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
         <a class="btn btn-ghost btn-sm" href="#gallery">My gallery</a>
         <a class="btn btn-ghost btn-sm" href="#planner">View planner</a>
         <button class="btn btn-gold btn-sm" id="dashUpgrade">See Pro plan</button>
+        <button class="btn btn-gold btn-sm" id="dashAdminBtn" type="button" style="display:none">Open Admin Panel</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ADMIN DASHBOARD (visible only when logged in as Admin) -->
-  <div class="wrap admin-wrap" id="adminPanel">
-    <div class="admin-card">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <h2>Admin Dashboard</h2>
-        <span class="tag gold">ADMIN · FULL ACCESS</span>
-      </div>
-      <p class="admin-sub">Signed in as <b id="adminEmailLabel">admin@wazmedia.app</b> — every feature is unlocked for you: all 8 paper themes, watermark-free downloads, bulk ZIP packs, and full control of users, Done marks and the planner below.</p>
-      <div class="dash-stats">
-        <div class="dash-stat"><b id="aStatTotal">0</b><span>Sayings in library</span></div>
-        <div class="dash-stat"><b id="aStatUsed">0</b><span>Used — Done</span></div>
-        <div class="dash-stat"><b id="aStatFresh">0</b><span>Fresh left</span></div>
-        <div class="dash-stat"><b id="aStatGallery">0</b><span>Gallery posters</span></div>
-        <div class="dash-stat"><b id="aStatDownloads">0</b><span>Downloads</span></div>
-        <div class="dash-stat"><b id="aStatUsers">0</b><span>Registered users</span></div>
-        <div class="dash-stat"><b id="aStatPlan">0</b><span>Planner tasks done</span></div>
-        <div class="dash-stat"><b id="aStatPack">None</b><span>Current bulk pack</span></div>
-      </div>
-      <h3 class="admin-h">Registered users — plan control</h3>
-      <div id="adminUsers"></div>
-      <h3 class="admin-h">Quick actions</h3>
-      <div class="admin-actions">
-        <button class="btn btn-primary btn-sm" id="adminGenWeekly" type="button">Generate Weekly pack</button>
-        <button class="btn btn-primary btn-sm" id="adminGenMonthly" type="button">Generate Monthly pack</button>
-        <button class="btn btn-gold btn-sm" id="adminZip" type="button">Download pack ZIP</button>
-        <button class="btn btn-ghost btn-sm" id="adminClearUsed" type="button">Clear all Done marks</button>
-        <button class="btn btn-ghost btn-sm" id="adminResetPlan" type="button">Reset planner ticks</button>
-        <button class="btn btn-ghost btn-sm" id="adminClearGallery" type="button">Clear gallery</button>
-      </div>
-      <h3 class="admin-h">Used / Done sayings</h3>
-      <div id="adminUsedList"></div>
-      <h3 class="admin-h">Firebase connection</h3>
-      <div class="firebase-box" id="firebaseBox"></div>
     </div>
   </div>
 
@@ -965,6 +1075,239 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
 
 </main>
 
+<!-- ============ ADMIN PANEL — separate view, only for the admin account ============ -->
+<div id="adminView" role="region" aria-label="Admin Panel">
+  <div class="ap-shell">
+    <div class="ap-frame">
+
+      <aside class="ap-side" aria-label="Admin sections">
+        <div class="ap-brand">
+          <span class="ap-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+          Waz Admin
+        </div>
+
+        <p class="ap-sec">General</p>
+        <button class="ap-tab active" type="button" data-atab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Overview</button>
+        <button class="ap-tab" type="button" data-atab="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M17.5 14.7c1.7.6 2.7 1.9 3 4.3"/></svg>Users<span class="ap-count" id="apPendingCount" style="display:none">0</span></button>
+
+        <p class="ap-sec">Tools</p>
+        <button class="ap-tab" type="button" data-atab="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Content &amp; Packs</button>
+        <button class="ap-tab" type="button" data-atab="users" data-focus="apNewName"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="8" r="3.5"/><path d="M4.5 19c.6-3 2.7-4.5 5.5-4.5 1 0 1.9.2 2.7.6M18.5 8v6M15.5 11h6"/></svg>Create User ID</button>
+
+        <p class="ap-sec">Other</p>
+        <button class="ap-tab" type="button" data-atab="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg>System</button>
+        <button class="ap-tab" type="button" id="adminBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>Back to site</button>
+
+        <div class="ap-side-foot">
+          <div class="ap-profile">
+            <span class="avatar" id="apProfileAvatar">A</span>
+            <div style="min-width:0"><b id="apProfileName">Site Admin</b><span id="adminEmailLabel">admin@wazmedia.app</span></div>
+          </div>
+          <button class="btn btn-ghost" type="button" id="adminLogoutBtn">Log out</button>
+        </div>
+      </aside>
+
+      <div class="ap-main">
+        <div class="ap-topbar">
+          <div class="ap-greet">
+            <h2 id="apGreeting">Assalamu Alaikum, Admin</h2>
+            <p>Welcome back to the Waz Media admin panel</p>
+          </div>
+          <div class="ap-topsearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="apTopSearch" placeholder="Search users…" aria-label="Search users">
+            <span class="ap-kbd">⌘ + F</span>
+          </div>
+          <button class="icon-btn ap-iconbtn" type="button" id="apIconPending" aria-label="Pending verification" title="Pending verification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span class="dot" id="apPendingDot" style="display:none">0</span></button>
+          <button class="icon-btn" type="button" id="apIconPlans" aria-label="Plans" title="User plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6Z"/><path d="M5 21h14"/></svg></button>
+          <button class="icon-btn" type="button" id="apIconSystem" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg></button>
+          <button class="btn btn-gold" type="button" id="apExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export Data</button>
+        </div>
+
+        <div class="ap-body">
+          <!-- OVERVIEW -->
+          <section class="ap-page" id="apPage-overview">
+            <div class="ap-page-head"><h3>Dashboard</h3><span class="ap-pill" id="apHeadPill">0 users</span></div>
+            <p class="ap-page-sub">Everything about your users, plans and posters — in one place.</p>
+
+            <div class="ap-stat-grid">
+              <div class="ap-stat-card">
+                <span class="ap-stat-label">Total Users</span>
+                <div class="ap-stat-num" id="aStatUsers">0</div>
+                <div class="ap-stat-foot">
+                  <span class="ap-stat-sub" id="aStatUsersSub">—</span>
+                  <div class="ap-bars" id="aBarsUsers" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="ap-stat-card">
+                <span class="ap-stat-label">Pro Users</span>
+                <div class="ap-stat-num" id="aStatPro">0</div>
+                <div class="ap-stat-foot">
+                  <span class="ap-stat-sub" id="aStatProSub">—</span>
+                  <div class="ap-bars" id="aBarsPro" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="ap-stat-card">
+                <div class="ap-split">
+                  <div><span class="ap-stat-label">Library Sayings</span><div class="ap-stat-num" id="aStatTotal">0</div></div>
+                  <span class="vs">Vs</span>
+                  <div style="text-align:right"><span class="ap-stat-label">Quran Ayahs</span><div class="ap-stat-num">6,236</div></div>
+                </div>
+                <div class="ap-splitbar" aria-hidden="true"><i id="aSplitSayings"></i><i id="aSplitQuran"></i></div>
+                <p class="ap-stat-sub" style="margin:10px 0 0">Plus the Full Quran (114 surahs) and 10 hadith books — Bukhari, Muslim &amp; more.</p>
+              </div>
+            </div>
+
+            <div class="ap-mini-grid">
+              <div class="ap-mini"><b id="aStatVerified">0</b><span>Verified users</span></div>
+              <div class="ap-mini"><b id="aStatPending">0</b><span>Pending verification</span></div>
+              <div class="ap-mini"><b id="aStatFree">0</b><span>Free users</span></div>
+              <div class="ap-mini"><b id="aStatBlocked">0</b><span>Blocked</span></div>
+              <div class="ap-mini"><b id="aStatGallery">0</b><span>Posters saved</span></div>
+              <div class="ap-mini"><b id="aStatDownloads">0</b><span>Downloads</span></div>
+              <div class="ap-mini"><b id="aStatUsed">0</b><span>Used — Done</span></div>
+              <div class="ap-mini"><b id="aStatFresh">0</b><span>Fresh sayings left</span></div>
+              <div class="ap-mini"><b id="aStatPlan">0</b><span>Planner tasks done</span></div>
+              <div class="ap-mini"><b id="aStatPack">None</b><span>Current bulk pack</span></div>
+            </div>
+
+            <div class="ap-ov-grid">
+              <div class="ap-card">
+                <div class="ap-card-head"><h3>Recent Users</h3><button class="btn btn-ghost btn-sm" type="button" id="apViewAllUsers">View all →</button></div>
+                <div class="ap-tablewrap">
+                  <table class="ap-table">
+                    <thead><tr><th>User</th><th>Plan</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="adminRecentBody"></tbody>
+                  </table>
+                </div>
+                <div class="ap-pager" id="adminRecentPager"></div>
+              </div>
+              <div class="ap-card">
+                <div class="ap-card-head"><h3>User Plans</h3><span class="ap-pill">Free vs Pro</span></div>
+                <div class="ap-donut-wrap">
+                  <div class="ap-donut">
+                    <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true">
+                      <circle cx="95" cy="95" r="76" fill="none" stroke="var(--surface2)" stroke-width="24"/>
+                      <circle id="apDonutFree" cx="95" cy="95" r="76" fill="none" stroke="var(--accent)" stroke-width="24" stroke-linecap="round" stroke-dasharray="0 477.5"/>
+                      <circle id="apDonutPro" cx="95" cy="95" r="76" fill="none" stroke="var(--gold)" stroke-width="24" stroke-linecap="round" stroke-dasharray="0 477.5"/>
+                    </svg>
+                    <div class="ap-donut-c"><b id="apDonutPct">0%</b><span>Pro share<br>of all users</span></div>
+                  </div>
+                  <div class="ap-legend">
+                    <div><span class="ld" style="background:var(--gold)"></span>Pro<b id="apLegendPro">0</b></div>
+                    <div><span class="ld" style="background:var(--accent)"></span>Free<b id="apLegendFree">0</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ap-card" style="margin-top:16px">
+              <div class="ap-card-head"><h3>Pending verification</h3><span class="ap-pill" id="apPendingPill">0 waiting</span></div>
+              <p class="ap-note">New accounts start as <b>Pending</b>. Verify the people you recognise so their account shows the ✓ Verified badge.</p>
+              <div id="adminPendingList"></div>
+            </div>
+
+            <div class="ap-cta">
+              <div>
+                <h3>Ready for this week's posts?</h3>
+                <p>Generate the Weekly pack of 7 fresh posters now — or jump in and create a new user ID for your team.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="apCtaWeekly">Generate Weekly pack</button>
+              <button class="btn btn-ghost" type="button" id="apCtaCreate">Create User ID</button>
+            </div>
+          </section>
+
+          <!-- USERS -->
+          <section class="ap-page" id="apPage-users" hidden>
+            <div class="ap-page-head"><h3>Users</h3><span class="ap-pill" id="apUsersPill">0 accounts</span></div>
+            <p class="ap-page-sub">Verify accounts, create new user IDs, activate or deactivate Pro plans, block or delete users.</p>
+            <div class="ap-card">
+              <h3>Create a new user ID</h3>
+              <p class="ap-note">Make an account for someone yourself — they can log in right away with this email and password. When Firebase is connected, the login is created in Firebase too, and you stay signed in as admin.</p>
+              <form id="apCreateForm">
+                <div class="ap-form-grid">
+                  <div class="field" style="margin:0"><label for="apNewName">Full name</label><input class="ap-input" type="text" id="apNewName" placeholder="e.g. Mohammad Rafiq" autocomplete="off"></div>
+                  <div class="field" style="margin:0"><label for="apNewEmail">Email (login ID)</label><input class="ap-input" type="email" id="apNewEmail" placeholder="user@example.com" autocomplete="off"></div>
+                  <div class="field" style="margin:0"><label for="apNewPass">Password</label><input class="ap-input" type="password" id="apNewPass" placeholder="At least 6 characters" autocomplete="new-password"></div>
+                  <div class="field" style="margin:0"><label for="apNewPlan">Plan</label>
+                    <select class="sel ap-input" id="apNewPlan"><option value="free">Free</option><option value="pro">Pro</option></select>
+                  </div>
+                  <div class="field" style="margin:0" id="apNewDurWrap"><label for="apNewDur">Pro duration</label>
+                    <select class="sel ap-input" id="apNewDur"><option value="30">30 days</option><option value="365">1 year</option><option value="0">Lifetime</option></select>
+                  </div>
+                  <div class="field" style="margin:0"><label for="apNewVer">Verification</label>
+                    <select class="sel ap-input" id="apNewVer"><option value="verified">✓ Verified</option><option value="pending">Pending</option></select>
+                  </div>
+                </div>
+                <div class="form-err" id="apCreateErr" style="margin-top:14px"></div>
+                <div class="form-ok" id="apCreateOk" style="margin-top:14px"></div>
+                <p style="margin:14px 0 0"><button class="btn btn-primary" type="submit">＋ Create user ID</button></p>
+              </form>
+            </div>
+
+            <div class="ap-toolbar">
+              <div class="ap-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="apUserSearch" placeholder="Search users by name or email" aria-label="Search users">
+              </div>
+              <div class="chips" id="apUserFilters" role="group" aria-label="Filter users" style="margin:0">
+                <button class="chip active" type="button" data-ufilter="all">All</button>
+                <button class="chip" type="button" data-ufilter="pro">Pro</button>
+                <button class="chip" type="button" data-ufilter="free">Free</button>
+                <button class="chip" type="button" data-ufilter="verified">Verified</button>
+                <button class="chip" type="button" data-ufilter="pending">Pending</button>
+                <button class="chip" type="button" data-ufilter="blocked">Blocked</button>
+              </div>
+            </div>
+            <p id="apUserCount" style="color:var(--muted); font-size:14px; margin:0 0 12px" aria-live="polite"></p>
+            <div id="adminUsers"></div>
+            <p class="ap-note" id="apUsersNote" style="margin-top:6px"></p>
+          </section>
+
+          <!-- CONTENT & PACKS -->
+          <section class="ap-page" id="apPage-content" hidden>
+            <div class="ap-page-head"><h3>Content &amp; Packs</h3></div>
+            <p class="ap-page-sub">Poster packs, ZIP downloads and the Done list for this session.</p>
+            <div class="ap-card">
+              <h3>Quick actions</h3>
+              <p class="ap-note">Generate poster packs, download the ZIP, or reset the Done marks, planner and gallery for this session.</p>
+              <div class="admin-actions">
+                <button class="btn btn-primary btn-sm" id="adminGenWeekly" type="button">Generate Weekly pack</button>
+                <button class="btn btn-primary btn-sm" id="adminGenMonthly" type="button">Generate Monthly pack</button>
+                <button class="btn btn-gold btn-sm" id="adminZip" type="button">Download pack ZIP</button>
+                <button class="btn btn-ghost btn-sm" id="adminClearUsed" type="button">Clear all Done marks</button>
+                <button class="btn btn-ghost btn-sm" id="adminResetPlan" type="button">Reset planner ticks</button>
+                <button class="btn btn-ghost btn-sm" id="adminClearGallery" type="button">Clear gallery</button>
+              </div>
+            </div>
+            <div class="ap-card">
+              <h3>Used / Done sayings</h3>
+              <p class="ap-note">Sayings already turned into posters. Undo a Done mark to make a saying fresh again.</p>
+              <div id="adminUsedList"></div>
+            </div>
+          </section>
+
+          <!-- SYSTEM -->
+          <section class="ap-page" id="apPage-system" hidden>
+            <div class="ap-page-head"><h3>System</h3></div>
+            <p class="ap-page-sub">Connection status and the admin account.</p>
+            <div class="ap-card">
+              <h3>Firebase connection</h3>
+              <p class="ap-note">Accounts, login and the admin account are handled by Firebase Authentication.</p>
+              <div class="firebase-box" id="firebaseBox"></div>
+            </div>
+            <div class="ap-card">
+              <h3>Admin account</h3>
+              <p class="ap-note" style="margin:0">Admin email: <b id="adminEmailLabel2">admin@wazmedia.app</b><br>The admin password lives only in Firebase — it is never written in this page. Change it any time in Firebase Console → Authentication → Users. The admin account always has Pro active, is always verified, and cannot be blocked or deleted from this panel.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
     <div>
@@ -994,6 +1337,15 @@ Plan: Monthly (৳199)
 Name:
 bKash number (the one I will pay from):
 Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap"><button class="btn btn-primary" id="supportCopy">Copy details</button><button class="btn btn-ghost" data-close>Close</button></p></dialog>
+
+<dialog id="confirmDlg">
+  <h3 id="confirmTitle">Are you sure?</h3>
+  <p id="confirmMsg"></p>
+  <p style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:0">
+    <button class="btn btn-ghost" id="confirmCancel" type="button">Cancel</button>
+    <button class="btn btn-danger-solid" id="confirmOk" type="button">Yes, continue</button>
+  </p>
+</dialog>
 
 <dialog id="authDlg">
   <button class="auth-x" type="button" data-close-auth aria-label="Close and go back to the site" title="Close — back to site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1691,22 +2043,30 @@ function setAuthTab(mode){
 function openAuth(mode){ setAuthTab(mode||"login"); var d=document.getElementById("authDlg"); if(!d.open) d.showModal(); }
 function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function findUser(email){ email=email.trim().toLowerCase(); for(var i=0;i<usersDB.length;i++) if(usersDB[i].email===email) return usersDB[i]; return null; }
+function planLabel(u){
+  if(!u) return "";
+  if(u.role==="admin") return "Admin · Pro";
+  if(u.plan==="pro") return "Pro Plan" + (u.planExpires ? " · until " + fmtDate(u.planExpires) : "");
+  return "Free Plan";
+}
 function setCurrentUser(u){
+  if(u) normUser(u);
   currentUser = u;
   var chip=document.getElementById("userChip");
   document.getElementById("loginBtn").style.display = u ? "none" : "";
   document.getElementById("signupBtn").style.display = u ? "none" : "";
   chip.classList.toggle("show", !!u);
   if(u){
-    if(isAdminUser(u)){ u.plan="pro"; u.role="admin"; }
     document.getElementById("userAvatar").textContent = (u.name||"?").trim().charAt(0).toUpperCase();
     document.getElementById("userName").textContent = u.name;
-    document.getElementById("userPlan").textContent = u.role==="admin" ? "Admin · Pro" : (u.plan==="pro" ? "Pro Plan" : "Free Plan");
+    document.getElementById("userPlan").textContent = planLabel(u);
     document.getElementById("dashName").textContent = u.name;
-    document.getElementById("dashPlan").textContent = u.role==="admin" ? "Admin · Pro Plan — Full Access" : (u.plan==="pro" ? "Pro Plan" : "Free Plan");
+    document.getElementById("dashPlan").textContent = u.role==="admin" ? "Admin · Pro Plan — Full Access" : planLabel(u);
   }
-  var ap=document.getElementById("adminPanel");
-  if(ap) ap.classList.toggle("show", isAdminUser(u));
+  var adm = isAdminUser(u);
+  var ab=document.getElementById("adminOpenBtn"); if(ab) ab.style.display = adm ? "" : "none";
+  var db=document.getElementById("dashAdminBtn"); if(db) db.style.display = adm ? "" : "none";
+  if(!adm && typeof closeAdminPanel==="function") closeAdminPanel();
   document.getElementById("dashboard").classList.toggle("show", !!u);
   updateDashboard();
 }
@@ -1740,6 +2100,8 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
   }
   var u=findUser(email);
   if(!u){ authErr("No account was found with this email. Create an account from 'New account' first, or enter with the demo account."); return; }
+  normUser(u);
+  if(u.status==="blocked"){ authErr("This account has been blocked by the admin. Please contact support if you think this is a mistake."); return; }
   if(u.pass!==pass){ authErr("Password did not match. Try again, or use 'Forgot your password?'."); return; }
   setCurrentUser(u); document.getElementById("authDlg").close(); toast("Welcome, "+u.name+" — you are logged in");
 });
@@ -1770,7 +2132,7 @@ document.getElementById("demoLoginBtn").addEventListener("click", function(){
     return;
   }
   var u=findUser("demo@wazmedia.local");
-  if(!u){ u={name:"Demo User", email:"demo@wazmedia.local", pass:"demo123", plan:"free"}; usersDB.push(u); }
+  if(!u){ u={name:"Demo User", email:"demo@wazmedia.local", pass:"demo123", plan:"free", verified:true, joined:todayStr()}; usersDB.push(u); }
   setCurrentUser(u); document.getElementById("authDlg").close(); toast("Logged in with the demo account");
 });
 document.getElementById("forgotBtn").addEventListener("click", function(){
@@ -2361,13 +2723,19 @@ function initFirebase(){
       firebaseReady = true;
       fbAuth.onAuthStateChanged(function(fbUser){
         if(fbUser){
-          if(!fbUser.email){ setCurrentUser({name:"Demo User", email:"", pass:"", plan:"free", role:"user", _fb:true}); return; }
+          if(!fbUser.email){ setCurrentUser({name:"Demo User", email:"", pass:"", plan:"free", role:"user", verified:true, _fb:true}); return; }
           var email = fbUser.email.toLowerCase();
           var adm = email===ADMIN_EMAIL;
           var u = findUser(email);
-          if(!u){ u={name:fbUser.displayName || (adm ? "Site Admin" : "User"), email:email, pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", _fb:true}; usersDB.push(u); }
+          if(!u){ u={name:fbUser.displayName || (adm ? "Site Admin" : "User"), email:email, pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", joined:todayStr(), _fb:true}; usersDB.push(u); }
           if(adm){ u.plan="pro"; u.role="admin"; }
           u._fb = true;
+          normUser(u);
+          if(u.status==="blocked"){
+            fbAuth.signOut().catch(function(){});
+            toast("This account has been blocked by the admin.");
+            return;
+          }
           setCurrentUser(u);
         } else if(currentUser && currentUser._fb){
           setCurrentUser(null);
@@ -2383,64 +2751,460 @@ function initFirebase(){
   }
 }
 
-/* ---------- Admin Dashboard ---------- */
+/* ---------- Admin Panel (separate view) ---------- */
+var adminTab = "overview", adminUserQuery = "", adminUserFilter = "all", apTablePage = 1;
+var AP_PAGE_SIZE = 5;
+
+function todayStr(){ var d=new Date(); function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function addDaysStr(days){ var d=new Date(); d.setDate(d.getDate()+days); function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function fmtDate(s){ if(!s) return ""; var d=new Date(s+"T00:00:00"); if(isNaN(d)) return s; return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+function normUser(u){
+  if(!u) return u;
+  if(u.role!=="admin" && (u.email||"").toLowerCase()===ADMIN_EMAIL) u.role="admin";
+  if(u.role==="admin"){ u.plan="pro"; u.verified=true; u.status="active"; u.planExpires=""; }
+  if(u.verified===undefined) u.verified=false;
+  if(!u.status) u.status="active";
+  if(u.planExpires===undefined) u.planExpires="";
+  if(u.plan==="pro" && u.planExpires){
+    var t=new Date(u.planExpires+"T23:59:59");
+    if(!isNaN(t) && t<new Date()){ u.plan="free"; u.planExpires=""; }
+  }
+  return u;
+}
+
+/* In-page confirm dialog */
+var confirmCb = null;
+function askConfirm(title, msg, okLabel, cb){
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmMsg").textContent = msg;
+  document.getElementById("confirmOk").textContent = okLabel || "Yes, continue";
+  confirmCb = cb;
+  var d = document.getElementById("confirmDlg");
+  if(d && !d.open) d.showModal();
+}
+document.getElementById("confirmOk").addEventListener("click", function(){ var cb=confirmCb; confirmCb=null; document.getElementById("confirmDlg").close(); if(cb) cb(); });
+document.getElementById("confirmCancel").addEventListener("click", function(){ confirmCb=null; document.getElementById("confirmDlg").close(); });
+
+/* Open / close / tabs */
+function openAdminPanel(){
+  if(!isAdminUser(currentUser)){ toast("Admin access only — log in with the admin account"); return; }
+  document.body.classList.add("admin-open");
+  renderAdmin();
+  window.scrollTo(0,0);
+}
+function closeAdminPanel(){ document.body.classList.remove("admin-open"); }
+function setAdminTab(t, focusId, btn){
+  adminTab = t;
+  document.querySelectorAll(".ap-tab[data-atab]").forEach(function(b){
+    var on = btn ? (b===btn) : (b.getAttribute("data-atab")===t && !b.getAttribute("data-focus"));
+    b.classList.toggle("active", on);
+  });
+  ["overview","users","content","system"].forEach(function(x){
+    var p=document.getElementById("apPage-"+x); if(p) p.hidden = x!==t;
+  });
+  if(focusId){ var f=document.getElementById(focusId); if(f) setTimeout(function(){ f.focus(); }, 60); }
+}
+document.querySelectorAll(".ap-tab[data-atab]").forEach(function(b){
+  b.addEventListener("click", function(){ setAdminTab(b.getAttribute("data-atab"), b.getAttribute("data-focus") || null, b); });
+});
+document.getElementById("adminBackBtn").addEventListener("click", closeAdminPanel);
+document.getElementById("adminLogoutBtn").addEventListener("click", function(){ document.getElementById("logoutBtn").click(); });
+document.getElementById("adminOpenBtn").addEventListener("click", openAdminPanel);
+document.getElementById("dashAdminBtn").addEventListener("click", openAdminPanel);
+document.getElementById("apViewAllUsers").addEventListener("click", function(){ setAdminTab("users"); });
+document.getElementById("apIconPlans").addEventListener("click", function(){ setAdminTab("users"); });
+document.getElementById("apIconSystem").addEventListener("click", function(){ setAdminTab("system"); });
+document.getElementById("apIconPending").addEventListener("click", function(){ setAdminTab("overview"); var el=document.getElementById("adminPendingList"); if(el) el.scrollIntoView({behavior:"smooth", block:"center"}); });
+document.getElementById("apCtaCreate").addEventListener("click", function(){ setAdminTab("users", "apNewName"); });
+document.getElementById("apCtaWeekly").addEventListener("click", function(){ adminSetPackMode("weekly"); });
+
+/* Top search → jumps into the Users tab and filters it */
+document.getElementById("apTopSearch").addEventListener("input", function(){
+  adminUserQuery = this.value.trim().toLowerCase();
+  var us = document.getElementById("apUserSearch"); if(us) us.value = this.value;
+  setAdminTab("users");
+  renderAdminUsers();
+});
+document.addEventListener("keydown", function(e){
+  if((e.metaKey || e.ctrlKey) && (e.key==="f" || e.key==="F") && document.body.classList.contains("admin-open")){
+    e.preventDefault();
+    var ts = document.getElementById("apTopSearch"); if(ts){ ts.focus(); ts.select(); }
+  }
+});
+
+/* Export users as CSV */
+document.getElementById("apExportBtn").addEventListener("click", function(){
+  var rows = [["Name","Email","Plan","Verified","Status","Joined","Pro until"]];
+  usersDB.forEach(function(u){
+    rows.push([u.name||"", u.email||"", u.role==="admin" ? "Admin · Pro" : (u.plan==="pro" ? "Pro" : "Free"), u.verified ? "Yes" : "No", u.status||"active", u.joined||"", u.planExpires||""]);
+  });
+  var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(","); }).join("\n");
+  var blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "waz-media-users.csv";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("Exported — waz-media-users.csv downloaded");
+});
+
+/* ---------- helpers ---------- */
+function pillEl(cls, text){ var s=document.createElement("span"); s.className="pill "+cls; s.textContent=text; return s; }
+function badgeEl(cls, text){ var s=document.createElement("span"); s.className="vbadge "+cls; s.textContent=text; return s; }
+function buildBars(id, vals){
+  var el=document.getElementById(id); if(!el) return;
+  el.innerHTML = "";
+  var max=0; vals.forEach(function(v){ if(v>max) max=v; });
+  vals.forEach(function(v){
+    var i=document.createElement("i");
+    i.style.height = (max ? Math.max(12, Math.round(v/max*100)) : 12) + "%";
+    el.appendChild(i);
+  });
+}
+function sortedUsers(){
+  return usersDB.slice().reverse().sort(function(a,b){ return String(b.joined||"").localeCompare(String(a.joined||"")); });
+}
+
+/* ---------- Overview: recent users table ---------- */
+function recentRow(usr){
+  var tr=document.createElement("tr");
+  var td1=document.createElement("td");
+  var who=document.createElement("div"); who.className="who";
+  var av=document.createElement("span"); av.className="avatar"; av.textContent=(usr.name||"?").trim().charAt(0).toUpperCase();
+  var txt=document.createElement("div");
+  var b=document.createElement("b"); b.textContent=usr.name||"User";
+  var s=document.createElement("span"); s.textContent=usr.email||"";
+  txt.appendChild(b); txt.appendChild(s); who.appendChild(av); who.appendChild(txt); td1.appendChild(who); tr.appendChild(td1);
+  var td2=document.createElement("td");
+  td2.appendChild(pillEl((usr.role==="admin"||usr.plan==="pro") ? "gold" : "gray", usr.role==="admin" ? "Admin · Pro" : (usr.plan==="pro" ? "Pro" : "Free")));
+  tr.appendChild(td2);
+  var td3=document.createElement("td"); td3.textContent = usr.joined ? fmtDate(usr.joined) : "—"; tr.appendChild(td3);
+  var td4=document.createElement("td");
+  td4.appendChild(usr.verified ? pillEl("green","✓ Verified") : pillEl("gold","Pending"));
+  if(usr.status==="blocked"){ td4.appendChild(document.createTextNode(" ")); td4.appendChild(pillEl("red","Blocked")); }
+  tr.appendChild(td4);
+  var td5=document.createElement("td");
+  if(usr.role!=="admin"){
+    var mb=document.createElement("button"); mb.type="button"; mb.className="btn btn-ghost btn-sm"; mb.textContent="Manage";
+    mb.addEventListener("click", function(){
+      adminUserQuery = (usr.email||"").toLowerCase();
+      var us=document.getElementById("apUserSearch"); if(us) us.value = usr.email||"";
+      setAdminTab("users"); renderAdminUsers();
+    });
+    td5.appendChild(mb);
+  }
+  tr.appendChild(td5);
+  return tr;
+}
+function mkPagerBtn(label, disabled, fn, active){
+  var b=document.createElement("button"); b.type="button"; b.textContent=label;
+  if(disabled) b.disabled = true;
+  if(active) b.className = "active";
+  b.addEventListener("click", fn);
+  return b;
+}
+function renderRecentUsers(){
+  var body=document.getElementById("adminRecentBody"); if(!body) return;
+  body.innerHTML = "";
+  var list = sortedUsers();
+  var pages = Math.max(1, Math.ceil(list.length / AP_PAGE_SIZE));
+  if(apTablePage > pages) apTablePage = pages;
+  var start = (apTablePage-1) * AP_PAGE_SIZE;
+  var slice = list.slice(start, start + AP_PAGE_SIZE);
+  if(!slice.length){
+    var tr=document.createElement("tr"); var td=document.createElement("td");
+    td.colSpan = 5; td.style.color = "var(--muted)";
+    td.textContent = "No users yet — create the first user ID from the Users tab.";
+    tr.appendChild(td); body.appendChild(tr);
+  }
+  slice.forEach(function(u){ body.appendChild(recentRow(u)); });
+  var pg=document.getElementById("adminRecentPager"); if(!pg) return;
+  pg.innerHTML = "";
+  var info=document.createElement("span"); info.className="info";
+  info.textContent = "Page " + bn(apTablePage) + " of " + bn(pages) + " · " + bn(list.length) + (list.length===1 ? " user" : " users");
+  pg.appendChild(info);
+  pg.appendChild(mkPagerBtn("‹", apTablePage<=1, function(){ apTablePage--; renderRecentUsers(); }, false));
+  for(var p=1; p<=pages; p++){
+    (function(pp){ pg.appendChild(mkPagerBtn(bn(pp), false, function(){ apTablePage=pp; renderRecentUsers(); }, pp===apTablePage)); })(p);
+  }
+  pg.appendChild(mkPagerBtn("›", apTablePage>=pages, function(){ apTablePage++; renderRecentUsers(); }, false));
+}
+
+/* ---------- Overview: pending verification ---------- */
+function renderPendingList(){
+  var el=document.getElementById("adminPendingList"); if(!el) return;
+  el.innerHTML = "";
+  var pend = usersDB.filter(function(u){ return !u.verified && u.role!=="admin"; });
+  if(!pend.length){ el.innerHTML = "<p class='ap-empty'>All users are verified — nothing waiting.</p>"; return; }
+  pend.forEach(function(usr){
+    var row=document.createElement("div"); row.className="admin-user-row";
+    var info=document.createElement("div"); info.style.cssText="flex:1 1 200px;min-width:0";
+    var nm=document.createElement("b"); nm.textContent = usr.name||"User";
+    var em=document.createElement("span"); em.style.cssText="color:var(--muted);font-size:13.5px"; em.textContent = " " + (usr.email||"");
+    info.appendChild(nm); info.appendChild(em); row.appendChild(info);
+    row.appendChild(badgeEl("pend","Pending"));
+    var vb=document.createElement("button"); vb.type="button"; vb.className="btn btn-primary btn-sm"; vb.textContent="✓ Verify";
+    vb.addEventListener("click", function(){ usr.verified = true; renderAdmin(); toast("Verified — " + usr.email); });
+    row.appendChild(vb);
+    el.appendChild(row);
+  });
+}
+
+/* ---------- Users tab: full management cards ---------- */
+function activatePro(usr, days){
+  usr.plan = "pro";
+  usr.planExpires = days > 0 ? addDaysStr(days) : "";
+  if(currentUser===usr) setCurrentUser(usr);
+  renderAdmin();
+  toast(usr.name + " — Pro activated" + (usr.planExpires ? " until " + fmtDate(usr.planExpires) : " (lifetime)"));
+}
+function deactivatePro(usr){
+  usr.plan = "free"; usr.planExpires = "";
+  if(currentUser===usr) setCurrentUser(usr);
+  renderAdmin();
+  toast(usr.name + " moved to the Free plan");
+}
+function doDeleteUser(usr){
+  var ix = usersDB.indexOf(usr); if(ix>-1) usersDB.splice(ix,1);
+  if(currentUser===usr) setCurrentUser(null);
+  renderAdmin();
+  toast("User deleted — " + (usr.email||""));
+}
+function buildUserCard(usr){
+  var card=document.createElement("div"); card.className = "ap-user" + (usr.status==="blocked" ? " is-blocked" : "");
+  var top=document.createElement("div"); top.className="ap-user-top";
+  var av=document.createElement("span"); av.className="avatar"; av.textContent=(usr.name||"?").trim().charAt(0).toUpperCase();
+  var idd=document.createElement("div"); idd.className="ap-user-id";
+  var b=document.createElement("b"); b.textContent = usr.name||"User";
+  var em=document.createElement("span"); em.className="em"; em.textContent = usr.email||"";
+  var meta=document.createElement("span"); meta.className="meta";
+  meta.textContent = (usr.joined ? "Joined " + fmtDate(usr.joined) + " · " : "") + (usr._fb ? "Firebase account" : "Session account");
+  var badges=document.createElement("div"); badges.className="ap-badges";
+  badges.appendChild(badgeEl("plan" + ((usr.role==="admin"||usr.plan==="pro") ? " pro" : ""), usr.role==="admin" ? "Admin · Pro" : (usr.plan==="pro" ? "Pro" : "Free")));
+  if(usr.plan==="pro" && usr.role!=="admin" && usr.planExpires) badges.appendChild(badgeEl("plan", "Until " + fmtDate(usr.planExpires)));
+  badges.appendChild(badgeEl(usr.verified ? "ok" : "pend", usr.verified ? "✓ Verified" : "Pending verification"));
+  if(usr.status==="blocked") badges.appendChild(badgeEl("block","Blocked"));
+  idd.appendChild(b); idd.appendChild(em); idd.appendChild(meta); idd.appendChild(badges);
+  top.appendChild(av); top.appendChild(idd);
+  card.appendChild(top);
+  if(usr.role!=="admin"){
+    var act=document.createElement("div"); act.className="ap-user-actions";
+    var vb=document.createElement("button"); vb.type="button";
+    vb.className = "btn " + (usr.verified ? "btn-ghost" : "btn-primary") + " btn-sm";
+    vb.textContent = usr.verified ? "Remove verification" : "✓ Verify user";
+    vb.addEventListener("click", function(){
+      usr.verified = !usr.verified;
+      if(currentUser===usr) setCurrentUser(usr);
+      renderAdmin();
+      toast(usr.verified ? "Verified — " + usr.email : "Verification removed — " + usr.email);
+    });
+    act.appendChild(vb);
+    if(usr.plan==="pro"){
+      var db=document.createElement("button"); db.type="button"; db.className="btn btn-ghost btn-sm"; db.textContent="Deactivate Pro";
+      db.addEventListener("click", function(){ deactivatePro(usr); });
+      act.appendChild(db);
+    } else {
+      var sel=document.createElement("select"); sel.className="sel"; sel.setAttribute("aria-label","Pro duration");
+      [["30","Pro · 30 days"],["365","Pro · 1 year"],["0","Pro · Lifetime"]].forEach(function(o){
+        var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
+      });
+      var ab=document.createElement("button"); ab.type="button"; ab.className="btn btn-gold btn-sm"; ab.textContent="Activate Pro";
+      ab.addEventListener("click", function(){ activatePro(usr, +sel.value); });
+      act.appendChild(sel); act.appendChild(ab);
+    }
+    var bb=document.createElement("button"); bb.type="button"; bb.className="btn btn-ghost btn-sm";
+    bb.textContent = usr.status==="blocked" ? "Unblock" : "Block";
+    bb.addEventListener("click", function(){
+      usr.status = usr.status==="blocked" ? "active" : "blocked";
+      renderAdmin();
+      toast(usr.status==="blocked" ? "Blocked — " + usr.email : "Unblocked — " + usr.email);
+    });
+    act.appendChild(bb);
+    var del=document.createElement("button"); del.type="button"; del.className="btn btn-danger btn-sm"; del.textContent="Delete";
+    del.addEventListener("click", function(){
+      askConfirm("Delete this user?", (usr.name||"User") + " (" + (usr.email||"") + ") will be removed from Waz Media and will no longer be able to log in with this ID.", "Delete user", function(){ doDeleteUser(usr); });
+    });
+    act.appendChild(del);
+    card.appendChild(act);
+  } else {
+    var note=document.createElement("p");
+    note.style.cssText = "color:var(--muted);font-size:12.5px;margin:10px 0 0";
+    note.textContent = "This is your admin account — always Pro, always verified, and it cannot be blocked or deleted here.";
+    card.appendChild(note);
+  }
+  return card;
+}
+function renderAdminUsers(){
+  var uw=document.getElementById("adminUsers"); if(!uw) return;
+  uw.innerHTML = "";
+  var q = adminUserQuery;
+  var list = usersDB.filter(function(u){
+    if(adminUserFilter==="pro" && !(u.plan==="pro" || u.role==="admin")) return false;
+    if(adminUserFilter==="free" && !(u.plan!=="pro" && u.role!=="admin")) return false;
+    if(adminUserFilter==="verified" && !u.verified) return false;
+    if(adminUserFilter==="pending" && u.verified) return false;
+    if(adminUserFilter==="blocked" && u.status!=="blocked") return false;
+    if(q && ((u.name||"") + " " + (u.email||"")).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  var cnt=document.getElementById("apUserCount");
+  if(cnt) cnt.textContent = "Showing " + bn(list.length) + " of " + bn(usersDB.length) + " users";
+  if(!list.length){ uw.innerHTML = "<p class='ap-empty'>No users match this search or filter.</p>"; return; }
+  list.forEach(function(u){ uw.appendChild(buildUserCard(u)); });
+}
+document.getElementById("apUserSearch").addEventListener("input", function(){
+  adminUserQuery = this.value.trim().toLowerCase();
+  renderAdminUsers();
+});
+document.getElementById("apUserFilters").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-ufilter]") : null;
+  if(!b) return;
+  adminUserFilter = b.getAttribute("data-ufilter");
+  this.querySelectorAll("[data-ufilter]").forEach(function(x){ x.classList.toggle("active", x===b); });
+  renderAdminUsers();
+});
+document.getElementById("apNewPlan").addEventListener("change", function(){
+  document.getElementById("apNewDurWrap").style.display = this.value==="pro" ? "" : "none";
+});
+document.getElementById("apNewDurWrap").style.display = "none";
+
+/* ---------- Create user ID (Firebase-safe: secondary app, admin stays signed in) ---------- */
+function apCreateMsg(err, ok){
+  var e=document.getElementById("apCreateErr"), o=document.getElementById("apCreateOk");
+  e.textContent = err || ""; e.classList.toggle("show", !!err);
+  o.textContent = ok || ""; o.classList.toggle("show", !!ok);
+}
+function fbCreateUser(email, pass, name, done){
+  var secApp = null;
+  try{
+    secApp = firebase.initializeApp(FIREBASE_CONFIG, "wm-create-" + Date.now());
+    var sa = secApp.auth();
+    sa.createUserWithEmailAndPassword(email, pass).then(function(cred){
+      if(cred.user && cred.user.updateProfile) return cred.user.updateProfile({displayName:name}).catch(function(){});
+    }).then(function(){
+      return sa.signOut().catch(function(){});
+    }).then(function(){
+      try{ secApp.delete(); }catch(e){}
+      done(null);
+    }).catch(function(err){
+      try{ if(secApp) secApp.delete(); }catch(e){}
+      done(err);
+    });
+  }catch(e){ done(e); }
+}
+document.getElementById("apCreateForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("apNewName").value.trim();
+  var email = document.getElementById("apNewEmail").value.trim().toLowerCase();
+  var pass = document.getElementById("apNewPass").value;
+  var plan = document.getElementById("apNewPlan").value;
+  var dur = +document.getElementById("apNewDur").value;
+  var ver = document.getElementById("apNewVer").value === "verified";
+  apCreateMsg(null, null);
+  if(name.length < 2){ apCreateMsg("Please enter the user's full name."); return; }
+  if(!validEmail(email)){ apCreateMsg("Please enter a valid email address — this is the login ID."); return; }
+  if(pass.length < 6){ apCreateMsg("Password must be at least 6 characters."); return; }
+  if(email === ADMIN_EMAIL){ apCreateMsg("That email is the admin account — it already exists."); return; }
+  if(findUser(email)){ apCreateMsg("An account with this email already exists."); return; }
+  var finish = function(isFb){
+    var u = {name:name, email:email, pass:isFb ? "" : pass, plan:plan, role:"user", verified:ver, status:"active", joined:todayStr(), planExpires:(plan==="pro" && dur>0) ? addDaysStr(dur) : "", _fb:isFb};
+    usersDB.push(u);
+    apTablePage = 1;
+    document.getElementById("apCreateForm").reset();
+    document.getElementById("apNewDurWrap").style.display = "none";
+    renderAdmin();
+    apCreateMsg(null, "User ID created — " + name + " (" + email + ") can log in now" + (plan==="pro" ? " with Pro active." : "."));
+    toast("User created — " + email);
+  };
+  if(firebaseReady && fbAuth){
+    fbCreateUser(email, pass, name, function(err){
+      if(err) apCreateMsg(fbErrMsg(err)); else finish(true);
+    });
+  } else {
+    finish(false);
+  }
+});
+
+/* ---------- Main render ---------- */
 function renderAdmin(){
-  var panel = document.getElementById("adminPanel");
-  if(!panel) return;
+  var view = document.getElementById("adminView");
+  if(!view) return;
   var admin = isAdminUser(currentUser);
-  panel.classList.toggle("show", admin);
-  if(!admin) return;
+  if(!admin){ document.body.classList.remove("admin-open"); return; }
+  usersDB.forEach(normUser);
   var set = function(id, v){ var el=document.getElementById(id); if(el) el.textContent = v; };
   set("adminEmailLabel", currentUser.email || ADMIN_EMAIL);
+  set("adminEmailLabel2", currentUser.email || ADMIN_EMAIL);
+  set("apProfileName", currentUser.name || "Site Admin");
+  var pav = document.getElementById("apProfileAvatar");
+  if(pav) pav.textContent = (currentUser.name || "A").trim().charAt(0).toUpperCase();
+  var hr = new Date().getHours();
+  var greet = hr < 12 ? "Good Morning" : (hr < 17 ? "Good Afternoon" : "Good Evening");
+  set("apGreeting", greet + ", " + (currentUser.name || "Admin"));
+
+  var total = usersDB.length, pro = 0, free = 0, ver = 0, pend = 0, blocked = 0;
+  usersDB.forEach(function(u){
+    if(u.role !== "admin"){ if(u.plan === "pro") pro++; else free++; }
+    if(u.verified) ver++; else pend++;
+    if(u.status === "blocked") blocked++;
+  });
+  set("aStatUsers", bn(total));
+  var usu = document.getElementById("aStatUsersSub");
+  if(usu) usu.innerHTML = "<b>" + bn(ver) + " verified</b> · " + bn(pend) + " pending";
+  set("aStatPro", bn(pro));
+  var psu = document.getElementById("aStatProSub");
+  var pTot = pro + free;
+  if(psu) psu.innerHTML = pTot ? "<b>" + bn(Math.round(pro / pTot * 100)) + "%</b> of users are on Pro" : "No users yet";
+  buildBars("aBarsUsers", [total, ver, pro, pend]);
+  buildBars("aBarsPro", [free, pend, ver, pro]);
   set("aStatTotal", bn(ITEMS.length));
-  set("aStatUsed", bn(usedCount()));
-  set("aStatFresh", bn(ITEMS.length - usedCount()));
+  var sp1 = document.getElementById("aSplitSayings"), sp2 = document.getElementById("aSplitQuran");
+  var sayW = Math.max(3, Math.round(ITEMS.length / (ITEMS.length + 6236) * 100));
+  if(sp1) sp1.style.width = sayW + "%";
+  if(sp2) sp2.style.width = (100 - sayW) + "%";
+  set("aStatVerified", bn(ver));
+  set("aStatPending", bn(pend));
+  set("aStatFree", bn(free));
+  set("aStatBlocked", bn(blocked));
   set("aStatGallery", bn(gallery.length));
   set("aStatDownloads", bn(downloadCount));
-  set("aStatUsers", bn(usersDB.length));
-  var pd=0, pt=0;
+  var libUsed = 0; ITEMS.forEach(function(x){ if(isUsed(x.id)) libUsed++; });
+  set("aStatUsed", bn(usedCount()));
+  set("aStatFresh", bn(ITEMS.length - libUsed));
+  var pd = 0, pt = 0;
   PLAN.forEach(function(d){ pt += d.tasks.length; });
   for(var k in doneTasks) if(doneTasks[k]) pd++;
   set("aStatPlan", bn(pd) + " / " + bn(pt));
-  set("aStatPack", (typeof bulk!=="undefined" && bulk.entries && bulk.entries.length) ? (bn(bulk.entries.length) + " posters" + (bulk.booked ? " · Booked" : "")) : "None");
-  /* Users list with plan control */
-  var uw = document.getElementById("adminUsers");
-  if(uw){
-    uw.innerHTML = "";
-    usersDB.forEach(function(usr){
-      var row = document.createElement("div"); row.className = "admin-user-row";
-      var info = document.createElement("div"); info.style.cssText = "flex:1 1 200px;min-width:0";
-      var nm = document.createElement("b"); nm.textContent = usr.name || "User";
-      var em = document.createElement("span"); em.style.cssText = "color:var(--muted);font-size:13.5px"; em.textContent = " " + (usr.email || "");
-      info.appendChild(nm); info.appendChild(em); row.appendChild(info);
-      var badge = document.createElement("span"); badge.className = "tag" + (usr.role==="admin" ? " gold" : "");
-      badge.textContent = usr.role==="admin" ? "Admin · Pro" : (usr.plan==="pro" ? "Pro" : "Free");
-      row.appendChild(badge);
-      if(usr.role!=="admin"){
-        var tp = document.createElement("button"); tp.className = "btn btn-ghost btn-sm";
-        tp.textContent = usr.plan==="pro" ? "Make Free" : "Make Pro";
-        tp.addEventListener("click", function(){
-          usr.plan = usr.plan==="pro" ? "free" : "pro";
-          if(currentUser===usr) setCurrentUser(usr);
-          renderAdmin(); toast(usr.name + " is now on the " + usr.plan + " plan");
-        });
-        row.appendChild(tp);
-        var rm = document.createElement("button"); rm.className = "btn btn-ghost btn-sm"; rm.textContent = "Remove";
-        rm.addEventListener("click", function(){
-          var ix = usersDB.indexOf(usr); if(ix>-1) usersDB.splice(ix,1);
-          if(currentUser===usr) setCurrentUser(null);
-          renderAdmin(); toast("User removed");
-        });
-        row.appendChild(rm);
-      }
-      uw.appendChild(row);
-    });
-    if(firebaseReady){
-      var note = document.createElement("p"); note.style.cssText = "font-size:13.5px;color:var(--muted);margin:6px 0 0";
-      note.textContent = "Firebase mode: the full user list lives in Firebase Console → Authentication. Users shown here are the ones seen in this session.";
-      uw.appendChild(note);
-    }
+  set("aStatPack", (typeof bulk !== "undefined" && bulk.entries && bulk.entries.length) ? (bn(bulk.entries.length) + " posters" + (bulk.booked ? " · Booked" : "")) : "None");
+  set("apHeadPill", bn(total) + (total === 1 ? " user" : " users"));
+  set("apUsersPill", bn(total) + (total === 1 ? " account" : " accounts"));
+  set("apPendingPill", bn(pend) + " waiting");
+  var pc = document.getElementById("apPendingCount");
+  if(pc){ pc.textContent = bn(pend); pc.style.display = pend > 0 ? "" : "none"; }
+  var pdt = document.getElementById("apPendingDot");
+  if(pdt){ pdt.textContent = bn(pend); pdt.style.display = pend > 0 ? "" : "none"; }
+
+  /* Donut — Free vs Pro */
+  var C = 477.5, gap = (pro > 0 && free > 0) ? 6 : 0;
+  var proArc = pTot ? Math.max(0, pro / pTot * C - gap) : 0;
+  var freeArc = pTot ? Math.max(0, free / pTot * C - gap) : 0;
+  var dPro = document.getElementById("apDonutPro"), dFree = document.getElementById("apDonutFree");
+  if(dFree){ dFree.setAttribute("stroke-dasharray", freeArc + " " + C); dFree.setAttribute("stroke-dashoffset", "0"); }
+  if(dPro){ dPro.setAttribute("stroke-dasharray", proArc + " " + C); dPro.setAttribute("stroke-dashoffset", String(-(pTot ? free / pTot * C : 0))); }
+  set("apDonutPct", pTot ? bn(Math.round(pro / pTot * 100)) + "%" : "—");
+  set("apLegendPro", bn(pro));
+  set("apLegendFree", bn(free));
+
+  renderRecentUsers();
+  renderPendingList();
+  renderAdminUsers();
+
+  var note = document.getElementById("apUsersNote");
+  if(note){
+    note.textContent = firebaseReady
+      ? "Firebase is connected: accounts created here also get a real Firebase login. Deleting here removes the user from this panel — to erase the Firebase login completely, also delete it in Firebase Console → Authentication → Users. The full Firebase user list lives in the Console; this panel shows the accounts seen or created in this session."
+      : "Session mode: Firebase is not connected, so accounts created here last only for this browser session.";
   }
+
   /* Used / Done list with per-item undo */
   var ul = document.getElementById("adminUsedList");
   if(ul){
@@ -2466,6 +3230,7 @@ function renderAdmin(){
       ul.appendChild(row);
     });
   }
+
   /* Firebase status / setup steps */
   var fb = document.getElementById("firebaseBox");
   if(fb){
@@ -2478,12 +3243,13 @@ function renderAdmin(){
         "<li>Open <b>Build → Authentication → Get started</b> and enable <b>Email/Password</b>.</li>" +
         "<li>Open <b>Project settings → Your apps → Web app (&lt;/&gt;)</b>, register the app and copy the <code>firebaseConfig</code> values.</li>" +
         "<li>Paste them into <code>FIREBASE_CONFIG</code> near the top of this page's script — apiKey, authDomain, projectId, appId.</li>" +
-        "<li>In <b>Authentication → Users → Add user</b>, create the admin account with the email <code>" + ADMIN_EMAIL + "</code> and a password you choose — it stays only in Firebase, never in this page. Signing in with that email unlocks the Admin Dashboard.</li>" +
+        "<li>In <b>Authentication → Users → Add user</b>, create the admin account with the email <code>" + ADMIN_EMAIL + "</code> and a password you choose — it stays only in Firebase, never in this page. Signing in with that email unlocks this Admin Panel.</li>" +
         "</ol>Reload the page after that — login, sign-up and admin access will then survive reloads automatically.";
     }
   }
 }
 function adminSetPackMode(mode){
+  closeAdminPanel();
   bulk.mode = mode;
   var all = document.querySelectorAll("#bulkModeSeg button");
   for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i].getAttribute("data-bmode")===mode);
@@ -2493,7 +3259,7 @@ function adminSetPackMode(mode){
 }
 document.getElementById("adminGenWeekly").addEventListener("click", function(){ adminSetPackMode("weekly"); });
 document.getElementById("adminGenMonthly").addEventListener("click", function(){ adminSetPackMode("monthly"); });
-document.getElementById("adminZip").addEventListener("click", function(){ document.getElementById("dashZipBtn").click(); });
+document.getElementById("adminZip").addEventListener("click", function(){ closeAdminPanel(); document.getElementById("dashZipBtn").click(); });
 document.getElementById("adminClearUsed").addEventListener("click", function(){ document.getElementById("clearUsedBtn").click(); renderAdmin(); });
 document.getElementById("adminResetPlan").addEventListener("click", function(){ document.getElementById("planReset").click(); renderAdmin(); });
 document.getElementById("adminClearGallery").addEventListener("click", function(){ gallery = []; renderGallery(); updateDashboard(); renderAdmin(); toast("Gallery cleared"); });
