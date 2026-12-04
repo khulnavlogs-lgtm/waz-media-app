@@ -380,9 +380,64 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
 .menu-btn{display:none; margin-left:auto}
 :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto} }
+
+/* ===== UX pass: header fit, wayfinding, filters, mobile nav ===== */
+.skip-link{position:fixed; left:12px; top:-70px; z-index:120; background:var(--accent); color:var(--accent-ink); padding:11px 18px; border-radius:0 0 12px 12px; font-weight:700; text-decoration:none; box-shadow:var(--shadow)}
+.skip-link:focus{top:0}
+.header-in{flex-wrap:nowrap}
+.logo{flex:none}
+nav.main{flex-wrap:nowrap}
+nav.main a{white-space:nowrap}
+nav.main a.active{background:var(--accent-soft); color:var(--ink); font-weight:600}
+@media (max-width:1240px){ #headerCta{display:none} }
+@media (max-width:1080px){ nav.main a{padding:10px 8px; font-size:14.5px} .logo{font-size:18px} .auth-area{margin-left:2px} }
+@media (max-width:900px){ .hide-m{display:none !important} }
+.search{position:relative}
+.search-clear{display:none; width:34px; height:34px; min-height:34px; border:0; border-radius:50%; background:var(--surface2); color:var(--ink2); cursor:pointer; place-items:center; flex:none; padding:0}
+.search-clear.show{display:grid}
+.search-clear svg{width:15px; height:15px}
+.search-clear:hover{color:var(--ink)}
+.card-actions{display:grid; grid-template-columns:1fr auto; align-items:stretch}
+.card-actions .btn{width:100%}
+.card-actions .btn:last-child{grid-column:1/-1}
+.swatches{padding-bottom:10px}
+.swatch.is-pro::after{content:"PRO"; position:absolute; left:50%; transform:translateX(-50%); bottom:-8px; font-size:8.5px; font-weight:800; letter-spacing:.05em; background:var(--gold); color:#1c1607; padding:1px 6px; border-radius:999px; line-height:1.5}
+.preview-jump{display:none}
+@media (min-width:901px){
+  .lib-tools{position:sticky; top:64px; z-index:25; background:color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter:blur(10px); padding:12px 10px 2px; margin:0 -10px; border-bottom:1px solid var(--line)}
+}
+.mobile-nav{display:none}
+.back-top{position:fixed; right:16px; bottom:78px; z-index:55; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:grid; place-items:center; cursor:pointer; box-shadow:var(--shadow)}
+.back-top svg{width:20px; height:20px}
+.back-top:hover{background:var(--surface2)}
+dialog{max-height:calc(100dvh - 40px); overflow:auto}
+#authDlg{position:relative}
+#authDlg h3{padding-right:52px}
+.auth-x{position:absolute; top:14px; right:14px; z-index:5; width:44px; height:44px; min-height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface2); color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0}
+.auth-x svg{width:19px; height:19px}
+.auth-x:hover{background:var(--accent-soft); color:var(--ink); border-color:var(--accent)}
+@media (max-width:900px){
+  .mobile-nav{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; background:color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter:blur(10px); border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content:space-around}
+  .mobile-nav a{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11.5px; font-weight:600; color:var(--muted); text-decoration:none; padding:6px 8px; border-radius:10px; min-width:58px; min-height:48px; justify-content:center}
+  .mobile-nav a svg{width:21px; height:21px}
+  .mobile-nav a.active{color:var(--accent); background:var(--surface2)}
+  body{padding-bottom:66px}
+  #toast{bottom:82px; right:12px; left:12px; max-width:none; text-align:center}
+  .back-top{bottom:140px}
+  .preview-jump{display:inline-flex; margin-bottom:16px}
+}
+@media (max-width:560px){
+  section{padding:40px 0}
+  .hero{padding:34px 0 30px}
+  .chip{padding:7px 13px; font-size:14px}
+  .add-task .btn{width:100%}
+  .bulk-bar .btn, .bulk-bar .seg{flex:1 1 auto}
+  .date-controls .btn{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#library">Skip to the library</a>
 
 <header>
   <div class="wrap header-in">
@@ -412,7 +467,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
         <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
       </span>
     </div>
-    <a class="btn btn-primary btn-sm hide-m" href="#studio" style="margin-left:4px">Create poster</a>
+    <a class="btn btn-primary btn-sm" id="headerCta" href="#studio" style="margin-left:4px">Create poster</a>
   </div>
 </header>
 
@@ -538,10 +593,12 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
         <p>Every saying comes with the original Arabic, a full Bangla translation and a reliable reference. When you make a poster with one, it is automatically marked <b>✓ Done</b> — so you never reuse the same verse or hadith by mistake.</p>
         <p style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="used-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Done = already used</span><span id="usedSummary" style="font-size:14.5px;color:var(--muted)"></span></p>
       </div>
+      <div class="lib-tools">
       <div class="toolbar">
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" id="searchInput" placeholder="Search — e.g. ধৈর্য, রিজিক, ক্ষমা" aria-label="Search the library">
+          <button class="search-clear" id="searchClear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <select class="sel" id="topicSelect" aria-label="Filter by topic">
           <option value="all">All topics</option>
@@ -562,7 +619,8 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
         <button class="btn btn-ghost btn-sm" id="clearUsedBtn">Clear all Done marks</button>
         <span style="font-size:14px;color:var(--muted)">Tip: Download or Save to Gallery auto-marks a saying as Done. You can also tap “Mark as Done” on any card.</span>
       </div>
-      <p id="resultCount" style="color:var(--muted); font-size:14px; margin:0 0 14px"></p>
+      </div>
+      <p id="resultCount" aria-live="polite" style="color:var(--muted); font-size:14px; margin:14px 0"></p>
       <div class="grid" id="libGrid"></div>
       <div style="text-align:center; margin-top:24px">
         <button class="btn btn-ghost" id="loadMoreBtn">Show more</button>
@@ -580,6 +638,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
       <div class="studio-grid">
         <div class="panel">
           <h3>Design your poster</h3>
+          <a class="btn btn-ghost btn-sm preview-jump" href="#posterPreview">See the live preview ↓</a>
           <div class="field">
             <label for="fArabic">Arabic text</label>
             <textarea id="fArabic" rows="2" dir="rtl" style="font-family:Amiri,serif; font-size:19px"></textarea>
@@ -671,7 +730,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
       <div class="bulk-bar" id="bulkActions" style="display:none">
         <button class="btn btn-ghost btn-sm" id="bulkSelAll">Select all</button>
         <button class="btn btn-ghost btn-sm" id="bulkSelNone">Select none</button>
-        <button class="btn btn-primary" id="bulkDlAllBtn">📦 Download All as ZIP — 1 Click</button>
+        <button class="btn btn-primary" id="bulkDlAllBtn">Download All as ZIP — 1 Click</button>
         <button class="btn btn-ghost" id="bulkCopySeoBtn">Copy all SEO captions</button>
         <button class="btn btn-ghost" id="bulkShareAllBtn">Share all</button>
         <span id="bulkSummary" style="font-size:14.5px;color:var(--muted)"></span>
@@ -680,7 +739,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
       <p id="bulkStatus" style="font-size:14.5px;color:var(--ink2);margin:0 0 14px"></p>
       <div class="bulk-list" id="bulkList"></div>
       <div class="empty" id="bulkEmpty">No pack yet. Pick a start date above, choose Weekly or Monthly and tap “Generate pack” — fresh (not-yet-used) sayings are picked first, themes rotate automatically, and one poster is scheduled per day from your chosen date.</div>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:14px">✅ <b>ZIP download:</b> “Download All as ZIP” creates <b>one</b> .zip file — no multiple-download permission needed. Inside the ZIP you get: all poster PNGs (named by Day + Date), a <b>SCHEDULE.txt</b> (কোন দিন কোনটা দিতে হবে — full date-wise list) and a <b>CAPTIONS.txt</b> (ready SEO caption for every date). Just unzip and post one per day.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:14px"><b>ZIP download:</b> “Download All as ZIP” creates <b>one</b> .zip file — no multiple-download permission needed. Inside the ZIP you get: all poster PNGs (named by Day + Date), a <b>SCHEDULE.txt</b> (কোন দিন কোনটা দিতে হবে — full date-wise list) and a <b>CAPTIONS.txt</b> (ready SEO caption for every date). Just unzip and post one per day.</p>
     </div>
   </section>
 
@@ -714,7 +773,7 @@ dialog p, dialog li{color:var(--ink2); font-size:15.5px}
         <p>When you tap “Save to gallery” in the Studio, your posters are stored here. You can reopen any of them in the Studio to edit.</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
-      <div class="empty" id="galleryEmpty">Nothing saved yet. Make a poster in the Studio and save it here.</div>
+      <div class="empty" id="galleryEmpty">Nothing saved yet. Make a poster in the Studio and save it here.<br><a class="btn btn-primary btn-sm" href="#studio" style="margin-top:14px">Open Poster Studio</a></div>
     </div>
   </section>
 
@@ -794,6 +853,7 @@ bKash number (the one I will pay from):
 Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap"><button class="btn btn-primary" id="supportCopy">Copy details</button><button class="btn btn-ghost" data-close>Close</button></p></dialog>
 
 <dialog id="authDlg">
+  <button class="auth-x" type="button" data-close-auth aria-label="Close and go back to the site" title="Close — back to site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h3 id="authTitle">Log in</h3>
   <p style="margin-top:0">If you have an account, log in — your favourites, gallery and dashboard will all be in one place. If you don't have one yet, create a new account. All core features also work as a guest.</p>
   <div class="auth-tabs" role="group" aria-label="Log in or sign up">
@@ -825,11 +885,23 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
     <div class="field"><label for="regPass2">Confirm password</label><input type="password" id="regPass2" autocomplete="new-password" placeholder="Same password again" required></div>
     <p style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0">
       <button class="btn btn-primary" type="submit" style="flex:1">Create account &amp; log in</button>
-      <button class="btn btn-ghost" type="button" data-close-auth>Close</button>
+      <button class="btn btn-ghost" type="button" data-close-auth>← Back</button>
     </p>
   </form>
-  <p id="authCloseRow" style="margin:14px 0 0"><button class="btn btn-ghost btn-sm" data-close-auth>Continue as guest</button></p>
+  <p id="authCloseRow" style="margin:16px 0 0; display:flex; gap:10px; flex-wrap:wrap">
+    <button class="btn btn-ghost" type="button" data-close-auth style="flex:1">← Back to site</button>
+    <button class="btn btn-ghost" type="button" data-close-auth style="flex:1">Continue as guest</button>
+  </p>
 </dialog>
+
+<nav class="mobile-nav" aria-label="Quick navigation">
+  <a href="#library" data-spy="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><span>Library</span></a>
+  <a href="#studio" data-spy="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Studio</span></a>
+  <a href="#bulk" data-spy="bulk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Bulk Pack</span></a>
+  <a href="#planner" data-spy="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Planner</span></a>
+  <a href="#gallery" data-spy="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg><span>Gallery</span></a>
+</nav>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 
 <div id="toast" role="status"></div>
 <canvas id="renderCanvas" width="1080" height="1080" style="display:none"></canvas>
@@ -1016,15 +1088,41 @@ function filtered(){
 }
 var heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>';
 var heartFill = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>';
+function filtersActive(){
+  return state.cat!=="all" || state.topic!=="all" || !!state.query.trim() || hideUsed;
+}
+function resetFilters(){
+  state.cat="all"; state.topic="all"; state.query=""; state.shown=6;
+  var si=document.getElementById("searchInput"); if(si) si.value="";
+  var sc=document.getElementById("searchClear"); if(sc) sc.classList.remove("show");
+  var ts=document.getElementById("topicSelect"); if(ts) ts.value="all";
+  var chips=document.querySelectorAll("#catChips .chip");
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-cat")==="all");
+  if(hideUsed){
+    hideUsed=false;
+    var hb=document.getElementById("hideUsedBtn");
+    hb.classList.remove("active"); hb.setAttribute("aria-pressed","false"); hb.textContent="Hide Done items";
+  }
+  renderLibrary();
+}
 function renderLibrary(){
   var list = filtered();
   var grid = document.getElementById("libGrid");
   grid.innerHTML = "";
-  document.getElementById("resultCount").textContent = bn(list.length) + " sayings found";
-  document.getElementById("loadMoreBtn").style.display = list.length > state.shown ? "" : "none";
+  document.getElementById("resultCount").textContent = bn(list.length) + " sayings found" + (filtersActive() ? " — filters are on" : "");
+  var lmBtn = document.getElementById("loadMoreBtn");
+  lmBtn.style.display = list.length > state.shown ? "" : "none";
+  if (list.length > state.shown) lmBtn.textContent = "Show more — আরও " + bn(list.length - state.shown) + "টি বাকি আছে";
   if (!list.length){
     var e = document.createElement("div"); e.className="empty";
-    e.textContent = state.cat==="fav" ? "Your favourites list is still empty. Tap the heart icon on any card and it will be saved here." : "Nothing found. Try searching with a different word.";
+    var msg = document.createElement("p"); msg.style.margin="0";
+    msg.textContent = state.cat==="fav" ? "Your favourites list is still empty. Tap the heart icon on any card and it will be saved here." : "Nothing found with these filters. Try a different word, or reset the filters to see every saying.";
+    e.appendChild(msg);
+    if (state.cat!=="fav" && filtersActive()){
+      var rb = document.createElement("button"); rb.className="btn btn-primary btn-sm"; rb.style.marginTop="14px"; rb.textContent="Reset all filters";
+      rb.addEventListener("click", resetFilters);
+      e.appendChild(rb);
+    }
     grid.appendChild(e); return;
   }
   list.slice(0, state.shown).forEach(function(it){
@@ -1069,7 +1167,16 @@ function renderLibrary(){
   });
   updateUsedSummary();
 }
-document.getElementById("searchInput").addEventListener("input", function(e){ state.query = e.target.value; state.shown = 6; renderLibrary(); });
+document.getElementById("searchInput").addEventListener("input", function(e){
+  state.query = e.target.value; state.shown = 6;
+  document.getElementById("searchClear").classList.toggle("show", !!e.target.value);
+  renderLibrary();
+});
+document.getElementById("searchClear").addEventListener("click", function(){
+  var si = document.getElementById("searchInput");
+  si.value = ""; state.query = ""; state.shown = 6;
+  this.classList.remove("show"); renderLibrary(); si.focus();
+});
 topicSel.addEventListener("change", function(e){ state.topic = e.target.value; state.shown = 6; renderLibrary(); });
 document.getElementById("catChips").addEventListener("click", function(e){
   var b = e.target.closest("[data-cat]"); if(!b) return;
@@ -1098,7 +1205,7 @@ document.getElementById("clearUsedBtn").addEventListener("click", function(){
 /* ---------- Studio ---------- */
 var swWrap = document.getElementById("themeSwatches");
 THEMES.forEach(function(th, i){
-  var b = document.createElement("button"); b.className="swatch" + (i===0?" active":"");
+  var b = document.createElement("button"); b.className="swatch" + (i===0?" active":"") + (th.free ? "" : " is-pro");
   b.style.background = th.bg; b.setAttribute("aria-label", th.name + (th.free ? "" : " (Pro)"));
   b.title = th.name + (th.free ? "" : " — Pro theme");
   b.addEventListener("click", function(){
@@ -1433,7 +1540,7 @@ function setAuthTab(mode){
   document.getElementById("tabRegister").classList.toggle("active", mode==="register");
   document.getElementById("loginForm").style.display = mode==="login" ? "" : "none";
   document.getElementById("registerForm").style.display = mode==="register" ? "" : "none";
-  document.getElementById("authCloseRow").style.display = mode==="login" ? "" : "none";
+  document.getElementById("authCloseRow").style.display = "";
   document.getElementById("authTitle").textContent = mode==="login" ? "Log in" : "Create a new account";
 }
 function openAuth(mode){ setAuthTab(mode||"login"); var d=document.getElementById("authDlg"); if(!d.open) d.showModal(); }
@@ -1870,7 +1977,7 @@ function renderBulk(){
     row.appendChild(dt);
     var main = document.createElement("div"); main.className = "bulk-main";
     var cap = seoCaption(it, e.dayNum, e.dateLabel);
-    main.innerHTML = "<div class='b-topic'>📅 Day " + bn(e.dayNum) + " — " + escHtml(e.dateLabel) + " · " + escHtml(CATNAME[it.cat]) + " · " + escHtml(it.topic) + (e.repeat ? " <span class='repeat-tag'>Repeat</span>" : "") + "</div>" +
+    main.innerHTML = "<div class='b-topic'>Day " + bn(e.dayNum) + " — " + escHtml(e.dateLabel) + " · " + escHtml(CATNAME[it.cat]) + " · " + escHtml(it.topic) + (e.repeat ? " <span class='repeat-tag'>Repeat</span>" : "") + "</div>" +
       "<div class='b-ref'><b>কোন দিন দিতে হবে:</b> " + escHtml(e.weekdayFull||"") + ", " + escHtml(e.dateLabel) + " · " + escHtml(it.ref) + " · Theme: " + escHtml(th.name.split(" — ")[0]) + "</div>" +
       "<div class='b-ref' style='font-size:12.5px'>ZIP file: <b>" + escHtml(posterFileName(e,it)) + "</b></div>" +
       "<div class='b-cap'>SEO caption: " + escHtml(cap.split("\n").filter(Boolean).slice(-2).join(" ")) + "</div>";
@@ -1919,7 +2026,7 @@ function updateBulkSummary(){
   var done = bulk.entries.filter(function(e){ return e.status==="done"; }).length;
   el.textContent = bn(sel) + " selected for ZIP · " + bn(done) + " / " + bn(bulk.entries.length) + " Done" + (bulk.booked ? " · Booked " + bulk.bookedOn : "") + (bulk.entries[0] ? " · " + bulk.entries[0].dateLabel + " → " + bulk.entries[bulk.entries.length-1].dateLabel : "");
   var btn = document.getElementById("bulkDlAllBtn");
-  if(btn) btn.textContent = "📦 Download ZIP (" + bn(sel) + " posters) — 1 Click";
+  if(btn) btn.textContent = "Download ZIP (" + bn(sel) + " posters) — 1 Click";
 }
 function shareText(text, fallbackMsg){
   if (navigator.share){
@@ -2018,7 +2125,7 @@ async function downloadBulkZip(){
   doneItems.forEach(function(di){ downloadCount++; di.e.status="done"; di.e.selected=false; markUsed(di.it, "bulk-zip"); });
   bulk.downloading = false;
   if(bar) bar.style.width = "100%";
-  if(statusEl) statusEl.textContent = "✅ ZIP downloaded: " + zipName + " — " + bn(doneItems.length) + " posters inside, all auto-marked ✓ Done. Inside: SCHEDULE.txt (কোন দিন কোনটা), CAPTIONS.txt, and date-wise PNG files (" + (bulk.entries[0]?bulk.entries[0].dateLabel:"") + " → " + (bulk.entries[bulk.entries.length-1]?bulk.entries[bulk.entries.length-1].dateLabel:"") + ").";
+  if(statusEl) statusEl.textContent = "ZIP downloaded: " + zipName + " — " + bn(doneItems.length) + " posters inside, all auto-marked ✓ Done. Inside: SCHEDULE.txt (কোন দিন কোনটা), CAPTIONS.txt, and date-wise PNG files (" + (bulk.entries[0]?bulk.entries[0].dateLabel:"") + " → " + (bulk.entries[bulk.entries.length-1]?bulk.entries[bulk.entries.length-1].dateLabel:"") + ").";
   renderBulk(); renderLibrary(); renderDashboardSchedule(); updateDashboard(); updateUsedSummary();
   toast("ZIP downloaded ✓ — " + doneItems.length + " posters, all marked Done");
   setTimeout(function(){ if(wrap) wrap.classList.remove("show"); if(bar) bar.style.width="0"; }, 3000);
@@ -2245,6 +2352,55 @@ document.getElementById("adminZip").addEventListener("click", function(){ docume
 document.getElementById("adminClearUsed").addEventListener("click", function(){ document.getElementById("clearUsedBtn").click(); renderAdmin(); });
 document.getElementById("adminResetPlan").addEventListener("click", function(){ document.getElementById("planReset").click(); renderAdmin(); });
 document.getElementById("adminClearGallery").addEventListener("click", function(){ gallery = []; renderGallery(); updateDashboard(); renderAdmin(); toast("Gallery cleared"); });
+
+/* ---------- UX: scroll-spy, back-to-top, dialog & menu behaviour ---------- */
+(function(){
+  /* Highlight the current section in the top nav and the mobile bottom nav */
+  var spyLinks = document.querySelectorAll("nav.main a[href^='#'], .mobile-nav a[data-spy]");
+  function setActive(id){
+    spyLinks.forEach(function(a){
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", on);
+      if(on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
+    });
+  }
+  if("IntersectionObserver" in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
+      var best = "", bestR = 0;
+      for(var k in seen){ if(seen[k] > bestR){ bestR = seen[k]; best = k; } }
+      if(best) setActive(best);
+    }, {rootMargin:"-30% 0px -55% 0px", threshold:[0, .25, .5]});
+    ["library","studio","bulk","planner","gallery","pricing"].forEach(function(id){
+      var s = document.getElementById(id); if(s) io.observe(s);
+    });
+  }
+  /* Back to top */
+  var bt = document.getElementById("backTop");
+  window.addEventListener("scroll", function(){ bt.classList.toggle("show", window.scrollY > 700); }, {passive:true});
+  bt.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  /* Clicking the dimmed backdrop closes any dialog */
+  document.querySelectorAll("dialog").forEach(function(d){
+    d.addEventListener("click", function(e){ if(e.target === d) d.close(); });
+  });
+  /* Mobile menu: Escape closes it, and it resets when returning to desktop width */
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && mainNav.classList.contains("open")){
+      mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.focus();
+    }
+    if(e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName || "")){
+      e.preventDefault();
+      document.getElementById("library").scrollIntoView({behavior:"smooth"});
+      setTimeout(function(){ document.getElementById("searchInput").focus(); }, 450);
+    }
+  });
+  window.addEventListener("resize", function(){
+    if(window.innerWidth > 900 && mainNav.classList.contains("open")){
+      mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+    }
+  });
+})();
 
 /* ---------- Init ---------- */
 document.getElementById("statTotal").textContent = bn(ITEMS.length) + "+";
