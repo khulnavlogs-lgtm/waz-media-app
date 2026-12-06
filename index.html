@@ -3259,7 +3259,7 @@ function saveUserProfile(u){
   try{
     if(u.uid){ fbDb.collection("users").doc(u.uid).set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); return; }
     fbDb.collection("users").where("email","==",payload.email).limit(1).get().then(function(qs){
-      if(!qs.empty){ qs.forEach(function(doc){ u.uid = doc.id; payload.uid = doc.id; doc.ref.set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); }); }
+      if(!qs.empty){ qs.forEach(function(doc){ if(doc.id.indexOf("@") < 0){ u.uid = doc.id; payload.uid = doc.id; } doc.ref.set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); }); }
       else { fbDb.collection("users").doc(payload.email).set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); }
     }).catch(function(err){ noteFsWrite(err); });
   }catch(e){ noteFsWrite(e); }
@@ -3297,7 +3297,18 @@ function syncOwnProfile(fbUser, localU){
         /* No uid profile yet — but the admin may have added this Console
            account to the panel already (profile saved under its email).
            Adopt that record so plan / verified / joined carry over, then
-           store the profile under the real uid and drop the email doc. */
+           store the profile under the real uid.
+           DATA-LOSS FIX: the old code deleted the email-keyed document
+           on sight, fire-and-forget with its error swallowed, and only
+           then tried to write the uid document — if that write failed,
+           was interrupted or raced the panel listener, the profile was
+           gone for good (this is how a panel user vanished). Now this
+           sync NEVER deletes anything: it writes the uid document, and
+           the email-keyed record is left in place as a duplicate —
+           applyFsSnapshot merges documents by email with the uid
+           document winning. The only deletion of a user profile in
+           this app is the admin panel's Delete button, behind its
+           confirm dialog (deleteUserProfile). */
         fbDb.collection("users").doc(email).get().then(function(esnap){
           if(esnap.exists){
             var ed = esnap.data() || {};
@@ -3308,7 +3319,6 @@ function syncOwnProfile(fbUser, localU){
             if(ed.status) localU.status = ed.status;
             if(ed.joined) localU.joined = ed.joined;
             localU._console = true;
-            esnap.ref.delete().catch(function(){});
           }
           localU.uid = fbUser.uid;
           normUser(localU);
@@ -3318,8 +3328,8 @@ function syncOwnProfile(fbUser, localU){
             setCurrentUser(null);
             return;
           }
-          ref.set(profilePayload(localU), {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
           setCurrentUser(localU);
+          ref.set(profilePayload(localU), {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
         }).catch(function(){
           localU.uid = fbUser.uid;
           normUser(localU);
@@ -3356,9 +3366,22 @@ function mergeFsUserDoc(doc){
   }
 }
 function applyFsSnapshot(qs){
-  fsUsersLoaded = true; fsUsersError = ""; fsUsersCount = qs.size;
+  fsUsersLoaded = true; fsUsersError = "";
   fsLastSync = new Date().toLocaleTimeString("en-GB");
-  qs.forEach(mergeFsUserDoc);
+  /* Merge email-keyed documents FIRST and uid-keyed documents LAST, so
+     the canonical uid profile always wins over a leftover email-keyed
+     duplicate of the same account, whatever order Firestore returns.
+     The headline count is unique accounts, not raw documents. */
+  var docs = [], seen = {};
+  qs.forEach(function(doc){ docs.push(doc); });
+  docs.filter(function(doc){ return doc.id.indexOf("@") > 0; }).forEach(mergeFsUserDoc);
+  docs.filter(function(doc){ return doc.id.indexOf("@") < 0; }).forEach(mergeFsUserDoc);
+  docs.forEach(function(doc){
+    var d = doc.data() || {};
+    var em = (d.email || (doc.id.indexOf("@") > 0 ? doc.id : "")).toLowerCase();
+    if(em) seen[em] = true;
+  });
+  fsUsersCount = Object.keys(seen).length;
   updateDashboard();
 }
 function fsFail(err){
@@ -3383,6 +3406,17 @@ function loadAllUsersFromFirestore(force){
     });
   }catch(e){ fsFail(e); }
 }
+/* ---------- Restoring a lost profile ----------
+   A profile document destroyed by the old adopt-and-delete bug is
+   restored by the admin, once, through the panel's existing
+   “Add a user created in Firebase Console” form (Create User ID tab):
+   addConsoleUser saves the record to Firestore, and with every
+   automatic delete now removed it can never vanish again. No account
+   data is hard-coded in this page — profiles live only in the
+   access-controlled Firestore "users" collection. When that account
+   next signs in, syncOwnProfile also writes its profile under its
+   real Firebase uid, and the two documents merge by email in the
+   panel with the uid document winning. */
 /* The exact Firestore security rules this app needs. Shown in the
    panel whenever Firestore answers "permission-denied": the database
    exists, but its rules block the panel until these are published. */
@@ -3442,8 +3476,14 @@ function renderFsHelp(){
 }
 /* Admin actions on a user record are saved back to Firestore. */
 function persistUserChange(u){ saveUserProfile(u); }
+/* The ONLY code path in this app that may delete a Firestore user
+   profile — called solely from the panel's Delete button, behind the
+   in-page confirm dialog (askConfirm → doDeleteUser), so a confirmed
+   admin delete is permanent. The admin account itself can never be
+   deleted. Nothing else in the app deletes a user document. */
 function deleteUserProfile(u){
   if(!fbDb || !u || !u.email) return;
+  if(u.role === "admin" || (u.email || "").toLowerCase() === ADMIN_EMAIL) return;
   try{
     if(u.uid) fbDb.collection("users").doc(u.uid).delete().catch(function(err){ noteFsWrite(err); });
     fbDb.collection("users").where("email","==",u.email.toLowerCase()).limit(5).get().then(function(qs){
