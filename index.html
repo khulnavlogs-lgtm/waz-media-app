@@ -1482,7 +1482,7 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
           <!-- USERS -->
           <section class="ap-page" id="apPage-users" hidden>
             <div class="ap-page-head"><h3>Users</h3><span class="ap-pill" id="apUsersPill">0 accounts</span></div>
-            <p class="ap-page-sub">Verify accounts, create new user IDs, activate or deactivate Pro plans, block or delete users.</p>
+            <p class="ap-page-sub">Verify accounts, create new user IDs, activate or deactivate Pro plans, reset passwords, block or delete users.</p>
             <div class="ap-card">
               <h3>Create a new user ID</h3>
               <p class="ap-note">Make an account for someone yourself — they can log in right away with this email and password. When Firebase is connected, the login is created in Firebase too, and you stay signed in as admin.</p>
@@ -1623,6 +1623,17 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
   <p style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:0">
     <button class="btn btn-ghost" id="confirmCancel" type="button">Cancel</button>
     <button class="btn btn-danger-solid" id="confirmOk" type="button">Yes, continue</button>
+  </p>
+</dialog>
+
+<dialog id="pwDlg">
+  <h3 id="pwTitle">Set a new password</h3>
+  <p id="pwMsg" style="color:var(--muted); margin-top:0"></p>
+  <div class="field" style="margin:0"><label for="pwInput">New password (at least 6 characters)</label><input class="ap-input" type="text" id="pwInput" autocomplete="new-password" style="width:100%"></div>
+  <p class="form-err" id="pwErr" style="margin:10px 0 0"></p>
+  <p style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:0">
+    <button class="btn btn-ghost" id="pwCancel" type="button">Cancel</button>
+    <button class="btn btn-primary" id="pwSave" type="button">Save new password</button>
   </p>
 </dialog>
 
@@ -3636,6 +3647,34 @@ function askConfirm(title, msg, okLabel, cb){
 document.getElementById("confirmOk").addEventListener("click", function(){ var cb=confirmCb; confirmCb=null; document.getElementById("confirmDlg").close(); if(cb) cb(); });
 document.getElementById("confirmCancel").addEventListener("click", function(){ confirmCb=null; document.getElementById("confirmDlg").close(); });
 
+/* Set-password dialog — used for session-only accounts, whose password
+   lives in this page. Firebase accounts never come here: Firebase does
+   not let any web page type a new password for someone else's account,
+   so those go through the reset email (adminResetPassword below). */
+var pwTarget = null;
+function openPwDialog(usr){
+  pwTarget = usr;
+  document.getElementById("pwTitle").textContent = "Set a new password";
+  document.getElementById("pwMsg").textContent = (usr.name || "User") + " (" + (usr.email || "") + ") — this is a session-only account, so its password is stored in this browser and you can set a new one directly. The user logs in with it right away.";
+  document.getElementById("pwInput").value = "";
+  document.getElementById("pwErr").textContent = "";
+  var d = document.getElementById("pwDlg");
+  if(d && !d.open) d.showModal();
+  setTimeout(function(){ var i = document.getElementById("pwInput"); if(i) i.focus(); }, 60);
+}
+document.getElementById("pwSave").addEventListener("click", function(){
+  var np = document.getElementById("pwInput").value;
+  var err = document.getElementById("pwErr");
+  if(!pwTarget){ document.getElementById("pwDlg").close(); return; }
+  if(np.length < 6){ err.textContent = "New password must be at least 6 characters."; return; }
+  pwTarget.pass = np;
+  var em = pwTarget.email || "";
+  pwTarget = null;
+  document.getElementById("pwDlg").close();
+  toast("Password changed — " + em + " can log in with the new password now");
+});
+document.getElementById("pwCancel").addEventListener("click", function(){ pwTarget = null; document.getElementById("pwDlg").close(); });
+
 /* Open / close / tabs */
 function openAdminPanel(){
   if(!isAdminUser(currentUser)){ toast("Admin access only — log in with the admin account"); return; }
@@ -3820,12 +3859,46 @@ function deactivatePro(usr){
   renderAdmin();
   toast(usr.name + " moved to the Free plan");
 }
+/* Reset / change a user's password from the panel.
+   Firebase account: Firebase itself emails the user a reset link and
+   THEY choose the new password — no web page is allowed to type a new
+   password into someone else's Firebase account (that needs Firebase's
+   server-side Admin SDK), so the reset email is the real, working way,
+   and it works even when the user forgot the old password.
+   Session-only account: the password lives in this browser, so the
+   admin sets a new one directly in the password dialog. */
+function adminResetPassword(usr){
+  if(usr._fb){
+    if(!firebaseReady || !fbAuth){ toast("Firebase is still connecting — wait a moment and try again."); return; }
+    askConfirm("Reset this user's password?", "Firebase will email a password-reset link to " + (usr.email || "") + ". " + (usr.name || "The user") + " taps the link and chooses a new password — the old one stops working as soon as they do. This is Firebase's secure reset; no web page can set a password directly on someone else's Firebase account.", "Send reset email", function(){
+      fbAuth.sendPasswordResetEmail(usr.email).then(function(){
+        toast("Password reset email sent — " + usr.email);
+      }).catch(function(err){ toast(fbErrMsg(err)); });
+    });
+    return;
+  }
+  openPwDialog(usr);
+}
 function doDeleteUser(usr){
+  var em = usr.email || "", wasFb = !!usr._fb;
   deleteUserProfile(usr);
   var ix = usersDB.indexOf(usr); if(ix>-1) usersDB.splice(ix,1);
   if(currentUser===usr) setCurrentUser(null);
   renderAdmin();
-  toast("User deleted — " + (usr.email||""));
+  toast("User deleted — profile removed from the panel and Firestore (" + em + ")");
+  /* The Firestore profile is gone, but a Firebase LOGIN is a separate
+     record in Firebase Authentication, and Firebase does not let any
+     web page delete another account's login (Admin SDK / server only).
+     Send the admin straight to this project's Authentication → Users
+     page to finish the removal there — until that is done, the person
+     could sign in again and would reappear as a brand-new free user. */
+  if(wasFb && FIREBASE_CONFIG.projectId){
+    setTimeout(function(){
+      askConfirm("One more step: delete the Firebase login", "The profile is deleted from Firestore, but the login for " + em + " still exists in Firebase Authentication — and its information stays there until it is removed. Open Firebase Console → Authentication → Users, find " + em + " and choose “Delete account” to erase it completely. (A web page is not allowed to delete it directly — only the Console or a server can.)", "Open Firebase Console", function(){
+        window.open("https://console.firebase.google.com/project/" + FIREBASE_CONFIG.projectId + "/authentication/users", "_blank", "noopener");
+      });
+    }, 350);
+  }
 }
 function buildUserCard(usr){
   var card=document.createElement("div"); card.className = "ap-user" + (usr.status==="blocked" ? " is-blocked" : "");
@@ -3870,6 +3943,9 @@ function buildUserCard(usr){
       ab.addEventListener("click", function(){ activatePro(usr, +sel.value); });
       act.appendChild(sel); act.appendChild(ab);
     }
+    var pb=document.createElement("button"); pb.type="button"; pb.className="btn btn-ghost btn-sm"; pb.textContent="Reset password";
+    pb.addEventListener("click", function(){ adminResetPassword(usr); });
+    act.appendChild(pb);
     var bb=document.createElement("button"); bb.type="button"; bb.className="btn btn-ghost btn-sm";
     bb.textContent = usr.status==="blocked" ? "Unblock" : "Block";
     bb.addEventListener("click", function(){
@@ -3881,7 +3957,7 @@ function buildUserCard(usr){
     act.appendChild(bb);
     var del=document.createElement("button"); del.type="button"; del.className="btn btn-danger btn-sm"; del.textContent="Delete";
     del.addEventListener("click", function(){
-      askConfirm("Delete this user?", (usr.name||"User") + " (" + (usr.email||"") + ") will be removed from Waz Media and will no longer be able to log in with this ID.", "Delete user", function(){ doDeleteUser(usr); });
+      askConfirm("Delete this user?", (usr.name||"User") + " (" + (usr.email||"") + ") will be removed from Waz Media: their profile is deleted from this panel and from Firestore." + (usr._fb ? " Their Firebase login itself is deleted in one extra step in Firebase Console — you will be offered that right after." : ""), "Delete user", function(){ doDeleteUser(usr); });
     });
     act.appendChild(del);
     card.appendChild(act);
@@ -4105,7 +4181,7 @@ function renderAdmin(){
     } else if(fsUsersError){
       note.textContent = "Firebase Auth is connected, but the Firestore user list could not be loaded (" + fsUsersError + "). Check your connection, then tap “Reload user list” below. Until it loads, this panel shows the accounts seen in this session.";
     } else {
-      note.textContent = "User list source: the shared Firestore “users” collection. Every sign-up and login saves a profile there, so this panel shows ALL Firebase users and the list survives reloads, code pushes and redeploys. An account created directly in Firebase Console joins the list on its next login — or right away, if you add its email once in “Add a user created in Firebase Console” under Create User ID. Verify / plan / block changes are saved back to Firestore. Deleting removes the profile from this panel and Firestore — to erase the Firebase login itself, also delete it in Firebase Console → Authentication → Users.";
+      note.textContent = "User list source: the shared Firestore “users” collection. Every sign-up and login saves a profile there, so this panel shows ALL Firebase users and the list survives reloads, code pushes and redeploys. An account created directly in Firebase Console joins the list on its next login — or right away, if you add its email once in “Add a user created in Firebase Console” under Create User ID. Verify / plan / block changes are saved back to Firestore. “Reset password” makes Firebase email that user a reset link so they can set a new password. Deleting removes the profile from this panel and Firestore, then offers to open Firebase Console → Authentication → Users — delete the account there too, so the login and its information are erased from Firebase completely.";
     }
   }
   renderFsHelp();
