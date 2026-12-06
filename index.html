@@ -2620,17 +2620,42 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
   if(p1!==p2){ authErr("The two passwords did not match."); return; }
   if(firebaseReady && fbAuth){
     fbAuth.createUserWithEmailAndPassword(email.toLowerCase(), p1).then(function(cred){
-      if(cred.user && cred.user.updateProfile) cred.user.updateProfile({displayName:name}).catch(function(){});
-      var adm = email.toLowerCase()===ADMIN_EMAIL;
-      var fu={name:name, email:email.toLowerCase(), pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", _fb:true, uid:(cred.user && cred.user.uid) || "", joined:todayStr()};
-      if(!findUser(fu.email)) usersDB.push(fu);
-      normUser(fu);
-      saveUserProfile(fu);
-      setCurrentUser(fu); document.getElementById("authDlg").close(); toast("Account created in Firebase — welcome, "+name);
-    }).catch(function(err){ authErr(fbErrMsg(err)); });
+      /* A deleted account stays deleted: if this email carries a
+         tombstone (e.g. the admin erased the Auth login in Console
+         and the person tries to register again), refuse the sign-up
+         and sign the just-created login straight back out. */
+      checkDeletedAccount(cred.user, function(gone){
+        if(gone){ blockDeletedLogin(email.toLowerCase()); authErr("This account was deleted by the admin and can no longer be used. Please contact support if you think this is a mistake."); return; }
+        if(cred.user && cred.user.updateProfile) cred.user.updateProfile({displayName:name}).catch(function(){});
+        var adm = email.toLowerCase()===ADMIN_EMAIL;
+        var fu={name:name, email:email.toLowerCase(), pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", _fb:true, uid:(cred.user && cred.user.uid) || "", joined:todayStr()};
+        if(!findUser(fu.email)) usersDB.push(fu);
+        normUser(fu);
+        saveUserProfile(fu);
+        setCurrentUser(fu); document.getElementById("authDlg").close(); toast("Account created in Firebase — welcome, "+name);
+      });
+    }).catch(function(err){
+      if(err && err.code === "auth/email-already-in-use"){
+        /* Don't dead-end on "please log in": switch straight to the
+           Log in tab with the email already filled in, so the path
+           is one tap — enter the password, or reset it. */
+        setAuthTab("login");
+        var le = document.getElementById("loginEmail"); if(le) le.value = email.toLowerCase();
+        var lp = document.getElementById("loginPass"); if(lp) lp.focus();
+        authOk("This email already has an account — log in instead: your email is filled in above, so just enter your password. Forgot it? Tap “Forgot your password?” below.");
+        return;
+      }
+      authErr(fbErrMsg(err));
+    });
     return;
   }
-  if(findUser(email)){ authErr("An account with this email already exists. Please log in."); return; }
+  if(findUser(email)){
+    setAuthTab("login");
+    var le2 = document.getElementById("loginEmail"); if(le2) le2.value = email.toLowerCase();
+    var lp2 = document.getElementById("loginPass"); if(lp2) lp2.focus();
+    authOk("This email already has an account — log in instead: your email is filled in above, so just enter your password.");
+    return;
+  }
   var u={name:name, email:email.toLowerCase(), pass:p1, plan:"free"};
   usersDB.push(u); setCurrentUser(u); document.getElementById("authDlg").close(); toast("Account created — welcome, "+name);
 });
@@ -3266,6 +3291,7 @@ function profilePayload(u){
 }
 function saveUserProfile(u){
   if(!fbDb || !u || !u.email) return;
+  if(isTombstoned(u.email)) return; /* never recreate a deleted account's profile */
   var payload = profilePayload(u);
   try{
     if(u.uid){ fbDb.collection("users").doc(u.uid).set(payload, {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); }); return; }
@@ -3275,16 +3301,121 @@ function saveUserProfile(u){
     }).catch(function(err){ noteFsWrite(err); });
   }catch(e){ noteFsWrite(e); }
 }
+/* ---------- Deleted-account tombstones (permanent delete) ----------
+   Deleting a user in the panel must stick. A Firebase LOGIN lives in
+   Firebase Authentication, separate from the Firestore profile — so
+   after a panel delete the login still exists, and the old login flow
+   happily recreated a fresh profile the next time that person signed
+   in, silently undoing the delete. The fix: deleteUserProfile also
+   writes a permanent TOMBSTONE, and the login flow checks for it
+   FIRST, before any profile is loaded or created:
+     • collection "deletedUsers": doc id = the account's email, plus
+       doc id = its Firebase uid when known;
+     • the profile documents themselves (users/{uid} and
+       users/{email}) are replaced by the same tombstone record, so
+       the check works even before the deletedUsers rules below are
+       published.
+   A tombstoned login is signed straight back out with a clear
+   message, no profile is ever recreated for it, and the panel purges
+   it from the user list — it can never reappear ON ITS OWN. The one
+   deliberate exception is the admin: re-adding the account from the
+   panel (Create User ID, or "Add a user created in Firebase
+   Console") is an intentional restore — it clears the tombstone
+   (clearTombstone) and writes a fresh profile with the plan /
+   verified values the admin chose. The admin account can never be
+   tombstoned. No user's email or uid is hard-coded here: tombstones
+   are written per-account at delete time. */
+var tombstoneCache = {};
+function tombstonePayload(email, uid){
+  return {tombstone:true, email:email, uid:uid || "", deletedAt:todayStr()};
+}
+function isTombstoned(email){
+  return !!tombstoneCache[(email || "").toLowerCase()];
+}
+/* Probe every tombstone location for this login. A tombstone that IS
+   read always blocks; a read error (offline, or rules not yet
+   covering "deletedUsers") only means that one source said nothing —
+   it never locks out a genuine user, and the users-collection
+   tombstone still enforces the delete. */
+function checkDeletedAccount(fbUser, done){
+  if(!fbDb || !fbUser || !fbUser.email){ done(false); return; }
+  var email = fbUser.email.toLowerCase(), uid = fbUser.uid || "";
+  if(email === ADMIN_EMAIL){ done(false); return; }
+  if(tombstoneCache[email]){ done(true); return; }
+  var pending = 0, found = false, finished = false;
+  function fin(){ if(finished) return; finished = true; if(found) tombstoneCache[email] = true; done(found); }
+  function probe(getFn, anyDoc){
+    pending++;
+    try{
+      getFn().then(function(snap){
+        if(snap && snap.exists){ var d = snap.data() || {}; if(anyDoc || d.tombstone) found = true; }
+        pending--; if(pending === 0) fin();
+      }).catch(function(){ pending--; if(pending === 0) fin(); });
+    }catch(e){ pending--; if(pending === 0) fin(); }
+  }
+  if(uid) probe(function(){ return fbDb.collection("users").doc(uid).get(); }, false);
+  probe(function(){ return fbDb.collection("users").doc(email).get(); }, false);
+  probe(function(){ return fbDb.collection("deletedUsers").doc(email).get(); }, true);
+  if(uid) probe(function(){ return fbDb.collection("deletedUsers").doc(uid).get(); }, true);
+  if(pending === 0) fin();
+}
+function blockDeletedLogin(email){
+  var em = (email || "").toLowerCase();
+  tombstoneCache[em] = true;
+  var u = findUser(em);
+  if(u){ var ix = usersDB.indexOf(u); if(ix > -1) usersDB.splice(ix, 1); }
+  if(currentUser && (currentUser.email || "").toLowerCase() === em) setCurrentUser(null);
+  if(fbAuth) fbAuth.signOut().catch(function(){});
+  toast("This account was deleted by the admin and can no longer sign in. Please contact support if you think this is a mistake.");
+}
+/* The admin's deliberate undo of a delete: remove EVERY tombstone
+   record for this email — the deletedUsers docs (email-keyed,
+   uid-keyed, and any other doc carrying this email) and any
+   tombstone-flagged profile docs in "users" — then call done().
+   Used only by the panel's add paths, so add → delete → add again
+   works every time: once the tombstone is gone and a fresh profile
+   is saved, the account signs in normally again. Individual delete
+   failures are ignored on purpose: the cache entry is cleared
+   synchronously, and any tombstone doc that somehow survives is
+   still visible to the panel, never silently half-applied to the
+   user's own login (checkDeletedAccount reads the same sources). */
+function clearTombstone(email, uid, done){
+  email = (email || "").toLowerCase();
+  delete tombstoneCache[email];
+  if(!fbDb){ if(done) done(); return; }
+  var ops = [];
+  function swallow(p){ return p.catch(function(){}); }
+  try{
+    ops.push(swallow(fbDb.collection("deletedUsers").doc(email).delete()));
+    if(uid) ops.push(swallow(fbDb.collection("deletedUsers").doc(uid).delete()));
+    ops.push(swallow(fbDb.collection("deletedUsers").where("email","==",email).limit(10).get().then(function(qs){
+      var dels = [];
+      qs.forEach(function(doc){ dels.push(doc.ref.delete().catch(function(){})); });
+      return Promise.all(dels);
+    })));
+    ops.push(swallow(fbDb.collection("users").where("email","==",email).limit(10).get().then(function(qs){
+      var dels = [];
+      qs.forEach(function(doc){ var d = doc.data() || {}; if(d.tombstone) dels.push(doc.ref.delete().catch(function(){})); });
+      return Promise.all(dels);
+    })));
+    if(uid) ops.push(swallow(fbDb.collection("users").doc(uid).get().then(function(s){
+      if(s.exists && (s.data() || {}).tombstone) return s.ref.delete().catch(function(){});
+    })));
+  }catch(e){}
+  Promise.all(ops).then(function(){ if(done) done(); }).catch(function(){ if(done) done(); });
+}
 /* On login: load this user's stored profile (admin-set plan / verified /
    blocked win over fresh-session defaults), or create it if it is new. */
 function syncOwnProfile(fbUser, localU){
   if(!fbDb || !fbUser || !fbUser.email) return;
   var email = fbUser.email.toLowerCase();
+  if(isTombstoned(email)){ blockDeletedLogin(email); return; }
   try{
     var ref = fbDb.collection("users").doc(fbUser.uid);
     ref.get().then(function(snap){
       if(snap.exists){
         var d = snap.data() || {};
+        if(d.tombstone){ blockDeletedLogin(email); return; }
         if(localU){
           localU.uid = fbUser.uid;
           if(d.name) localU.name = d.name;
@@ -3323,6 +3454,7 @@ function syncOwnProfile(fbUser, localU){
         fbDb.collection("users").doc(email).get().then(function(esnap){
           if(esnap.exists){
             var ed = esnap.data() || {};
+            if(ed.tombstone){ blockDeletedLogin(email); return; }
             if(ed.name) localU.name = ed.name;
             if(ed.plan) localU.plan = ed.plan;
             if(ed.planExpires !== undefined) localU.planExpires = ed.planExpires || "";
@@ -3358,6 +3490,15 @@ function mergeFsUserDoc(doc){
   var email = (d.email || "").toLowerCase();
   if(!email && doc.id && doc.id.indexOf("@") > 0) email = doc.id.toLowerCase();
   if(!email) return;
+  if(d.tombstone){
+    /* A tombstone is NOT a user: remember the block and make sure no
+       profile entry for this email survives in the panel — a deleted
+       account must never reappear here. */
+    tombstoneCache[email] = true;
+    var ex = findUser(email);
+    if(ex){ var exIx = usersDB.indexOf(ex); if(exIx > -1) usersDB.splice(exIx, 1); }
+    return;
+  }
   var docUid = (doc.id && doc.id.indexOf("@") < 0) ? doc.id : (d.uid || "");
   var u = findUser(email);
   if(u){
@@ -3389,10 +3530,17 @@ function applyFsSnapshot(qs){
   docs.filter(function(doc){ return doc.id.indexOf("@") < 0; }).forEach(mergeFsUserDoc);
   docs.forEach(function(doc){
     var d = doc.data() || {};
+    if(d.tombstone) return; /* tombstones are blocks, not profiles — never counted */
     var em = (d.email || (doc.id.indexOf("@") > 0 ? doc.id : "")).toLowerCase();
-    if(em) seen[em] = true;
+    if(em && !tombstoneCache[em]) seen[em] = true;
   });
   fsUsersCount = Object.keys(seen).length;
+  /* Deleted accounts never reappear in the panel: drop any local
+     entry whose email carries a tombstone, whatever order the
+     documents arrived in. */
+  for(var ti = usersDB.length - 1; ti >= 0; ti--){
+    if(tombstoneCache[(usersDB[ti].email || "").toLowerCase()]) usersDB.splice(ti, 1);
+  }
   updateDashboard();
 }
 function fsFail(err){
@@ -3431,7 +3579,7 @@ function loadAllUsersFromFirestore(force){
 /* The exact Firestore security rules this app needs. Shown in the
    panel whenever Firestore answers "permission-denied": the database
    exists, but its rules block the panel until these are published. */
-var FS_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{docId} {\n      allow read, write: if request.auth != null && request.auth.token.email == '" + ADMIN_EMAIL + "';\n      allow read, write: if request.auth != null && (request.auth.uid == docId || request.auth.token.email == docId);\n    }\n  }\n}";
+var FS_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{docId} {\n      allow read, write: if request.auth != null && request.auth.token.email == '" + ADMIN_EMAIL + "';\n      allow read, write: if request.auth != null && (request.auth.uid == docId || request.auth.token.email == docId);\n    }\n    match /deletedUsers/{docId} {\n      allow read: if request.auth != null && (request.auth.token.email == '" + ADMIN_EMAIL + "' || request.auth.token.email == docId || request.auth.uid == docId);\n      allow write: if request.auth != null && request.auth.token.email == '" + ADMIN_EMAIL + "';\n    }\n  }\n}";
 var apFsSig = "";
 function renderFsHelp(){
   var box = document.getElementById("apFsHelp"); if(!box) return;
@@ -3487,18 +3635,40 @@ function renderFsHelp(){
 }
 /* Admin actions on a user record are saved back to Firestore. */
 function persistUserChange(u){ saveUserProfile(u); }
-/* The ONLY code path in this app that may delete a Firestore user
+/* The ONLY code path in this app that may remove a Firestore user
    profile — called solely from the panel's Delete button, behind the
    in-page confirm dialog (askConfirm → doDeleteUser), so a confirmed
    admin delete is permanent. The admin account itself can never be
-   deleted. Nothing else in the app deletes a user document. */
+   deleted. Nothing else in the app deletes a user document.
+   A delete here does three things, in order:
+   1. writes the permanent tombstone (see the tombstone section
+      above) into the "deletedUsers" collection — doc id = email,
+      plus doc id = uid when known — so the account can never sign
+      back in or recreate a profile;
+   2. replaces the profile documents themselves (users/{uid} and
+      users/{email}) with that same tombstone record — the profile
+      data is gone, and the login check reads these docs first;
+   3. deletes any other duplicate profile documents for the email.
+   What it CANNOT do — and the confirm dialog says so plainly — is
+   erase the Firebase Authentication LOGIN itself: no web page may
+   delete another user's Auth record (that needs Firebase's
+   server-side Admin SDK), so doDeleteUser offers a one-click button
+   into Firebase Console → Authentication → Users to finish there. */
 function deleteUserProfile(u){
   if(!fbDb || !u || !u.email) return;
   if(u.role === "admin" || (u.email || "").toLowerCase() === ADMIN_EMAIL) return;
+  var email = u.email.toLowerCase(), uid = u.uid || "";
+  var payload = tombstonePayload(email, uid);
+  tombstoneCache[email] = true;
   try{
-    if(u.uid) fbDb.collection("users").doc(u.uid).delete().catch(function(err){ noteFsWrite(err); });
-    fbDb.collection("users").where("email","==",u.email.toLowerCase()).limit(5).get().then(function(qs){
-      qs.forEach(function(doc){ doc.ref.delete().catch(function(err){ noteFsWrite(err); }); });
+    fbDb.collection("deletedUsers").doc(email).set(payload).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
+    if(uid) fbDb.collection("deletedUsers").doc(uid).set(payload).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
+    if(uid) fbDb.collection("users").doc(uid).set(payload).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
+    fbDb.collection("users").doc(email).set(payload).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
+    fbDb.collection("users").where("email","==",email).limit(10).get().then(function(qs){
+      qs.forEach(function(doc){
+        if(doc.id !== uid && doc.id !== email) doc.ref.delete().catch(function(err){ noteFsWrite(err); });
+      });
     }).catch(function(err){ noteFsWrite(err); });
   }catch(e){}
 }
@@ -3585,22 +3755,30 @@ function startFirebase(statusEl){
         if(fbUser){
           if(!fbUser.email){ setCurrentUser({name:"Demo User", email:"", pass:"", plan:"free", role:"user", verified:true, _fb:true}); return; }
           var email = fbUser.email.toLowerCase();
-          var adm = email===ADMIN_EMAIL;
-          var u = findUser(email);
-          if(!u){ u={name:fbUser.displayName || (adm ? "Site Admin" : "User"), email:email, pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", joined:todayStr(), _fb:true}; usersDB.push(u); }
-          if(adm){ u.plan="pro"; u.role="admin"; }
-          u._fb = true;
-          normUser(u);
-          if(u.status==="blocked"){
-            fbAuth.signOut().catch(function(){});
-            toast("This account has been blocked by the admin.");
-            return;
-          }
-          setCurrentUser(u);
-          /* Save/load this account's Firestore profile, and (for the
-             admin) pull the FULL user list so the panel shows everyone */
-          syncOwnProfile(fbUser, u);
-          if(adm) loadAllUsersFromFirestore();
+          /* FIRST check, before anything is loaded or created: a
+             deleted account's tombstone. If one exists, the login is
+             refused and the account is signed straight back out —
+             its profile is never recreated, so a panel delete can
+             never be undone by simply signing in again. */
+          checkDeletedAccount(fbUser, function(gone){
+            if(gone){ blockDeletedLogin(email); return; }
+            var adm = email===ADMIN_EMAIL;
+            var u = findUser(email);
+            if(!u){ u={name:fbUser.displayName || (adm ? "Site Admin" : "User"), email:email, pass:"", plan:adm?"pro":"free", role:adm?"admin":"user", joined:todayStr(), _fb:true}; usersDB.push(u); }
+            if(adm){ u.plan="pro"; u.role="admin"; }
+            u._fb = true;
+            normUser(u);
+            if(u.status==="blocked"){
+              fbAuth.signOut().catch(function(){});
+              toast("This account has been blocked by the admin.");
+              return;
+            }
+            setCurrentUser(u);
+            /* Save/load this account's Firestore profile, and (for the
+               admin) pull the FULL user list so the panel shows everyone */
+            syncOwnProfile(fbUser, u);
+            if(adm) loadAllUsersFromFirestore();
+          });
         } else if(currentUser && currentUser._fb){
           setCurrentUser(null);
         }
@@ -3755,7 +3933,7 @@ function buildBars(id, vals){
   });
 }
 function sortedUsers(){
-  return usersDB.slice().reverse().sort(function(a,b){ return String(b.joined||"").localeCompare(String(a.joined||"")); });
+  return usersDB.filter(function(u){ return !isTombstoned(u.email); }).slice().reverse().sort(function(a,b){ return String(b.joined||"").localeCompare(String(a.joined||"")); });
 }
 
 /* ---------- Overview: recent users table ---------- */
@@ -3881,21 +4059,30 @@ function adminResetPassword(usr){
 }
 function doDeleteUser(usr){
   var em = usr.email || "", wasFb = !!usr._fb;
+  /* The one-click Console link for THIS exact account, built at
+     delete time from this project's id and the deleted user's own
+     Firebase uid (the Authentication → Users deep link for that
+     account) — no user's email or uid is hard-coded anywhere. */
+  var consoleUrl = "";
+  if(FIREBASE_CONFIG.projectId){
+    consoleUrl = "https://console.firebase.google.com/project/" + FIREBASE_CONFIG.projectId + "/authentication/users" + (usr.uid ? "/" + usr.uid : "");
+  }
   deleteUserProfile(usr);
   var ix = usersDB.indexOf(usr); if(ix>-1) usersDB.splice(ix,1);
   if(currentUser===usr) setCurrentUser(null);
   renderAdmin();
-  toast("User deleted — profile removed from the panel and Firestore (" + em + ")");
-  /* The Firestore profile is gone, but a Firebase LOGIN is a separate
-     record in Firebase Authentication, and Firebase does not let any
-     web page delete another account's login (Admin SDK / server only).
-     Send the admin straight to this project's Authentication → Users
-     page to finish the removal there — until that is done, the person
-     could sign in again and would reappear as a brand-new free user. */
-  if(wasFb && FIREBASE_CONFIG.projectId){
+  toast("User deleted — profile removed from Firestore, permanent block saved (" + em + ")");
+  /* The Firestore profile is gone and the tombstone now blocks any
+     new sign-in, but a Firebase LOGIN is a separate record in
+     Firebase Authentication, and Firebase does not let any web page
+     delete another account's login (Admin SDK / server only). Send
+     the admin straight to this project's Authentication → Users page
+     for that exact account, to erase the login and its information
+     there too. */
+  if(wasFb && consoleUrl){
     setTimeout(function(){
-      askConfirm("One more step: delete the Firebase login", "The profile is deleted from Firestore, but the login for " + em + " still exists in Firebase Authentication — and its information stays there until it is removed. Open Firebase Console → Authentication → Users, find " + em + " and choose “Delete account” to erase it completely. (A web page is not allowed to delete it directly — only the Console or a server can.)", "Open Firebase Console", function(){
-        window.open("https://console.firebase.google.com/project/" + FIREBASE_CONFIG.projectId + "/authentication/users", "_blank", "noopener");
+      askConfirm("Final step: erase the Firebase login", "Done here: the profile is deleted from Firestore and a permanent block record is saved, so " + em + " can never sign back in or reappear in this panel. But the LOGIN itself still exists in Firebase Authentication, with its information, until you erase it there — a web page cannot delete another user's Auth account (that needs Firebase's server-side Admin SDK). The button below opens Firebase Console → Authentication → Users for this exact account (" + em + ") — choose “Delete account” there to remove the login and its information from Firebase completely.", "Open Firebase Console", function(){
+        window.open(consoleUrl, "_blank", "noopener");
       });
     }, 350);
   }
@@ -3957,7 +4144,7 @@ function buildUserCard(usr){
     act.appendChild(bb);
     var del=document.createElement("button"); del.type="button"; del.className="btn btn-danger btn-sm"; del.textContent="Delete";
     del.addEventListener("click", function(){
-      askConfirm("Delete this user?", (usr.name||"User") + " (" + (usr.email||"") + ") will be removed from Waz Media: their profile is deleted from this panel and from Firestore." + (usr._fb ? " Their Firebase login itself is deleted in one extra step in Firebase Console — you will be offered that right after." : ""), "Delete user", function(){ doDeleteUser(usr); });
+      askConfirm("Delete this user permanently?", (usr.name||"User") + " (" + (usr.email||"") + ") is removed from this panel and their profile is deleted from Firestore. A permanent block record is also saved: if this person signs in again, they are signed straight back out and no new profile is created — the delete sticks." + (usr._fb ? " One honest limit: their Firebase Authentication LOGIN itself can only be erased in Firebase Console — no web page can delete another user's Auth account (that needs Firebase's server-side Admin SDK). Right after this delete you get a one-click button that opens Firebase Console → Authentication → Users for this project, where “Delete account” removes the login and its information from Firebase completely." : ""), "Delete user", function(){ doDeleteUser(usr); });
     });
     act.appendChild(del);
     card.appendChild(act);
@@ -3974,6 +4161,7 @@ function renderAdminUsers(){
   uw.innerHTML = "";
   var q = adminUserQuery;
   var list = usersDB.filter(function(u){
+    if(isTombstoned(u.email)) return false; /* deleted accounts never reappear */
     if(adminUserFilter==="pro" && !(u.plan==="pro" || u.role==="admin")) return false;
     if(adminUserFilter==="free" && !(u.plan!=="pro" && u.role!=="admin")) return false;
     if(adminUserFilter==="verified" && !u.verified) return false;
@@ -4043,18 +4231,59 @@ document.getElementById("apCreateForm").addEventListener("submit", function(e){
   if(email === ADMIN_EMAIL){ apCreateMsg("That email is the admin account — it already exists."); return; }
   if(findUser(email)){ apCreateMsg("An account with this email already exists."); return; }
   var finish = function(isFb, newUid){
-    var u = {name:name, email:email, pass:isFb ? "" : pass, plan:plan, role:"user", verified:ver, status:"active", joined:todayStr(), planExpires:(plan==="pro" && dur>0) ? addDaysStr(dur) : "", _fb:isFb, uid:newUid || ""};
-    usersDB.push(u);
-    if(isFb) saveUserProfile(u);
-    apTablePage = 1;
-    document.getElementById("apCreateForm").reset();
-    document.getElementById("apNewDurWrap").style.display = "none";
-    renderAdmin();
-    apCreateMsg(null, "User ID created — " + name + " (" + email + ") can log in now" + (plan==="pro" ? " with Pro active." : "."));
-    toast("User created — " + email);
+    var proceed = function(){
+      var u = {name:name, email:email, pass:isFb ? "" : pass, plan:plan, role:"user", verified:ver, status:"active", joined:todayStr(), planExpires:(plan==="pro" && dur>0) ? addDaysStr(dur) : "", _fb:isFb, uid:newUid || ""};
+      usersDB.push(u);
+      if(isFb) saveUserProfile(u);
+      apTablePage = 1;
+      document.getElementById("apCreateForm").reset();
+      document.getElementById("apNewDurWrap").style.display = "none";
+      renderAdmin();
+      apCreateMsg(null, "User ID created — " + name + " (" + email + ") can log in now" + (plan==="pro" ? " with Pro active." : "."));
+      toast("User created — " + email);
+    };
+    /* Re-adding an account the panel deleted before: the admin is
+       deliberately restoring it, so clear its tombstone FIRST —
+       otherwise the fresh login would still be blocked and the new
+       profile could not be saved. This is what makes
+       add → delete → add work every time. */
+    if(isTombstoned(email)) clearTombstone(email, newUid || "", proceed);
+    else proceed();
+  };
+  /* The add → delete → add loop-breaker: panel Delete removes the
+     Firestore profile, but the Firebase Authentication account
+     survives (only the Console can erase it) — so creating the same
+     email again makes Firebase answer auth/email-already-in-use.
+     That is NOT an error for the admin: adopt the existing Firebase
+     account into the panel — clear any tombstone, save its profile
+     with the plan / verified values chosen above (email-keyed until
+     its next login links the real uid) — and say plainly that the
+     account keeps its existing password. */
+  var adoptExisting = function(){
+    clearTombstone(email, "", function(){
+      var ex = findUser(email);
+      if(ex){
+        ex.name = name; ex.plan = plan; ex.verified = ver; ex.status = "active";
+        ex.planExpires = (plan==="pro" && dur>0) ? addDaysStr(dur) : "";
+        ex._fb = true;
+        normUser(ex);
+        saveUserProfile(ex);
+      } else {
+        var u = {name:name, email:email, pass:"", plan:plan, role:"user", verified:ver, status:"active", joined:todayStr(), planExpires:(plan==="pro" && dur>0) ? addDaysStr(dur) : "", _fb:true, uid:""};
+        usersDB.push(u);
+        saveUserProfile(u);
+      }
+      apTablePage = 1;
+      document.getElementById("apCreateForm").reset();
+      document.getElementById("apNewDurWrap").style.display = "none";
+      renderAdmin();
+      apCreateMsg(null, "This email already had a Firebase login, so it was added to the panel with its existing login — the user can log in with their existing password, or use Reset password on their card. (The password typed in this form was not applied — the account keeps its current password.)");
+      toast("Existing Firebase account added to the panel — " + email);
+    });
   };
   if(firebaseReady && fbAuth){
     fbCreateUser(email, pass, name, function(err, newUid){
+      if(err && err.code === "auth/email-already-in-use"){ adoptExisting(); return; }
       if(err) apCreateMsg(fbErrMsg(err)); else finish(true, newUid);
     });
   } else {
@@ -4087,13 +4316,21 @@ document.getElementById("apConsoleForm").addEventListener("submit", function(e){
   var email = document.getElementById("apConEmail").value;
   var name = document.getElementById("apConName").value;
   var joined = document.getElementById("apConJoined").value;
-  var err = addConsoleUser(email, name, joined);
-  if(err){ apConsoleMsg(err); return; }
-  apTablePage = 1;
-  document.getElementById("apConsoleForm").reset();
-  renderAdmin();
-  apConsoleMsg(null, "Added — " + email.trim().toLowerCase() + " is now in the user list below and saved to Firestore.");
-  toast("Console user added — " + email.trim().toLowerCase());
+  var doAdd = function(){
+    var err = addConsoleUser(email, name, joined);
+    if(err){ apConsoleMsg(err); return; }
+    apTablePage = 1;
+    document.getElementById("apConsoleForm").reset();
+    renderAdmin();
+    apConsoleMsg(null, "Added — " + email.trim().toLowerCase() + " is now in the user list below and saved to Firestore.");
+    toast("Console user added — " + email.trim().toLowerCase());
+  };
+  /* Re-adding an account the panel deleted before is an intentional
+     restore: clear its tombstone first, then add it like any other
+     Console account — so this path also survives add → delete → add. */
+  var em = (email || "").trim().toLowerCase();
+  if(isTombstoned(em)) clearTombstone(em, "", doAdd);
+  else doAdd();
 });
 
 /* ---------- Main render ---------- */
@@ -4181,7 +4418,7 @@ function renderAdmin(){
     } else if(fsUsersError){
       note.textContent = "Firebase Auth is connected, but the Firestore user list could not be loaded (" + fsUsersError + "). Check your connection, then tap “Reload user list” below. Until it loads, this panel shows the accounts seen in this session.";
     } else {
-      note.textContent = "User list source: the shared Firestore “users” collection. Every sign-up and login saves a profile there, so this panel shows ALL Firebase users and the list survives reloads, code pushes and redeploys. An account created directly in Firebase Console joins the list on its next login — or right away, if you add its email once in “Add a user created in Firebase Console” under Create User ID. Verify / plan / block changes are saved back to Firestore. “Reset password” makes Firebase email that user a reset link so they can set a new password. Deleting removes the profile from this panel and Firestore, then offers to open Firebase Console → Authentication → Users — delete the account there too, so the login and its information are erased from Firebase completely.";
+      note.textContent = "User list source: the shared Firestore “users” collection. Every sign-up and login saves a profile there, so this panel shows ALL Firebase users and the list survives reloads, code pushes and redeploys. An account created directly in Firebase Console joins the list on its next login — or right away, if you add its email once in “Add a user created in Firebase Console” under Create User ID. Verify / plan / block changes are saved back to Firestore. “Reset password” makes Firebase email that user a reset link so they can set a new password. Deleting removes the profile from this panel and Firestore and saves a permanent block record, so the account can never sign back in or reappear here. The Firebase Authentication login itself can only be erased in Firebase Console — a web page cannot delete it — and the delete flow offers a one-click button that opens Console → Authentication → Users to finish the job.";
     }
   }
   renderFsHelp();
