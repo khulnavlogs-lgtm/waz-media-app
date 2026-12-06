@@ -3491,12 +3491,13 @@ function mergeFsUserDoc(doc){
   if(!email && doc.id && doc.id.indexOf("@") > 0) email = doc.id.toLowerCase();
   if(!email) return;
   if(d.tombstone){
-    /* A tombstone is NOT a user: remember the block and make sure no
-       profile entry for this email survives in the panel — a deleted
-       account must never reappear here. */
+    /* A tombstone is NOT a user: remember the block. The record is
+       NOT removed here — whether this email is really deleted is
+       decided in applyFsSnapshot once the whole snapshot is known,
+       because the same snapshot may also carry a live profile
+       document for this email (a restore in flight), and purging
+       mid-merge lost exactly that race. */
     tombstoneCache[email] = true;
-    var ex = findUser(email);
-    if(ex){ var exIx = usersDB.indexOf(ex); if(exIx > -1) usersDB.splice(exIx, 1); }
     return;
   }
   var docUid = (doc.id && doc.id.indexOf("@") < 0) ? doc.id : (d.uid || "");
@@ -3524,22 +3525,33 @@ function applyFsSnapshot(qs){
      the canonical uid profile always wins over a leftover email-keyed
      duplicate of the same account, whatever order Firestore returns.
      The headline count is unique accounts, not raw documents. */
-  var docs = [], seen = {};
+  var docs = [];
   qs.forEach(function(doc){ docs.push(doc); });
   docs.filter(function(doc){ return doc.id.indexOf("@") > 0; }).forEach(mergeFsUserDoc);
   docs.filter(function(doc){ return doc.id.indexOf("@") < 0; }).forEach(mergeFsUserDoc);
+  /* Decide tombstones only now that the WHOLE snapshot is known.
+     An email with a live (non-tombstone) profile document in this
+     snapshot is a real account: a tombstone document for the same
+     email is a leftover of a delete whose cleanup is still landing,
+     or of the restore the admin just made — the profile wins and
+     the flag is cleared. A completed panel delete replaces EVERY
+     profile document with a tombstone, so a truly deleted account
+     has no live document here and stays hidden and uncounted. */
+  var liveEmails = {};
   docs.forEach(function(doc){
     var d = doc.data() || {};
     if(d.tombstone) return; /* tombstones are blocks, not profiles — never counted */
     var em = (d.email || (doc.id.indexOf("@") > 0 ? doc.id : "")).toLowerCase();
-    if(em && !tombstoneCache[em]) seen[em] = true;
+    if(em) liveEmails[em] = true;
   });
-  fsUsersCount = Object.keys(seen).length;
+  Object.keys(liveEmails).forEach(function(em){ delete tombstoneCache[em]; });
+  fsUsersCount = Object.keys(liveEmails).length;
   /* Deleted accounts never reappear in the panel: drop any local
-     entry whose email carries a tombstone, whatever order the
-     documents arrived in. */
+     entry whose email carries a tombstone AND has no live profile
+     document in this snapshot. */
   for(var ti = usersDB.length - 1; ti >= 0; ti--){
-    if(tombstoneCache[(usersDB[ti].email || "").toLowerCase()]) usersDB.splice(ti, 1);
+    var tem = (usersDB[ti].email || "").toLowerCase();
+    if(tombstoneCache[tem] && !liveEmails[tem]) usersDB.splice(ti, 1);
   }
   updateDashboard();
 }
@@ -4229,7 +4241,6 @@ document.getElementById("apCreateForm").addEventListener("submit", function(e){
   if(!validEmail(email)){ apCreateMsg("Please enter a valid email address — this is the login ID."); return; }
   if(pass.length < 6){ apCreateMsg("Password must be at least 6 characters."); return; }
   if(email === ADMIN_EMAIL){ apCreateMsg("That email is the admin account — it already exists."); return; }
-  if(findUser(email)){ apCreateMsg("An account with this email already exists."); return; }
   var finish = function(isFb, newUid){
     var proceed = function(){
       var u = {name:name, email:email, pass:isFb ? "" : pass, plan:plan, role:"user", verified:ver, status:"active", joined:todayStr(), planExpires:(plan==="pro" && dur>0) ? addDaysStr(dur) : "", _fb:isFb, uid:newUid || ""};
@@ -4259,9 +4270,17 @@ document.getElementById("apCreateForm").addEventListener("submit", function(e){
      with the plan / verified values chosen above (email-keyed until
      its next login links the real uid) — and say plainly that the
      account keeps its existing password. */
-  var adoptExisting = function(){
-    clearTombstone(email, "", function(){
-      var ex = findUser(email);
+  var adoptExisting = function(known){
+    clearTombstone(email, (known && known.uid) || "", function(){
+      /* A Firestore snapshot landing while the tombstone deletes were
+         still in flight can re-flag this email from the not-yet-deleted
+         tombstone documents — clear the flag again NOW, synchronously,
+         before the profile save below reads it, or saveUserProfile
+         would refuse the save and the record would sit in the list
+         hidden by its own tombstone while every later Create click
+         dead-ended on it. That was the add → delete → add failure. */
+      delete tombstoneCache[email];
+      var ex = known || findUser(email);
       if(ex){
         ex.name = name; ex.plan = plan; ex.verified = ver; ex.status = "active";
         ex.planExpires = (plan==="pro" && dur>0) ? addDaysStr(dur) : "";
@@ -4277,10 +4296,19 @@ document.getElementById("apCreateForm").addEventListener("submit", function(e){
       document.getElementById("apCreateForm").reset();
       document.getElementById("apNewDurWrap").style.display = "none";
       renderAdmin();
-      apCreateMsg(null, "This email already had a Firebase login, so it was added to the panel with its existing login — the user can log in with their existing password, or use Reset password on their card. (The password typed in this form was not applied — the account keeps its current password.)");
+      apCreateMsg(null, "This email already had a Firebase login, so it was added to the panel with its existing login — the user can log in with their existing password, or use Reset password.");
       toast("Existing Firebase account added to the panel — " + email);
     });
   };
+  /* A record for this email is already in the panel's list — most
+     often a Firebase account that was added here before, deleted
+     (so the list hides it behind its tombstone) and is now being
+     added again. That is an adoption, never an error: restore the
+     record with the plan / verified values chosen above and show
+     it in the list. This check used to return a hard "already
+     exists" error, which dead-ended add → delete → add for good. */
+  var existing = findUser(email);
+  if(existing){ adoptExisting(existing); return; }
   if(firebaseReady && fbAuth){
     fbCreateUser(email, pass, name, function(err, newUid){
       if(err && err.code === "auth/email-already-in-use"){ adoptExisting(); return; }
