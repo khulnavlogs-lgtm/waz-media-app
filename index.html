@@ -2865,6 +2865,23 @@ function downloadPaper(format){
   var bnFont = fit.bnFont, bnLH = fit.bnLH, lines = fit.lines, spaceW = fit.spaceW;
   var totalH = 74 + fit.totalH + 84;
   var cur = Math.max(120, (H - barH)/2 - totalH/2 + 56);
+  /* Reference placement: the reference used to be drawn at cur + 48 AFTER
+     cur had already advanced a full trailing bnLH (1.8× the font size)
+     past the last Bangla line — a ~10%-of-height blank gap above the
+     reference on short posters, with the reference floating mid-poster.
+     Now the reference sits one visual line-gap (1.15× the Bangla font)
+     below the last text baseline, and when that would still leave it
+     above the footer bar, the whole block shifts down so the reference
+     lands just above the bar (baseline 20px over the bar's top edge).
+     Long posters, whose reference already reaches that line, are
+     untouched (shift ≤ 0). */
+  var refStep = Math.round(bnFont * 1.15);
+  var lastBase = 0;
+  if (lines.length){
+    var lastBase0 = cur + 78 + (arLines.length ? arLines.length * arLH + 58 : 0) + (lines.length - 1) * bnLH + bnFont * 0.82;
+    var shiftDown = (H - barH - 20) - (lastBase0 + refStep);
+    if (shiftDown > 0) cur += shiftDown;
+  }
   /* top badge with side rules — headline comes from the saying's category */
   var badgeTxt = badgeForItem(state.item);
   ctx.font = "800 24px sans-serif"; ctx.textAlign = "center";
@@ -2889,12 +2906,13 @@ function downloadPaper(format){
   lines.forEach(function(ln){
     var x = cx - ln.w/2; ctx.textAlign = "left";
     ln.items.forEach(function(it){ ctx.fillStyle = it.c; ctx.fillText(it.w, x, cur + bnFont*0.82); x += it.ww + spaceW; });
+    lastBase = cur + bnFont*0.82;
     cur += bnLH;
   });
   ctx.textAlign = "center";
   /* reference */
   ctx.font = "600 30px 'Noto Serif Bengali','Noto Sans Bengali',serif"; ctx.fillStyle = th.sub;
-  ctx.fillText("— " + document.getElementById("fRef").value, cx, cur + 48);
+  ctx.fillText("— " + document.getElementById("fRef").value, cx, lastBase ? lastBase + refStep : cur + 48);
   /* solid footer bar, like the reference pages */
   ctx.fillStyle = th.bar; ctx.fillRect(0, H - barH, W, barH);
   ctx.fillStyle = th.barFg; ctx.font = "800 28px sans-serif";
@@ -3025,6 +3043,18 @@ function paperPosterBlob(it, themeIdx, cb){
   var bnFont = fit.bnFont, bnLH = fit.bnLH, lines = fit.lines, spaceW = fit.spaceW;
   var totalH = 74 + fit.totalH + 84;
   var cur = Math.max(120, (H - barH)/2 - totalH/2 + 56);
+  /* Reference placement — same fix as downloadPaper: reference sits one
+     visual line-gap (1.15× the Bangla font) below the last text baseline
+     instead of a full trailing line-height + 48px below it, and the whole
+     block shifts down when needed so the reference lands just above the
+     footer bar (baseline 20px over the bar's top edge). */
+  var refStep = Math.round(bnFont * 1.15);
+  var lastBase = 0;
+  if (lines.length){
+    var lastBase0 = cur + 78 + (arLines.length ? arLines.length * arLH + 58 : 0) + (lines.length - 1) * bnLH + bnFont * 0.82;
+    var shiftDown = (H - barH - 20) - (lastBase0 + refStep);
+    if (shiftDown > 0) cur += shiftDown;
+  }
   /* headline from the saying's own category — never from the theme */
   var badgeTxt = badgeForItem(it);
   ctx.font = "800 24px sans-serif"; ctx.textAlign = "center";
@@ -3046,11 +3076,12 @@ function paperPosterBlob(it, themeIdx, cb){
   lines.forEach(function(ln){
     var x = cx - ln.w/2; ctx.textAlign = "left";
     ln.items.forEach(function(tk){ ctx.fillStyle = tk.c; ctx.fillText(tk.w, x, cur + bnFont*0.82); x += tk.ww + spaceW; });
+    lastBase = cur + bnFont*0.82;
     cur += bnLH;
   });
   ctx.textAlign = "center";
   ctx.font = "600 30px 'Noto Serif Bengali','Noto Sans Bengali',serif"; ctx.fillStyle = th.sub;
-  ctx.fillText("— " + it.ref, cx, cur + 48);
+  ctx.fillText("— " + it.ref, cx, lastBase ? lastBase + refStep : cur + 48);
   ctx.fillStyle = th.bar; ctx.fillRect(0, H - barH, W, barH);
   ctx.fillStyle = th.barFg; ctx.font = "800 28px sans-serif";
   try{ ctx.letterSpacing = "8px"; }catch(e){}
