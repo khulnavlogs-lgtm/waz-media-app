@@ -2286,6 +2286,12 @@ function renderPoster(){
     pBn.style.fontSize = (baseBn * s) + "px";
     if(qm) qm.style.fontSize = (76 * Math.min(fit, 1.35) * s) + "px";
   }
+  /* Clear the previous render's export-matching anchor (set at the end
+     of this function) before measuring, so the fit loops below always
+     measure the plain centred layout. */
+  var innerPre = poster.querySelector(".p-inner");
+  if(innerPre) innerPre.style.justifyContent = "";
+  if(qm) qm.style.marginTop = "";
   applyFit(1);
   var inner = poster.querySelector(".p-inner");
   if(inner && inner.clientHeight > 0){
@@ -2304,6 +2310,76 @@ function renderPoster(){
   foot.textContent = document.getElementById("fBrand").value;
   foot.style.background = th.bar; foot.style.color = th.barFg;
   document.getElementById("themeName").textContent = th.name + (th.free ? " — Free" : " — Pro");
+  /* Match the canvas export's vertical layout (fitPaperText +
+     downloadPaper) so the preview is WYSIWYG. The preview used to just
+     centre the block inside .p-inner, so a short saying floated
+     mid-poster and left a blank band under the reference that the
+     downloaded PNG does not have. The export instead (1) grows the
+     line heights — capped at 1.6× — so the fitted block spans the full
+     height above the footer bar, and (2) shifts the block down so the
+     reference lands just above the bar (measured on the fixed PNG:
+     ~1.6% of the poster height). Do the same two steps here. */
+  (function(){
+    if(!inner || !qm || !pRefWrap || !foot) return;
+    var baseArLH = fit > 1.2 ? 2.1 : 1.95, baseBnLH = fit > 1.2 ? 1.95 : 1.85;
+    function contentH(){
+      var r1 = qm.getBoundingClientRect(), r2 = pRefWrap.getBoundingClientRect();
+      return r2.bottom - r1.top;
+    }
+    var cs = getComputedStyle(inner);
+    var availH = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var ch = contentH();
+    if (ch > 0 && ch < availH - 2){
+      /* (1) spread the lines: grow line heights toward filling availH,
+         never past the export's 1.6× cap, never overflowing. */
+      var g = 1, guardF = 0;
+      while (g < 1.6 && ch < availH - 1 && guardF++ < 8){
+        var ng = Math.min(1.6, g * Math.min(availH / ch, 1.25));
+        if (ng <= g) break;
+        pAr.style.lineHeight = String(baseArLH * ng);
+        pBn.style.lineHeight = String(baseBnLH * ng);
+        var nch = contentH();
+        if (nch > availH){ /* overshot — step back to the last good fit */
+          pAr.style.lineHeight = String(baseArLH * g);
+          pBn.style.lineHeight = String(baseBnLH * g);
+          break;
+        }
+        g = ng; ch = nch;
+      }
+    }
+    /* (2) anchor: shift the block down so the reference sits the same
+       ~1.6%-of-height above the footer band as in the export. This runs
+       whether or not step (1) did — the fitted block can already fill
+       the inner height yet still leave the .p-inner bottom padding as a
+       blank band under the reference. It is SELF-CORRECTING: after the
+       first computed margin is applied, the actual gap is re-measured
+       and the margin adjusted until the measured gap equals the
+       target. (A one-shot calculation was not enough: for centred flex
+       content, scrollHeight can hide top overflow, so the modelled
+       slack did not match the rendered slack and the band survived.) */
+    if (ch > 0){
+      /* Target for the reference ELEMENT's bottom edge: the export puts
+         the reference ink ~1.6% of the height above the bar, and the
+         preview's reference line box holds ~6px of leading/descent
+         below its ink (fixed 14.5px font at any poster size), so the
+         element-edge target is 1.6% minus that 6px, floored at 3px. */
+      var target = Math.max(3, poster.clientHeight * 0.016 - 6);
+      function gapNow(){ return foot.getBoundingClientRect().top - pRefWrap.getBoundingClientRect().bottom; }
+      var gap0 = gapNow();
+      if (gap0 > target + 4){
+        inner.style.justifyContent = "flex-start";
+        var mTop = Math.max(0, Math.round((gap0 - target) + (availH - ch) / 2));
+        qm.style.marginTop = mTop + "px";
+        for (var pass = 0; pass < 3; pass++){
+          var dNow = gapNow() - target;
+          if (Math.abs(dNow) <= 2) break;
+          mTop += Math.round(dNow);
+          if (mTop < 0){ mTop = 0; qm.style.marginTop = "0px"; break; }
+          qm.style.marginTop = mTop + "px";
+        }
+      }
+    }
+  })();
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderPoster(); });
 ["fArabic","fBn","fRef","fBrand"].forEach(function(id){
