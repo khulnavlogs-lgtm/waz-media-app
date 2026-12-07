@@ -2372,7 +2372,7 @@ function wrapLines(ctx, text, maxW){
 function fitPaperText(ctx, ar, bnText, th, W, availH, sizeScale){
   var maxW = W * 0.80;
   var best = null;
-  for (var scale = 2.05; scale >= 0.18; scale = Math.round((scale - 0.06) * 100) / 100){
+  for (var scale = 2.75; scale >= 0.18; scale = Math.round((scale - 0.06) * 100) / 100){
     var arFont = Math.max(13, Math.round(58 * sizeScale * scale));
     var bnFont = Math.max(13, Math.round(57 * sizeScale * scale));
     var arLH = Math.round(arFont * 1.95), bnLH = Math.round(bnFont * 1.8);
@@ -2395,6 +2395,22 @@ function fitPaperText(ctx, ar, bnText, th, W, availH, sizeScale){
     var totalH = (arLines.length ? arLines.length * arLH + 54 : 0) + lines.length * bnLH;
     best = {arFont:arFont, bnFont:bnFont, arLH:arLH, bnLH:bnLH, arLines:arLines, lines:lines, spaceW:spaceW, totalH:totalH, scale:scale};
     if (totalH <= availH) break;
+  }
+  /* Fill the poster vertically: even at the largest font, a SHORT saying
+     (e.g. Surah 94:6) used only ~3/4 of the space above the footer bar,
+     leaving a blank paper band between the reference line and the footer.
+     Grow the line heights so the fitted block spans the full available
+     height — the draw code centres this block, so the reference line now
+     sits just above the footer instead of floating mid-poster. The 1.6
+     cap keeps the leading generous but never absurd; long sayings
+     (totalH already ≈ availH) are untouched. */
+  if (best && best.totalH > 0 && best.totalH < availH){
+    var fill = Math.min(availH / best.totalH, 1.6);
+    if (fill > 1.02){
+      best.arLH = Math.round(best.arLH * fill);
+      best.bnLH = Math.round(best.bnLH * fill);
+      best.totalH = (best.arLines.length ? best.arLines.length * best.arLH + 54 : 0) + best.lines.length * best.bnLH;
+    }
   }
   return best;
 }
