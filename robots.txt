@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khulnavlogs-lgtm.github.io/waz-media-app/sitemap.xml

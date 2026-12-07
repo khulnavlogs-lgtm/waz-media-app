@@ -1,0 +1,21 @@
+# Waz Media
+
+> Waz Media is a free Islamic poster maker. Find a Quran verse, hadith or dua and turn it into a beautiful poster in a few clicks. Library: 2,297 verified sayings — 1,348 Quran verses, 905 authentic hadith, 30 duas and 14 quotes. Full Quran: 114 surahs, 6,236 ayahs, Arabic Uthmani text with Bangla translation. Hadith Books: Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta Malik, Nawawi 40, Hadith Qudsi and Dehlawi. Features: Poster Studio with paper themes (4:5, 1:1 and 9:16 posters), Bulk Pack weekly/monthly poster packs with ZIP download, Automatic Reels Maker for 9:16 vertical Quran reminder reels, 7-Day Planner, My Gallery, and Free/Pro plans. Content in Arabic and Bangla, menus in English.
+
+## Sections
+
+- [Library — 2,297 verified sayings](https://khulnavlogs-lgtm.github.io/waz-media-app/#library)
+- [Full Quran — 114 surahs, 6,236 ayahs](https://khulnavlogs-lgtm.github.io/waz-media-app/#quran)
+- [Hadith Books — 10 books](https://khulnavlogs-lgtm.github.io/waz-media-app/#hadith)
+- [Poster Studio](https://khulnavlogs-lgtm.github.io/waz-media-app/#studio)
+- [Bulk Pack — weekly and monthly poster packs](https://khulnavlogs-lgtm.github.io/waz-media-app/#bulk)
+- [Reels Maker — Quran reminder reels](https://khulnavlogs-lgtm.github.io/waz-media-app/#reels)
+- [7-Day Planner](https://khulnavlogs-lgtm.github.io/waz-media-app/#planner)
+- [My Gallery](https://khulnavlogs-lgtm.github.io/waz-media-app/#gallery)
+- [Pricing — Free and Pro](https://khulnavlogs-lgtm.github.io/waz-media-app/#pricing)
+
+## Optional
+
+- [About us](https://khulnavlogs-lgtm.github.io/waz-media-app/)
+- [Terms](https://khulnavlogs-lgtm.github.io/waz-media-app/)
+- [Privacy Policy](https://khulnavlogs-lgtm.github.io/waz-media-app/)
