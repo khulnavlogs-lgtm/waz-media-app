@@ -829,6 +829,10 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
 #custom{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
 .cc-4k{display:inline-flex;align-items:center;gap:6px;background:#111827;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.05em;padding:5px 11px;border-radius:999px;vertical-align:middle}
 :root[data-theme="dark"] .cc-4k{background:#f9fafb;color:#111827}
+.cc-ver{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.cc-ver b{font-size:12.5px;font-weight:800;letter-spacing:.04em;background:#111827;color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap}
+:root[data-theme="dark"] .cc-ver b{background:#f9fafb;color:#111827}
+.cc-ver span{font-size:12.5px;color:var(--muted);line-height:1.5}
 .cc-grid{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
 @media(max-width:900px){.cc-grid{grid-template-columns:1fr}}
 .cc-drop{border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);padding:14px;text-align:center}
@@ -1470,6 +1474,7 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
       <div class="cc-grid">
         <div class="panel">
           <h3>Design your card</h3>
+          <div class="cc-ver"><b>Custom Card v2 — Multi-event</b><span>এই সংস্করণে প্রতিটা ইভেন্টের আলাদা বক্স আছে (নিচে “＋ Add event” বাটন)। যদি এখানে শুধু একটা Headline আর একটা Details ফিল্ড দেখেন, তাহলে আপনার ব্রাউজারে পুরনো কপি জমে আছে — পেজটা একবার জোরে রিফ্রেশ করুন: কম্পিউটারে Ctrl+Shift+R, মোবাইলে ট্যাবটি বন্ধ করে লিংকটি আবার খুলুন।</span></div>
           <a class="btn btn-ghost btn-sm preview-jump" href="#ccPreview">See the live preview ↓</a>
 
           <div class="field">
@@ -6117,6 +6122,9 @@ document.addEventListener("paste", function(e){
   if(!cd || typeof cd.getData !== "function") return;
   var text = cd.getData("text/plain");
   if(text === undefined || text === null) return;
+  /* Empty plain text (e.g. pasting an image or rich-only content):
+     do NOT swallow the paste — let the browser's default run. */
+  if(text === "") return;
   e.preventDefault();
   text = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   var start = (typeof t.selectionStart === "number") ? t.selectionStart : (t.value || "").length;
