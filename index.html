@@ -1533,7 +1533,7 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
       <div class="cc-grid">
         <div class="panel">
           <h3>Design your card</h3>
-          <div class="cc-ver"><b>Custom Card v3</b><span>এই সংস্করণে আছে: পেস্টে লাইন ব্রেক, ৫০% পর্যন্ত Zoom-out, ছবির Undo/হিস্ট্রি, টেমপ্লেট ও Duplicate, My Cards লাইব্রেরি, ইভেন্ট টেনে সাজানো ও কপি, বাংলা ফন্ট পছন্দ, ছবির brightness/contrast/filter, লাইব্রেরি থেকে সরাসরি কার্ডে বাণী, অটো ক্যাপশন ও alt text। যদি পুরনো ফর্ম দেখেন, ব্রাউজারে পুরনো কপি জমে আছে — কম্পিউটারে Ctrl+Shift+R চাপুন।</span></div>
+          <div class="cc-ver"><b>Custom Card v3.1</b><span>এই সংস্করণে পেস্টে লাইন ব্রেক আরও শক্ত করা হয়েছে, Zoom ৫০% পর্যন্ত নামে (চওড়া ছবি পুরোটা দেখাতে), আর ছবির Undo ও আগের ছবির থাম্বনেইল-হিস্ট্রি আছে — নতুন ছবি দিলেই নিচে “আগের ছবি” সারিটা দেখা যাবে। <b>যাচাই:</b> উপরে যদি “v3.1” না দেখেন, Zoom ১০০%-এর নিচে না নামে, বা নতুন ছবি দেওয়ার পরও “আগের ছবি” সারি না আসে — তাহলে আপনি এখনো ব্রাউজারের পুরনো কপি দেখছেন। কম্পিউটারে <b>Ctrl+Shift+R</b> চেপে hard refresh করুন; মোবাইলে ব্রাউজারের সেটিংস থেকে এই সাইটের ক্যাশ মুছে আবার খুলুন।</span></div>
           <a class="btn btn-ghost btn-sm preview-jump" href="#ccPreview">See the live preview ↓</a>
 
           <div class="field">
@@ -6323,13 +6323,19 @@ function ccUpdateOutputs(){
 }
 
 /* ---------- Photo & logo inputs ---------- */
-/* Photo history (item 4): the last 3 photos stay one tap away, so a
-   new upload never permanently destroys the previous photo. */
+/* Photo history + Undo (item 4): the history list holds the recent
+   photos INCLUDING the one currently on the card (newest last, max
+   4 = current + up to 3 previous). Every fresh upload / sample pick
+   appends itself, so the previous photo is always still there as a
+   thumbnail. Switching via a thumbnail or Undo passes histNav so the
+   list order never changes — Undo then walks one step back through
+   the list each time, and no photo is ever lost by switching. */
 function ccPushHistory(src){
   if(!src) return;
-  if(cc.photoHistory[cc.photoHistory.length - 1] === src) return;
+  var ix = cc.photoHistory.indexOf(src);
+  if(ix >= 0) cc.photoHistory.splice(ix, 1);
   cc.photoHistory.push(src);
-  while(cc.photoHistory.length > 3) cc.photoHistory.shift();
+  while(cc.photoHistory.length > 4) cc.photoHistory.shift();
   ccRenderHistory();
 }
 function ccRenderHistory(){
@@ -6344,28 +6350,41 @@ function ccRenderHistory(){
     var im = document.createElement("img"); im.src = src; im.alt = "";
     b.appendChild(im); thumbs.appendChild(b);
   });
-  row.style.display = cc.photoHistory.length ? "" : "none";
+  /* The row appears as soon as there is a photo to switch BACK to:
+     a second photo in the list, or any photo while the card has
+     none (after Remove, Undo brings it back). */
+  var hasOther = false;
+  for(var i = 0; i < cc.photoHistory.length; i++){ if(cc.photoHistory[i] !== cc.imgSrc){ hasOther = true; break; } }
+  row.style.display = (cc.photoHistory.length && (hasOther || !cc.imgSrc)) ? "" : "none";
 }
 document.getElementById("ccHistoryThumbs").addEventListener("click", function(e){
   var b = e.target.closest("[data-cc-hist]"); if(!b) return;
   var src = b.getAttribute("data-cc-hist");
+  if(src === cc.imgSrc) return;
   var img = new Image();
-  img.onload = function(){ ccSetPhoto(img, src, true); toast("আগের ছবিটা ফিরিয়ে আনা হয়েছে"); };
+  img.onload = function(){ ccSetPhoto(img, src, true, true); toast("আগের ছবিটা ফিরিয়ে আনা হয়েছে"); };
   img.onerror = function(){ toast("সেই ছবিটা আর লোড করা যাচ্ছে না"); };
   img.src = src;
 });
 document.getElementById("ccUndoPhoto").addEventListener("click", function(){
   var target = "";
-  for(var i = cc.photoHistory.length - 1; i >= 0; i--){ if(cc.photoHistory[i] !== cc.imgSrc){ target = cc.photoHistory[i]; break; } }
+  if(cc.imgSrc){
+    var ix = cc.photoHistory.indexOf(cc.imgSrc);
+    if(ix > 0) target = cc.photoHistory[ix - 1];
+  } else if(cc.photoHistory.length){
+    target = cc.photoHistory[cc.photoHistory.length - 1];
+  }
   if(!target){ toast("এর আগের কোনো ছবি নেই"); return; }
   var img = new Image();
-  img.onload = function(){ ccSetPhoto(img, target, true); toast("Undo — আগের ছবি ফিরে এসেছে"); };
+  img.onload = function(){ ccSetPhoto(img, target, true, true); toast("Undo — আগের ছবি ফিরে এসেছে"); };
   img.onerror = function(){ toast("সেই ছবিটা আর লোড করা যাচ্ছে না"); };
   img.src = target;
 });
-function ccSetPhoto(img, src, keepView){
-  if(!keepView && cc.imgSrc && cc.imgSrc !== src) ccPushHistory(cc.imgSrc);
+function ccSetPhoto(img, src, keepView, histNav){
   cc.img = img; cc.imgSrc = src;
+  /* The photo now on the card joins the history (unless this call IS
+     a history switch, which must not reorder the list). */
+  if(histNav) ccRenderHistory(); else ccPushHistory(src);
   if(!keepView){
     /* A FRESH upload starts at 100% zoom, centred: the photo covers
        the photo area exactly (cover maths) with the subject framed as
@@ -6400,7 +6419,8 @@ document.getElementById("ccPhotoFile").addEventListener("change", function(){
   rd.readAsDataURL(f);
 });
 document.getElementById("ccPhotoRemove").addEventListener("click", function(){
-  if(cc.imgSrc) ccPushHistory(cc.imgSrc);
+  /* The removed photo stays in the history list (it was the current
+     entry), so Undo right below can bring it straight back. */
   cc.img = null; cc.imgSrc = "";
   document.getElementById("ccDrop").classList.remove("has-img");
   var thumb = document.getElementById("ccThumb"); thumb.style.display = "none"; thumb.removeAttribute("src");
@@ -6408,6 +6428,7 @@ document.getElementById("ccPhotoRemove").addEventListener("click", function(){
   this.style.display = "none";
   var sBtns = document.querySelectorAll("#ccSamples button");
   for(var i=0;i<sBtns.length;i++) sBtns[i].classList.remove("active");
+  ccRenderHistory();
   ccRender();
 });
 document.getElementById("ccSamples").addEventListener("click", function(e){
@@ -6522,48 +6543,86 @@ document.getElementById("ccAddEvent").addEventListener("click", function(){
   var tas = document.querySelectorAll("#ccEventsList textarea[data-cc-part='name']");
   var last = tas[tas.length - 1]; if(last) last.focus();
 });
-/* PASTE MUST KEEP LINE BREAKS: a plain browser paste can arrive as
-   rich text whose plain-text form loses its newlines on some phones /
-   browsers, gluing the lines together. Intercept paste on every text
-   field in this section, take ONLY the clipboard's plain text,
-   normalise CRLF to LF and insert it verbatim at the cursor — exactly
-   what typing Enter produces — then let the normal input flow render
-   it in the preview (and the same value feeds the 4K export). */
+/* PASTE MUST KEEP LINE BREAKS (v3.1, hardened): the clipboard can
+   hand over the same paste in several shapes, and the WRONG shape is
+   what glued "ছাত্রদল" and "আজ" together:
+   (a) plain text WITH newlines — the good shape;
+   (b) plain text EMPTY, the lines only in the HTML payload;
+   (c) plain text present but ALREADY GLUED (no \n), while the HTML
+       payload still has the lines in separate blocks — the old
+       handler only checked (b), so shape (c) pasted glued;
+   (d) lines wrapped in blocks the old regex never matched (spans in
+       table cells, sections, list markup from chat apps…).
+   So: rebuild the text from the HTML payload by WALKING the parsed
+   tree (every <br> and every block-level element ends a line), then
+   use whichever of plain / rebuilt has MORE line breaks. Insert via
+   the browser's own insertText command first — that is a genuine
+   user edit, so the normal input pipeline (event model sync,
+   preview render, auto-save) runs exactly as for typing — with a
+   manual value-set + input event as fallback, and a direct model
+   sync afterwards as a final guarantee. Capture phase, so nothing
+   else in the page can swallow or rewrite the paste first. */
+function ccHtmlToText(html){
+  var holder = document.createElement("div");
+  holder.innerHTML = html;
+  var brs = holder.querySelectorAll("br");
+  for(var i = 0; i < brs.length; i++){
+    brs[i].parentNode.insertBefore(document.createTextNode("\n"), brs[i]);
+    brs[i].parentNode.removeChild(brs[i]);
+  }
+  var blocks = holder.querySelectorAll("p,div,li,ul,ol,tr,td,th,table,h1,h2,h3,h4,h5,h6,blockquote,pre,section,article,header,footer,hr");
+  for(var j = 0; j < blocks.length; j++){
+    blocks[j].appendChild(document.createTextNode("\n"));
+  }
+  return (holder.textContent || "").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n+$/, "");
+}
+function ccNlCount(s){ var m = String(s).match(/\n/g); return m ? m.length : 0; }
 document.addEventListener("paste", function(e){
   var t = e.target;
-  if(!t || (t.tagName !== "TEXTAREA" && !(t.tagName === "INPUT" && (t.type === "text" || t.type === "")))) return;
+  if(!t || !t.tagName || (t.tagName !== "TEXTAREA" && !(t.tagName === "INPUT" && (t.type === "text" || t.type === "" || t.type === "search")))) return;
   var sec = document.getElementById("custom");
   if(!sec || !sec.contains(t)) return;
   var cd = e.clipboardData || window.clipboardData;
   if(!cd || typeof cd.getData !== "function") return;
-  var text = cd.getData("text/plain");
-  if(text === undefined || text === null) text = "";
-  /* Some browsers/apps hand over an EMPTY plain-text payload while
-     the real lines sit in the HTML payload (this is the path that
-     glued "ছাত্রদল" and "আজ" together). Rebuild the plain text from
-     the HTML: <br> and block ends become newlines, tags are dropped,
-     entities are decoded by the parser. */
-  if(text === "" && typeof cd.getData === "function"){
-    var html = "";
-    try{ html = cd.getData("text/html") || ""; }catch(err){}
-    if(html){
-      var holder = document.createElement("div");
-      holder.innerHTML = html.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|tr|h[1-6])>/gi, "\n");
-      text = holder.textContent || "";
-    }
-  }
+  var plain = "";
+  try{ plain = cd.getData("text/plain") || ""; }catch(err){}
+  var html = "";
+  try{ html = cd.getData("text/html") || ""; }catch(err){}
+  var fromHtml = "";
+  if(html){ try{ fromHtml = ccHtmlToText(html); }catch(err){} }
+  /* Whichever payload kept more line breaks wins — a glued payload
+     can never beat the one that still has its lines. */
+  var text = ccNlCount(fromHtml) > ccNlCount(plain) ? fromHtml : plain;
   /* Truly nothing textual (e.g. pasting an image): do NOT swallow
      the paste — let the browser's default run. */
-  if(text === "") return;
+  if(!text) return;
   e.preventDefault();
-  text = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-  var start = (typeof t.selectionStart === "number") ? t.selectionStart : (t.value || "").length;
-  var end = (typeof t.selectionEnd === "number") ? t.selectionEnd : start;
-  var v = t.value || "";
-  t.value = v.slice(0, start) + text + v.slice(end);
-  var pos = start + text.length;
-  try{ t.setSelectionRange(pos, pos); }catch(err){}
-  t.dispatchEvent(new Event("input", {bubbles:true}));
+  if(e.stopPropagation) e.stopPropagation();
+  text = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\u2028|\u2029/g, "\n");
+  /* Single-line inputs cannot hold line breaks at all: collapse
+     them to spaces there instead of letting the value setter drop
+     them silently mid-word. Textareas keep every break verbatim. */
+  if(t.tagName === "INPUT") text = text.replace(/\n+/g, " ").trim();
+  var inserted = false;
+  try{ inserted = document.execCommand("insertText", false, text); }catch(err){}
+  if(!inserted){
+    var start = (typeof t.selectionStart === "number") ? t.selectionStart : (t.value || "").length;
+    var end = (typeof t.selectionEnd === "number") ? t.selectionEnd : start;
+    var v = t.value || "";
+    t.value = v.slice(0, start) + text + v.slice(end);
+    var pos = start + text.length;
+    try{ t.setSelectionRange(pos, pos); }catch(err){}
+    t.dispatchEvent(new Event("input", {bubbles:true}));
+  }
+  /* Final guarantee for the event fields: write the field's final
+     value straight into the event model and re-render, so the
+     preview AND the 4K export (both read cc.events) carry the
+     pasted line breaks even if an input listener was missed. */
+  var evIx = t.getAttribute ? t.getAttribute("data-cc-ev") : null;
+  if(evIx !== null && evIx !== undefined){
+    var ei = +evIx, part = t.getAttribute("data-cc-part");
+    if(cc.events[ei] && part){ cc.events[ei][part] = t.value; ccRender(); }
+  }
 }, true);
 ["ccChanName","ccChanHandle"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){ cc.nameTouched = true; ccRender(); });
@@ -7161,7 +7220,7 @@ function ccApplyDraft(d){
   cc.layout = d.layout || "hero";
   cc.theme = (typeof d.theme === "number" && CC_THEMES[d.theme]) ? d.theme : 0;
   cc.ratio = CC_DIMS[d.ratio] ? d.ratio : "r45";
-  cc.zoom = +d.zoom || 100;
+  cc.zoom = Math.min(260, Math.max(50, +d.zoom || 100)); /* clamp to the slider's real range, so a restored draft can never push zoom back to a 100% floor */
   cc.posX = (d.posX === undefined ? 50 : +d.posX);
   cc.posY = (d.posY === undefined ? 50 : +d.posY);
   cc.shade = (d.shade === undefined ? 55 : +d.shade);
