@@ -954,6 +954,34 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
 .cc-lib-item .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-lib-item .t span{font-size:12.5px;color:var(--muted)}
 .cc-lib-empty{font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px;text-align:center;width:100%;max-width:540px}
+/* ===== Templates strip — top of the Custom Card section ===== */
+.cc-templates-top{margin:0 0 26px}
+.cc-tt-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cc-tt-head h3{margin:0;font-size:19px}
+.cc-tt-head p{margin:0;font-size:13.5px;color:var(--muted);flex:1 1 300px;line-height:1.55}
+.cc-tt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.cc-tt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.cc-tt-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.cc-tt-card{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:0 1px 4px rgba(29,43,33,.05)}
+.cc-tt-card:hover{border-color:var(--accent)}
+.cc-tt-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cc-tt-card b.tt-name{display:block;font-size:14.5px;line-height:1.35;margin-top:9px}
+.cc-tt-card span.tt-meta{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.cc-tt-del{position:absolute;top:6px;right:6px;z-index:3;width:30px;height:30px;min-height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--danger);font-size:14px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.cc-tt-prev{border-radius:9px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;aspect-ratio:4/3.4}
+.cc-tt-prev .tp-media{flex:none;position:relative}
+.cc-tt-prev .tp-body{flex:1;min-height:0;padding:7px 8px 6px;display:flex;flex-direction:column;gap:4px}
+.cc-tt-prev .tp-badge{display:inline-block;align-self:flex-start;font-size:7.5px;font-weight:800;letter-spacing:.08em;color:#fff;padding:2px 6px;border-radius:999px;max-width:100%;white-space:nowrap;overflow:hidden}
+.cc-tt-prev .tp-title{height:7px;border-radius:99px;margin-top:2px}
+.cc-tt-prev .tp-title.short{width:62%}
+.cc-tt-prev .tp-ev{display:flex;gap:4px;align-items:flex-start;border:1px solid;border-radius:5px;padding:4px 5px}
+.cc-tt-prev .tp-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:1px}
+.cc-tt-prev .tp-lines{flex:1;min-width:0}
+.cc-tt-prev .tp-line{height:4.5px;border-radius:99px;margin-bottom:3px}
+.cc-tt-prev .tp-line.dim{opacity:.55}
+.cc-tt-prev .tp-foot{flex:none;display:flex;align-items:center;gap:5px;padding:4px 8px;font-size:7.5px;font-weight:800;letter-spacing:.1em}
+.cc-tt-prev .tp-foot i{width:11px;height:11px;border-radius:3px;flex:none}
+.cc-event-box.no-num{padding-left:13px}
 .cc-panel-sec{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 .cc-panel-sec>h4{margin:0 0 10px;font-size:15px}
 .cc-color-row{display:flex;gap:10px;align-items:center}
@@ -1532,10 +1560,17 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
         <h2>Custom Card Design — নিজের পোস্টার নিজেই বানান <span class="cc-4k">4K DOWNLOAD</span></h2>
         <p>আপনার <b>নিউজ চ্যানেল আর Facebook পেজের</b> জন্য কাস্টম পোস্টার: নিজের ছবি বসান, হেডলাইন আর লেখা লিখুন, নিজের <b>চ্যানেলের নাম, handle আর লোগো</b> দিন — তারপর এক ক্লিকে <b>4K রেজোলিউশনে</b> ডাউনলোড করুন। My Branding সেট করা থাকলে নাম, handle আর লোগো এখানে নিজে নিজেই চলে আসবে; না থাকলেও এখানে সরাসরি লিখে ব্যবহার করতে পারবেন।</p>
       </div>
+      <div class="cc-templates-top" id="ccTemplatesTop">
+        <div class="cc-tt-head">
+          <h3>টেমপ্লেট — Templates</h3>
+          <p>একটা টেমপ্লেটে চাপ দিলেই তার লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং আর গঠন (একক কার্ডে নম্বর ছাড়া / একাধিক ইভেন্টে নম্বরসহ বক্স) কার্ডে বসে যাবে — তারপর শুধু ছবি, শিরোনাম আর ডিটেইলস বদলেই ডাউনলোড। নিজের সেভ করা টেমপ্লেটও এখানেই পাশাপাশি দেখাবে, আর লগইন থাকলে সেগুলো আপনার অ্যাকাউন্টে থেকে যাবে।</p>
+        </div>
+        <div class="cc-tt-grid" id="ccTopTplGrid"></div>
+      </div>
       <div class="cc-grid">
         <div class="panel">
           <h3>Design your card</h3>
-          <div class="cc-ver"><b>Custom Card v3.1</b><span>পেস্ট করলে লাইন ব্রেক ঠিক থাকে — পরে “Add event” দিয়ে যোগ করা ইভেন্টের ফিল্ড আর ক্যাপশন বাক্সসহ সব ফিল্ডেই একই নিয়ম। Zoom স্লাইডার টেনে ৫০% পর্যন্ত নামানো যায় (চওড়া ছবি পুরোটা দেখাতে), আর ছবি বদলালে Zoom আগের জায়গাতেই থাকে — নিজে থেকে ১০০%-এ ফিরে যায় না। ছবির বাক্সের নিচে “আগের ছবি” সারি আর <b>Undo</b> বাটন সবসময় দেখা যায় — প্রিসেট ছবিসহ শেষ ৪টি ছবি সেখানে থাকে, থাম্বনেইলে ক্লিক করলেই সেই ছবিতে ফিরে যাওয়া যায়, আর কোনো ছবি হারায় না।</span></div>
+          <div class="cc-ver"><b>Custom Card v3.2</b><span>নতুন: সেকশনের একদম উপরে <b>টেমপ্লেট</b> — Single News, Daily Events, Breaking News আর Feature — ছোট প্রিভিউসহ পাশাপাশি কার্ডে সাজানো; এক চাপেই লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং (অন/অফ) আর গঠন বসে যায়। নিজের কার্ডও নাম দিয়ে টেমপ্লেট হিসেবে সেভ করা যায় (সর্বোচ্চ ৪টি, অ্যাকাউন্টে থাকে)। কার্ডে <b>একটাই ইভেন্ট থাকলে নম্বর দেখায় না</b> — নম্বর শুধু একাধিক ইভেন্টে। পেস্ট করলে লাইন ব্রেক ঠিক থাকে, Zoom ৫০% পর্যন্ত নামে, আর “আগের ছবি” সারিতে <b>Undo</b> সবসময় থাকে।</span></div>
           <a class="btn btn-ghost btn-sm preview-jump" href="#ccPreview">See the live preview ↓</a>
 
           <div class="field">
@@ -1604,6 +1639,15 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
               <button type="button" data-layout="overlay"><span class="cc-tpl-ic"><i style="left:0;top:0;width:100%;height:100%"></i><i style="left:8%;bottom:14%;width:70%;height:9%;background:#fff"></i><i style="left:8%;bottom:30%;width:84%;height:11%;background:#fff"></i></span><b>Full Photo</b><small>পুরো ছবির উপর লেখা — ব্রেকিং / কভার কার্ড</small></button>
               <button type="button" data-layout="split"><span class="cc-tpl-ic"><i style="left:0;top:0;width:40%;height:100%"></i><i style="left:50%;top:22%;width:42%;height:11%"></i><i style="left:50%;top:44%;width:36%;height:9%"></i></span><b>Side Story</b><small>পাশে ছবি, পাশে লেখা — ফিচার / ইন্টারভিউ</small></button>
             </div>
+          </div>
+
+          <div class="field">
+            <label>কার্ডের গঠন — Structure</label>
+            <div class="seg" id="ccStructSeg">
+              <button type="button" data-ccstruct="multi" class="active">একাধিক ইভেন্ট — নম্বরসহ বক্স</button>
+              <button type="button" data-ccstruct="single">একক খবর — নম্বর ছাড়া</button>
+            </div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">একক গঠনে শিরোনাম + ডিটেইলস নম্বর ছাড়াই বসে — Single News / Feature কার্ডের জন্য। আর কার্ডে ইভেন্ট মাত্র একটা থাকলে, যেকোনো গঠনেই নম্বর দেখায় না।</p>
           </div>
 
           <div class="field">
@@ -1702,7 +1746,7 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
               <button class="btn btn-ghost btn-sm" id="ccDuplicate" type="button">Duplicate card — কপি My Cards-এ রাখুন</button>
             </div>
             <div id="ccTplList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">টেমপ্লেট আর My Cards আপনার অ্যাকাউন্টে সেভ থাকে (লগইন থাকলে) — প্রতিদিন সকালে টেমপ্লেট খুলে শুধু আজকের ইভেন্ট বদলালেই কার্ড তৈরি।</p>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">সর্বোচ্চ ৪টি নিজের টেমপ্লেট সেভ করা যায়। টেমপ্লেটে লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং অন/অফ আর গঠন (একক / একাধিক) — সব সেভ হয়, আর সেভ করা টেমপ্লেটগুলো সেকশনের একদম উপরে প্রিভিউ কার্ড হিসেবেও দেখায়। টেমপ্লেট আর My Cards আপনার অ্যাকাউন্টে সেভ থাকে (লগইন থাকলে) — প্রতিদিন সকালে টেমপ্লেট খুলে শুধু ছবি, শিরোনাম আর আজকের ইভেন্ট বদলালেই কার্ড তৈরি।</p>
           </div>
 
           <div class="field" style="margin-bottom:0">
@@ -1718,6 +1762,14 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
             <div class="brand-fields">
               <div class="field" style="margin:0"><label for="ccChanName">চ্যানেল / পেজের নাম</label><input type="text" id="ccChanName" maxlength="40" value="Waz Media"></div>
               <div class="field" style="margin:0"><label for="ccChanHandle">Handle</label><input type="text" id="ccChanHandle" maxlength="40" value="@WazMedia"></div>
+            </div>
+            <div class="field" style="margin:12px 0 0">
+              <label>কার্ডে ব্র্যান্ডিং বার দেখান</label>
+              <div class="seg" id="ccBrandSeg">
+                <button type="button" data-ccbrand="on" class="active">ব্র্যান্ডিং চালু — নিচে নাম/লোগোর বার থাকবে</button>
+                <button type="button" data-ccbrand="off">ব্র্যান্ডিং বন্ধ — বার থাকবে না</button>
+              </div>
+              <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">এই পছন্দটাও টেমপ্লেটে সেভ হয় — যেমন Breaking News টেমপ্লেটে ব্র্যান্ডিং বন্ধ রাখলে সেই টেমপ্লেট খুললেই বার ছাড়া কার্ড আসবে।</p>
             </div>
             <p class="brand-hint" id="ccBrandNote" style="margin-top:10px">Dashboard-এর My Branding সেট করা থাকলে (Pro) নাম, handle আর লোগো এখানে নিজে নিজে বসে যাবে। না থাকলে এখানে যা লিখবেন, কার্ডে তাই-ই যাবে।</p>
           </div>
@@ -5942,7 +5994,7 @@ var CC_THEMES = [
   {name:"Paper Gold — কাগজ ও সোনা", accent:"#b8892a", bg:"#f4efe1", fg:"#221d12", sub:"#7a7057", bar:"#221d12", barFg:"#f4efe1"}
 ];
 var CC_DIMS = {r45:[3072,3840], r11:[3840,3840], r169:[3840,2160], r916:[2160,3840]};
-var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, logoOwn:"", nameTouched:false, touched:false, draftRestored:false,
+var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, showBrand:true, structure:"multi", tplActive:"", logoOwn:"", nameTouched:false, touched:false, draftRestored:false,
   font:"serif", bright:100, contrast:100, filter:"none", quality:"4k", safe:false, captionAuto:true,
   /* Seeded with the three preset photos so the "আগের ছবি" row and
      the Undo button are VISIBLE on first load, before any upload:
@@ -6145,12 +6197,19 @@ function ccRender(){
   var evDetPx = Math.max(11.5, Math.round(w * 0.0295 * cf));
   var evWrap = document.getElementById("ccEventsPrev");
   evWrap.innerHTML = "";
+  /* Event numbers: shown ONLY on a multi-event card in the multi
+     structure. A single-structure card (Single News / Feature) and
+     ANY card with just one event render the box with NO number. */
+  var ccShowNums = cc.structure === "multi" && evs.length > 1;
   evs.forEach(function(ev, i){
-    var box = document.createElement("div"); box.className = "cc-event-box";
+    var box = document.createElement("div"); box.className = "cc-event-box" + (ccShowNums ? "" : " no-num");
     box.style.borderColor = accent;
     box.style.background = cc.layout === "overlay" ? "rgba(0,0,0,.42)" : ccHexA(accent, 0.07);
-    var idx = document.createElement("span"); idx.className = "cc-event-idx";
-    idx.style.background = accent; idx.textContent = ccBnNum(i + 1);
+    var idx = null;
+    if(ccShowNums){
+      idx = document.createElement("span"); idx.className = "cc-event-idx";
+      idx.style.background = accent; idx.textContent = ccBnNum(i + 1);
+    }
     var main = document.createElement("div"); main.className = "cc-event-main";
     var nm = document.createElement("div"); nm.className = "cc-event-name";
     nm.textContent = ev.name || ""; nm.style.fontSize = evNamePx + "px"; nm.style.fontFamily = ccFontStack();
@@ -6161,7 +6220,8 @@ function ccRender(){
       dt.style.opacity = cc.layout === "overlay" ? ".94" : ".88";
       main.appendChild(dt);
     }
-    box.appendChild(idx); box.appendChild(main);
+    if(idx) box.appendChild(idx);
+    box.appendChild(main);
     evWrap.appendChild(box);
   });
   evWrap.style.display = evs.length ? "" : "none";
@@ -6238,6 +6298,9 @@ function ccRender(){
   }
   ccUpdateOutputs();
   var foot = document.getElementById("ccFoot");
+  /* Branding on/off (saved per template): off hides the whole
+     name / handle / logo bar, in the preview and the export. */
+  foot.style.display = cc.showBrand ? "" : "none";
   foot.style.background = th.bar; foot.style.color = th.barFg;
   document.getElementById("ccAccentLine").style.background = accent;
   var chanName = (document.getElementById("ccChanName").value || "").trim() || "Waz Media";
@@ -6257,6 +6320,13 @@ function ccRender(){
   if(dlP) dlP.textContent = "Download " + (cc.quality === "2k" ? "2K" : "4K") + " PNG";
   if(dlJ) dlJ.textContent = "Download " + (cc.quality === "2k" ? "2K" : "4K") + " JPG";
   document.getElementById("ccThemeName").textContent = th.name;
+  /* Keep the top template strip's highlight honest: any manual
+     setting change clears cc.tplActive, and the strip follows. */
+  var ttCards = document.querySelectorAll("#ccTopTplGrid .cc-tt-card");
+  for(var tti = 0; tti < ttCards.length; tti++){
+    var key = ttCards[tti].hasAttribute("data-cc-tt-preset") ? "p" + ttCards[tti].getAttribute("data-cc-tt-preset") : "s" + ttCards[tti].getAttribute("data-cc-tt-saved");
+    ttCards[tti].classList.toggle("active", !!cc.tplActive && key === cc.tplActive);
+  }
 }
 /* ---------- Auto caption, alt text, file name (items 12, 17, 18, 20) ---------- */
 function ccTodayBn(){ return new Date().toLocaleDateString("bn-BD", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); }
@@ -6764,13 +6834,29 @@ document.getElementById("ccHeadSize").addEventListener("input", function(){
 });
 document.getElementById("ccTplSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-layout]"); if(!b) return;
+  cc.tplActive = "";
   cc.layout = b.getAttribute("data-layout");
   var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
   ccRender();
 });
 document.getElementById("ccRatioSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-ccratio]"); if(!b) return;
+  cc.tplActive = "";
   cc.ratio = b.getAttribute("data-ccratio");
+  var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
+  ccRender();
+});
+document.getElementById("ccStructSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ccstruct]"); if(!b) return;
+  cc.structure = b.getAttribute("data-ccstruct") === "single" ? "single" : "multi";
+  cc.tplActive = "";
+  var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
+  ccRender();
+});
+document.getElementById("ccBrandSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ccbrand]"); if(!b) return;
+  cc.showBrand = b.getAttribute("data-ccbrand") !== "off";
+  cc.tplActive = "";
   var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
   ccRender();
 });
@@ -6787,6 +6873,7 @@ document.getElementById("ccDateSeg").addEventListener("click", function(e){
     b.style.background = t.bg; b.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.18), inset 0 -14px 0 " + t.accent;
     b.setAttribute("aria-label", t.name); b.title = t.name;
     b.addEventListener("click", function(){
+      cc.tplActive = "";
       cc.theme = i;
       var all = wrap.querySelectorAll(".swatch"); for(var j=0;j<all.length;j++) all[j].classList.toggle("active", j === i);
       ccRender();
@@ -6835,7 +6922,7 @@ function ccDownload(format){
   var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   var ctx = cv.getContext("2d");
   function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
-  var barH = Math.round(96 * u), contentH = H - barH;
+  var barH = cc.showBrand ? Math.round(96 * u) : 0, contentH = H - barH;
   ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
   /* Media + body regions per layout */
   var media, bodyR, splitSide = false;
@@ -6888,7 +6975,11 @@ function ccDownload(format){
   var metaTxt = [dateTxt, srcTxt].filter(Boolean).join("  •  ");
   var ink = cc.layout === "overlay" ? "#ffffff" : th.fg;
   var boxPadX = Math.round(30 * u), boxPadTop = Math.round(24 * u), boxPadBot = Math.round(22 * u);
-  var idxW = Math.round(58 * u); /* number circle + gap, reserved inside each box */
+  /* Number circles follow the same rule as the preview: only a
+     multi-structure card with 2+ events gets them. One event — or
+     the single structure — reserves no number space at all. */
+  var ccShowNumsX = cc.structure === "multi" && evs.length > 1;
+  var idxW = ccShowNumsX ? Math.round(58 * u) : 0;
   var boxGap = Math.round(20 * u);
   var evTextW = maxW - boxPadX * 2 - idxW;
   var fit = null;
@@ -6944,13 +7035,15 @@ function ccDownload(format){
     rr(x0, boxY, maxW, b.h, Math.round(26 * u)); ctx.fill();
     ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, Math.round(3 * u));
     rr(x0, boxY, maxW, b.h, Math.round(26 * u)); ctx.stroke();
-    var cx = x0 + boxPadX + Math.round(20 * u), cy = boxY + boxPadTop + Math.round(20 * u);
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.arc(cx, cy, Math.round(20 * u), 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 " + Math.round(26 * u) + "px 'Noto Sans Bengali',sans-serif";
-    var prevAlign = ctx.textAlign; ctx.textAlign = "center";
-    ctx.fillText(ccBnNum(bi + 1), cx, cy + Math.round(9 * u));
-    ctx.textAlign = prevAlign || "left";
+    if(ccShowNumsX){
+      var cx = x0 + boxPadX + Math.round(20 * u), cy = boxY + boxPadTop + Math.round(20 * u);
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.round(20 * u), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 " + Math.round(26 * u) + "px 'Noto Sans Bengali',sans-serif";
+      var prevAlign = ctx.textAlign; ctx.textAlign = "center";
+      ctx.fillText(ccBnNum(bi + 1), cx, cy + Math.round(9 * u));
+      ctx.textAlign = prevAlign || "left";
+    }
     var tx = x0 + boxPadX + idxW, ty = boxY + boxPadTop;
     if(b.nameLines.length){
       ctx.font = "800 " + fit.evNamePx + "px " + ccFontStack(); ctx.fillStyle = ink;
@@ -6974,7 +7067,9 @@ function ccDownload(format){
     ctx.fillStyle = accent;
     ctx.beginPath(); ctx.arc(x0 + Math.round(4 * u), metaY - Math.round(34 * u), Math.round(4 * u), 0, Math.PI * 2); ctx.fill();
   }
-  /* Footer bar — logo + channel name + handle */
+  /* Footer bar — logo + channel name + handle (skipped entirely
+     when the card's branding is switched off) */
+  if(cc.showBrand){
   ctx.fillStyle = th.bar; ctx.fillRect(0, contentH, W, barH);
   ctx.fillStyle = accent; ctx.fillRect(0, contentH, W, Math.round(5 * u));
   var chanName = ((document.getElementById("ccChanName").value || "").trim() || "Waz Media").toUpperCase();
@@ -6993,6 +7088,7 @@ function ccDownload(format){
   if(chanHandle){
     ctx.font = "700 " + Math.round(25 * u) + "px 'Noto Sans Bengali',sans-serif"; ctx.globalAlpha = 0.88;
     ctx.textAlign = "right"; ctx.fillText(chanHandle, W - Math.round(46 * u), baseY); ctx.globalAlpha = 1;
+  }
   }
   var isJpg = format === "jpeg";
   cv.toBlob(function(blob){
@@ -7055,7 +7151,144 @@ function ccCardTitle(d){
   var evs = (d && d.events || []).filter(function(ev){ return (ev.name || "").trim(); });
   return evs.length ? evs[0].name.trim() : "নামহীন কার্ড";
 }
+/* ---------- Built-in templates (shown at the top of the section) ----------
+   Each preset is a full settings bundle: layout, theme, size,
+   badge, branding on/off and structure. Tapping one applies ONLY
+   those settings — the photo and the words already typed stay put,
+   so the daily flow is: tap template → change photo, headline and
+   details → download. (Daily Events also sets the card title,
+   because "আজ খুলনায়" IS that template's headline.) */
+var CC_PRESET_TEMPLATES = [
+  {name:"Single News", bn:"একক খবর", layout:"hero", theme:3, ratio:"r45", badge:"সর্বশেষ আপডেট", headline:"", structure:"single", showBrand:true, headSize:100, font:"serif",
+   meta:"Photo Top · Ocean থিম · 4:5 · একক শিরোনাম + ডিটেইলস, নম্বর ছাড়া"},
+  {name:"Daily Events", bn:"আজ খুলনায় — প্রতিদিনের", layout:"hero", theme:1, ratio:"r45", badge:"আজ খুলনায়", headline:"আজ খুলনায়", structure:"multi", showBrand:true, headSize:100, font:"serif",
+   meta:"Photo Top · সবুজ থিম · 4:5 · একাধিক ইভেন্ট, নম্বরসহ আলাদা বক্স"},
+  {name:"Breaking News", bn:"ব্রেকিং নিউজ", layout:"overlay", theme:0, ratio:"r45", badge:"ব্রেকিং নিউজ", headline:"", structure:"single", showBrand:true, headSize:110, font:"serif",
+   meta:"Full Photo · ব্রেকিং লাল থিম · 4:5 · বড় শিরোনাম, নম্বর ছাড়া"},
+  {name:"Feature / Did-you-know", bn:"ফিচার / জানেন কি?", layout:"split", theme:5, ratio:"r45", badge:"আপনি জানেন কি?", headline:"", structure:"single", showBrand:true, headSize:100, font:"serif",
+   meta:"Side Story · কাগজ ও সোনা থিম · 4:5 · পাশে ছবি, নম্বর ছাড়া"}
+];
+function ccTplSettingsOf(t){
+  if(t && t.draft) return t.draft;
+  return t || {};
+}
+/* Small visual preview of a template, drawn from its own settings:
+   the theme colours, the photo's place for its layout, a badge, a
+   title bar, and event boxes — numbered only when the template's
+   structure is multi. Pure DOM, flat colours, no image needed. */
+function ccTplPreviewEl(s){
+  var th = CC_THEMES[(typeof s.theme === "number" && CC_THEMES[s.theme]) ? s.theme : 0];
+  var accent = th.accent;
+  var overlay = s.layout === "overlay";
+  var inkBar = overlay ? "#ffffff" : th.fg;
+  var prev = document.createElement("div"); prev.className = "cc-tt-prev";
+  prev.style.background = overlay ? "#2b2b26" : th.bg;
+  var mid = document.createElement("div");
+  mid.style.cssText = "flex:1;min-height:0;display:flex;position:relative;" + (s.layout === "split" ? "flex-direction:row" : "flex-direction:column");
+  var media = document.createElement("div"); media.className = "tp-media";
+  if(s.layout === "split"){ media.style.cssText = "width:40%;height:auto;background:#3a382f;border-right:3px solid " + accent; }
+  else if(overlay){ media.style.cssText = "position:absolute;inset:0;height:auto;background:#2b2b26"; }
+  else { media.style.cssText = "height:34%;background:#3a382f;border-bottom:3px solid " + accent; }
+  mid.appendChild(media);
+  var body = document.createElement("div"); body.className = "tp-body";
+  if(overlay) body.style.cssText = "position:relative;z-index:1;justify-content:flex-end;width:100%";
+  if(s.layout === "split") body.style.flex = "1";
+  var badgeTxt = (s.badge || "").trim();
+  if(badgeTxt){
+    var bd = document.createElement("span"); bd.className = "tp-badge"; bd.style.background = accent; bd.textContent = badgeTxt;
+    body.appendChild(bd);
+  }
+  var t1 = document.createElement("div"); t1.className = "tp-title"; t1.style.background = inkBar; body.appendChild(t1);
+  var t2 = document.createElement("div"); t2.className = "tp-title short"; t2.style.background = inkBar; body.appendChild(t2);
+  var multi = s.structure !== "single";
+  var nBoxes = multi ? 3 : 1;
+  for(var bi = 0; bi < nBoxes; bi++){
+    var bx = document.createElement("div"); bx.className = "tp-ev";
+    bx.style.borderColor = accent;
+    bx.style.background = overlay ? "rgba(0,0,0,.42)" : ccHexA(accent, 0.07);
+    if(multi){
+      var dot = document.createElement("span"); dot.className = "tp-dot"; dot.style.background = accent;
+      bx.appendChild(dot);
+    }
+    var lines = document.createElement("div"); lines.className = "tp-lines";
+    var l1 = document.createElement("div"); l1.className = "tp-line"; l1.style.background = inkBar; lines.appendChild(l1);
+    var l2 = document.createElement("div"); l2.className = "tp-line dim"; l2.style.background = inkBar; l2.style.width = "70%"; lines.appendChild(l2);
+    bx.appendChild(lines);
+    body.appendChild(bx);
+  }
+  mid.appendChild(body);
+  prev.appendChild(mid);
+  if(s.showBrand !== false){
+    var foot = document.createElement("div"); foot.className = "tp-foot";
+    foot.style.background = th.bar; foot.style.color = th.barFg;
+    var fi = document.createElement("i"); fi.style.background = accent; foot.appendChild(fi);
+    var fs = document.createElement("span"); fs.textContent = "BRANDING"; foot.appendChild(fs);
+    prev.appendChild(foot);
+  }
+  return prev;
+}
+function ccTplMetaOf(s, fallback){
+  if(fallback) return fallback;
+  var lay = s.layout === "overlay" ? "Full Photo" : s.layout === "split" ? "Side Story" : "Photo Top";
+  var size = s.ratio === "r11" ? "1:1" : s.ratio === "r169" ? "16:9" : s.ratio === "r916" ? "9:16" : "4:5";
+  var th = CC_THEMES[(typeof s.theme === "number" && CC_THEMES[s.theme]) ? s.theme : 0];
+  return lay + " · " + size + " · " + (s.structure === "single" ? "একক, নম্বর ছাড়া" : "একাধিক, নম্বরসহ বক্স") + (s.showBrand === false ? " · ব্র্যান্ডিং বন্ধ" : "") + " · " + th.name.split(" — ")[0];
+}
+function ccRenderTopTemplates(){
+  var grid = document.getElementById("ccTopTplGrid"); if(!grid) return;
+  grid.innerHTML = "";
+  CC_PRESET_TEMPLATES.forEach(function(p, i){
+    var card = document.createElement("div");
+    card.className = "cc-tt-card" + (cc.tplActive === "p" + i ? " active" : "");
+    card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+    card.setAttribute("data-cc-tt-preset", String(i));
+    card.setAttribute("aria-label", p.name + " টেমপ্লেট ব্যবহার করুন");
+    card.appendChild(ccTplPreviewEl(p));
+    var b = document.createElement("b"); b.className = "tt-name"; b.textContent = p.name + " — " + p.bn;
+    var m = document.createElement("span"); m.className = "tt-meta"; m.textContent = p.meta;
+    card.appendChild(b); card.appendChild(m);
+    grid.appendChild(card);
+  });
+  ccGetTemplates().forEach(function(t, i){
+    var s = ccTplSettingsOf(t);
+    var card = document.createElement("div");
+    card.className = "cc-tt-card" + (cc.tplActive === "s" + i ? " active" : "");
+    card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+    card.setAttribute("data-cc-tt-saved", String(i));
+    card.setAttribute("aria-label", (t.tplName || "সেভ করা টেমপ্লেট") + " ব্যবহার করুন");
+    var del = document.createElement("button"); del.type = "button"; del.className = "cc-tt-del";
+    del.textContent = "✕"; del.setAttribute("data-cc-tt-del", String(i));
+    del.setAttribute("aria-label", "টেমপ্লেট মুছুন");
+    card.appendChild(del);
+    card.appendChild(ccTplPreviewEl(s));
+    var b = document.createElement("b"); b.className = "tt-name"; b.textContent = t.tplName || ccCardTitle(t.draft);
+    var m = document.createElement("span"); m.className = "tt-meta"; m.textContent = "আমার সেভ করা · " + ccTplMetaOf(s);
+    card.appendChild(b); card.appendChild(m);
+    grid.appendChild(card);
+  });
+}
+function ccApplyPreset(i){
+  var p = CC_PRESET_TEMPLATES[i]; if(!p) return;
+  cc.layout = p.layout; cc.theme = p.theme; cc.ratio = p.ratio;
+  cc.structure = p.structure; cc.showBrand = p.showBrand;
+  cc.headSize = p.headSize || 100; cc.font = p.font || "serif";
+  document.getElementById("ccBadge").value = p.badge || "";
+  if(p.headline) document.getElementById("ccHeadline").value = p.headline;
+  ccMarkSeg("ccTplSeg", "data-layout", cc.layout);
+  ccMarkSeg("ccRatioSeg", "data-ccratio", cc.ratio);
+  ccMarkSeg("ccStructSeg", "data-ccstruct", cc.structure);
+  ccMarkSeg("ccBrandSeg", "data-ccbrand", cc.showBrand ? "on" : "off");
+  var hs = document.getElementById("ccHeadSize"); if(hs){ hs.value = cc.headSize; document.getElementById("ccHeadSizeVal").textContent = cc.headSize < 92 ? "Small" : cc.headSize > 112 ? "Large" : "Medium"; }
+  var fEl = document.getElementById("ccFont"); if(fEl) fEl.value = cc.font;
+  var sw = document.querySelectorAll("#ccSwatches .swatch");
+  for(var j = 0; j < sw.length; j++) sw[j].classList.toggle("active", j === cc.theme);
+  cc.tplActive = "p" + i;
+  ccRenderTopTemplates();
+  ccRender();
+  toast("“" + p.name + "” টেমপ্লেট বসেছে — এখন ছবি, শিরোনাম আর ডিটেইলস বদলেই ডাউনলোড করুন");
+}
 function ccRenderTemplates(){
+  ccRenderTopTemplates();
   var wrap = document.getElementById("ccTplList"); if(!wrap) return;
   var list = ccGetTemplates();
   wrap.innerHTML = "";
@@ -7119,8 +7352,9 @@ document.getElementById("ccTplSave").addEventListener("click", function(){
   var d = ccCollectDraft();
   var name = (document.getElementById("ccTplName").value || "").trim() || ccCardTitle(d);
   var list = ccGetTemplates();
+  if(list.length >= 4){ toast("সর্বোচ্চ ৪টি নিজের টেমপ্লেট রাখা যায় — নতুনটা সেভ করতে আগে একটা মুছুন"); return; }
   list.unshift({tplName:name, when:new Date().toLocaleDateString("bn-BD", {day:"numeric", month:"short", year:"numeric"}), draft:d});
-  while(list.length > 6) list.pop();
+  while(list.length > 4) list.pop();
   while(list.length > 1 && JSON.stringify(list).length > 600000) list.pop();
   ccMemTemplates = list;
   ccStoreSet("ccTemplates", list, ccMemTemplates);
@@ -7144,6 +7378,41 @@ document.getElementById("ccTplList").addEventListener("click", function(e){
     ccMemTemplates = list; ccStoreSet("ccTemplates", list, ccMemTemplates);
     ccRenderTemplates(); toast("টেমপ্লেট মোছা হয়েছে");
   }
+});
+/* Top-of-section template strip: tap a preset to load its settings,
+   tap a saved template to load the whole saved card, ✕ deletes a
+   saved template (presets are built in and stay). */
+document.getElementById("ccTopTplGrid").addEventListener("click", function(e){
+  var del = e.target.closest("[data-cc-tt-del]");
+  if(del){
+    e.stopPropagation();
+    var list = ccGetTemplates();
+    list.splice(+del.getAttribute("data-cc-tt-del"), 1);
+    ccMemTemplates = list; ccStoreSet("ccTemplates", list, ccMemTemplates);
+    cc.tplActive = "";
+    ccRenderTemplates(); toast("টেমপ্লেট মোছা হয়েছে");
+    return;
+  }
+  var pc = e.target.closest("[data-cc-tt-preset]");
+  if(pc){ ccApplyPreset(+pc.getAttribute("data-cc-tt-preset")); return; }
+  var sc = e.target.closest("[data-cc-tt-saved]");
+  if(sc){
+    var ix = +sc.getAttribute("data-cc-tt-saved");
+    var t = ccGetTemplates()[ix];
+    if(t && t.draft){
+      cc.tplActive = "s" + ix;
+      ccApplyDraft(JSON.parse(JSON.stringify(t.draft)));
+      ccRenderTopTemplates();
+      document.getElementById("custom").scrollIntoView({behavior:"smooth", block:"start"});
+      toast("টেমপ্লেট খোলা হয়েছে — এখন আজকের ছবি আর লেখা বসান");
+    }
+  }
+});
+document.getElementById("ccTopTplGrid").addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  var card = e.target.closest("[data-cc-tt-preset],[data-cc-tt-saved]"); if(!card || e.target.closest("[data-cc-tt-del]")) return;
+  e.preventDefault();
+  card.click();
 });
 document.getElementById("ccCardsList").addEventListener("click", function(e){
   var ed = e.target.closest("[data-cc-card-edit]"), dl = e.target.closest("[data-cc-card-dl]"), del = e.target.closest("[data-cc-card-del]");
@@ -7244,7 +7513,7 @@ function ccCollectDraft(){
     chanHandle:document.getElementById("ccChanHandle").value || "",
     layout:cc.layout, theme:cc.theme, ratio:cc.ratio,
     zoom:cc.zoom, posX:cc.posX, posY:cc.posY, shade:cc.shade,
-    headSize:cc.headSize, showDate:cc.showDate,
+    headSize:cc.headSize, showDate:cc.showDate, showBrand:cc.showBrand, structure:cc.structure,
     font:cc.font, bright:cc.bright, contrast:cc.contrast, filter:cc.filter, quality:cc.quality,
     logoOwn:cc.logoOwn || "", sample:"", photo:""
   };
@@ -7322,6 +7591,10 @@ function ccApplyDraft(d){
   cc.shade = (d.shade === undefined ? 55 : +d.shade);
   cc.headSize = +d.headSize || 100;
   cc.showDate = d.showDate !== false;
+  cc.showBrand = d.showBrand !== false;
+  cc.structure = d.structure === "single" ? "single" : "multi";
+  ccMarkSeg("ccStructSeg", "data-ccstruct", cc.structure);
+  ccMarkSeg("ccBrandSeg", "data-ccbrand", cc.showBrand ? "on" : "off");
   cc.font = CC_FONTS[d.font] ? d.font : "serif";
   cc.bright = (d.bright === undefined ? 100 : +d.bright) || 100;
   cc.contrast = (d.contrast === undefined ? 100 : +d.contrast) || 100;
