@@ -862,8 +862,8 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
 .cc-media .cc-shade{position:absolute;inset:0;pointer-events:none}
 .cc-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 24px 16px;position:relative;overflow:hidden}
 .cc-badge{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:6px 13px;border-radius:999px;color:#fff;text-transform:uppercase;max-width:100%}
-.cc-headline{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-weight:800;line-height:1.4;margin:14px 0 0;overflow-wrap:break-word}
-.cc-text{font-size:15.5px;line-height:1.75;margin:10px 0 0;overflow-wrap:break-word}
+.cc-headline{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-weight:800;line-height:1.4;margin:14px 0 0;overflow-wrap:break-word;white-space:pre-line}
+.cc-text{font-size:15.5px;line-height:1.75;margin:10px 0 0;overflow-wrap:break-word;white-space:pre-line}
 .cc-meta{margin-top:auto;padding-top:14px;font-size:12.5px;font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cc-meta .cc-dot{width:5px;height:5px;border-radius:50%;flex:none}
 .cc-foot{flex:none;display:flex;align-items:center;gap:10px;padding:12px 18px;position:relative;z-index:3}
@@ -1499,11 +1499,13 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
           </div>
           <div class="field">
             <label for="ccHeadline">হেডলাইন — Headline</label>
-            <textarea id="ccHeadline" rows="2">আপনার খবরের হেডলাইন এখানে লিখুন</textarea>
+            <textarea id="ccHeadline" rows="3">আপনার খবরের হেডলাইন এখানে লিখুন</textarea>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রতিটা ইভেন্ট আলাদা লাইনে লিখুন — Enter দিলেই কার্ডে আলাদা লাইন হয়ে বসবে, প্রিভিউ আর 4K ডাউনলোড দুই জায়গাতেই।</p>
           </div>
           <div class="field">
             <label for="ccBody">বিস্তারিত লেখা</label>
-            <textarea id="ccBody" rows="3">খবরের বিস্তারিত, গুরুত্বপূর্ণ তথ্য বা সূত্র এখানে লিখুন। নিজের ছবি আর চ্যানেলের ব্র্যান্ডিংসহ কার্ডটি 4K-তে ডাউনলোড হয়ে যাবে।</textarea>
+            <textarea id="ccBody" rows="4">খবরের বিস্তারিত, গুরুত্বপূর্ণ তথ্য বা সূত্র এখানে লিখুন। নিজের ছবি আর চ্যানেলের ব্র্যান্ডিংসহ কার্ডটি 4K-তে ডাউনলোড হয়ে যাবে।</textarea>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">এখানেও Enter দিলে নতুন লাইন হবে — লাইনগুলো জোড়া লেগে যাবে না।</p>
           </div>
           <div class="field">
             <label for="ccSource">স্থান / তথ্যসূত্র (ঐচ্ছিক)</label>
@@ -1585,6 +1587,11 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
             <button class="btn btn-primary" id="ccDlJpg" type="button">Download 4K JPG</button>
             <button class="btn btn-ghost" id="ccCopyBtn" type="button">Copy caption</button>
           </div>
+          <div class="poster-actions">
+            <button class="btn btn-primary" id="ccSaveBtn" type="button">Save card + branding</button>
+            <button class="btn btn-ghost" id="ccClearDraftBtn" type="button">Clear saved draft</button>
+          </div>
+          <p class="cc-size-note" id="ccSaveStatus">লগইন থাকলে কার্ডের ড্রাফট, ছবি, চ্যানেলের নাম-ব্র্যান্ডিং আর সব সেটিং আপনার অ্যাকাউন্টে সেভ থাকে — ট্যাব বন্ধ করে ফিরে এলেও কার্ডটা আগের মতোই ফিরে পাবেন। লিখতে লিখতেই অটো-সেভ হয়, চাইলে Save বাটনেও সেভ করতে পারেন।</p>
           <p class="cc-size-note" id="ccSizeNote">Export size: <b>3072 × 3840 px (4K)</b> — Facebook feed-এর জন্য তৈরি, ছাপালেও ঝাপসা হবে না।</p>
           <p class="cc-size-note">ডাউনলোডে প্রিভিউর হুবহু ডিজাইনই যাবে — ছবি, হেডলাইন, লোগো আর চ্যানেলের নামসহ।</p>
         </div>
@@ -4015,7 +4022,12 @@ function noteFsWrite(err){
   if(document.body.classList.contains("admin-open") && typeof renderAdmin === "function") renderAdmin();
 }
 function profilePayload(u){
-  return {name:u.name||"", email:(u.email||"").toLowerCase(), uid:u.uid||"", plan:u.plan||"free", role:u.role||"user", verified:!!u.verified, status:u.status||"active", planExpires:u.planExpires||"", joined:u.joined||todayStr(), updatedAt:todayStr(), brandName:u.brandName||"", brandHandle:u.brandHandle||"", brandLogo:u.brandLogo||""};
+  var p = {name:u.name||"", email:(u.email||"").toLowerCase(), uid:u.uid||"", plan:u.plan||"free", role:u.role||"user", verified:!!u.verified, status:u.status||"active", planExpires:u.planExpires||"", joined:u.joined||todayStr(), updatedAt:todayStr(), brandName:u.brandName||"", brandHandle:u.brandHandle||"", brandLogo:u.brandLogo||""};
+  /* The Custom Card draft rides on the profile ONLY when one is set:
+     leaving the key out of other saves (admin verify / plan / block…)
+     means those writes can never erase a user's saved card. */
+  if(u.ccDraft) p.ccDraft = u.ccDraft;
+  return p;
 }
 function saveUserProfile(u){
   if(!fbDb || !u || !u.email) return;
@@ -4155,6 +4167,7 @@ function syncOwnProfile(fbUser, localU){
           if(d.brandName !== undefined) localU.brandName = d.brandName || "";
           if(d.brandHandle !== undefined) localU.brandHandle = d.brandHandle || "";
           if(d.brandLogo !== undefined) localU.brandLogo = d.brandLogo || "";
+          if(d.ccDraft !== undefined) localU.ccDraft = d.ccDraft || "";
           localU._fs = true;
           normUser(localU);
           if(localU.status === "blocked"){
@@ -4164,6 +4177,7 @@ function syncOwnProfile(fbUser, localU){
             return;
           }
           setCurrentUser(localU);
+          if(window.ccApplySavedDraft){ try{ window.ccApplySavedDraft(); }catch(e){} }
         }
         ref.update({email:email, uid:fbUser.uid, lastSeen:todayStr()}).catch(function(){});
       } else if(localU){
@@ -4195,6 +4209,7 @@ function syncOwnProfile(fbUser, localU){
             if(ed.brandName !== undefined) localU.brandName = ed.brandName || "";
             if(ed.brandHandle !== undefined) localU.brandHandle = ed.brandHandle || "";
             if(ed.brandLogo !== undefined) localU.brandLogo = ed.brandLogo || "";
+            if(ed.ccDraft !== undefined) localU.ccDraft = ed.ccDraft || "";
             localU._console = true;
           }
           localU.uid = fbUser.uid;
@@ -4206,6 +4221,7 @@ function syncOwnProfile(fbUser, localU){
             return;
           }
           setCurrentUser(localU);
+          if(window.ccApplySavedDraft){ try{ window.ccApplySavedDraft(); }catch(e){} }
           ref.set(profilePayload(localU), {merge:true}).then(function(){ noteFsWrite(null); }).catch(function(err){ noteFsWrite(err); });
         }).catch(function(){
           localU.uid = fbUser.uid;
@@ -4248,10 +4264,11 @@ function mergeFsUserDoc(doc){
     if(d.brandName !== undefined) u.brandName = d.brandName || "";
     if(d.brandHandle !== undefined) u.brandHandle = d.brandHandle || "";
     if(d.brandLogo !== undefined) u.brandLogo = d.brandLogo || "";
+    if(d.ccDraft !== undefined) u.ccDraft = d.ccDraft || "";
     u._fb = true; u._fs = true;
     normUser(u);
   } else {
-    var nu = {name:d.name || email.split("@")[0], email:email, pass:"", uid:docUid, plan:d.plan || "free", role:d.role || "user", verified:!!d.verified, status:d.status || "active", planExpires:d.planExpires || "", joined:d.joined || "", brandName:d.brandName || "", brandHandle:d.brandHandle || "", brandLogo:d.brandLogo || "", _fb:true, _fs:true};
+    var nu = {name:d.name || email.split("@")[0], email:email, pass:"", uid:docUid, plan:d.plan || "free", role:d.role || "user", verified:!!d.verified, status:d.status || "active", planExpires:d.planExpires || "", joined:d.joined || "", brandName:d.brandName || "", brandHandle:d.brandHandle || "", brandLogo:d.brandLogo || "", ccDraft:d.ccDraft || "", _fb:true, _fs:true};
     normUser(nu); usersDB.push(nu);
   }
 }
@@ -4557,6 +4574,7 @@ function normUser(u){
   if(u.brandName===undefined) u.brandName="";
   if(u.brandHandle===undefined) u.brandHandle="";
   if(u.brandLogo===undefined) u.brandLogo="";
+  if(u.ccDraft===undefined) u.ccDraft="";
   if(u.plan==="pro" && u.planExpires){
     var t=new Date(u.planExpires+"T23:59:59");
     if(!isNaN(t) && t<new Date()){ u.plan="free"; u.planExpires=""; }
@@ -5717,7 +5735,7 @@ var CC_THEMES = [
   {name:"Paper Gold — কাগজ ও সোনা", accent:"#b8892a", bg:"#f4efe1", fg:"#221d12", sub:"#7a7057", bar:"#221d12", barFg:"#f4efe1"}
 ];
 var CC_DIMS = {r45:[3072,3840], r11:[3840,3840], r169:[3840,2160], r916:[2160,3840]};
-var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, logoOwn:"", nameTouched:false};
+var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, logoOwn:"", nameTouched:false, touched:false, draftRestored:false};
 function ccBrand(){ try{ return (typeof window.getWazBrand === "function") ? window.getWazBrand() : {custom:false, name:"Waz Media", handle:"@WazMedia", logo:""}; }catch(e){ return {custom:false, name:"Waz Media", handle:"@WazMedia", logo:""}; } }
 function ccLogoSrc(){ return cc.logoOwn || (ccBrand().custom ? ccBrand().logo : "") || ""; }
 var ccLogoImg = new Image();
@@ -5731,6 +5749,7 @@ function ccSyncBrand(){
     if(note) note.textContent = "নাম, handle আর লোগো আপনার Dashboard-এর My Branding থেকে নেওয়া হয়েছে — বদলাতে চাইলে সেখান থেকে বদলান, অথবা শুধু এই কার্ডের জন্য এখানে লিখে দিন।";
   }
   ccRefreshLogoImg();
+  ccMaybeRestoreDraft();
 }
 /* ---------- Preview ---------- */
 function ccRender(){
@@ -5744,6 +5763,14 @@ function ccRender(){
   if(cc.imgSrc){
     photo.src = cc.imgSrc; photo.style.display = "";
     photo.style.objectPosition = cc.posX + "% " + cc.posY + "%";
+    /* Zoom AROUND the position point, not the centre: with object-fit
+       cover + object-position, scaling about transform-origin
+       (posX%, posY%) reproduces the export's ccDrawCover maths exactly
+       — offset = (box − image·zoom) · pos — so the zoom and the
+       left/right + up/down sliders behave identically in the preview
+       and in the 4K file. With the default centre origin the zoom
+       drifted to the middle and the sliders fought it. */
+    photo.style.transformOrigin = cc.posX + "% " + cc.posY + "%";
     photo.style.transform = "scale(" + (cc.zoom/100) + ")";
     noPhoto.style.display = "none";
   } else { photo.style.display = "none"; photo.removeAttribute("src"); noPhoto.style.display = ""; }
@@ -5927,6 +5954,21 @@ function ccDrawCover(ctx, img, x, y, w, h){
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
 }
+/* Wrap canvas text WITHOUT losing the user's line breaks: split into
+   paragraphs on \n first (each typed line starts a new line on the
+   card, a blank line leaves a gap), then word-wrap each paragraph to
+   the measure. The shared wrapLines() splits on /\s+/ and would glue
+   the lines back into one paragraph. */
+function ccWrapText(ctx, text, maxW){
+  var out = [];
+  String(text).split(/\r\n|\r|\n/).forEach(function(p){
+    if(!p.trim()){ out.push(""); return; }
+    wrapLines(ctx, p, maxW).forEach(function(l){ out.push(l); });
+  });
+  while(out.length && out[0] === "") out.shift();
+  while(out.length && out[out.length - 1] === "") out.pop();
+  return out;
+}
 function ccDownload(format){
   ccSyncBrand();
   var dims = CC_DIMS[cc.ratio], W = dims[0], H = dims[1], u = W/1080;
@@ -5979,9 +6021,9 @@ function ccDownload(format){
     var headPx = Math.round((cc.ratio === "r169" ? 60 : splitSide ? 62 : 66) * u * (cc.headSize/100) * s);
     var bodyPx = Math.round(31 * u * s);
     ctx.font = "800 " + headPx + "px 'Noto Serif Bengali','Noto Sans Bengali',serif";
-    var headLines = headTxt ? wrapLines(ctx, headTxt, maxW) : [];
+    var headLines = headTxt ? ccWrapText(ctx, headTxt, maxW) : [];
     ctx.font = "500 " + bodyPx + "px 'Noto Sans Bengali',sans-serif";
-    var bodyLines = bodyTxt ? wrapLines(ctx, bodyTxt, maxW) : [];
+    var bodyLines = bodyTxt ? ccWrapText(ctx, bodyTxt, maxW) : [];
     var headLH = Math.round(headPx * 1.38), bodyLH = Math.round(bodyPx * 1.75);
     var total = (badgeTxt ? Math.round(48 * u) + Math.round(26 * u) : 0) + headLines.length * headLH + (bodyLines.length ? Math.round(16 * u) + bodyLines.length * bodyLH : 0) + (metaTxt ? Math.round(30 * u) + Math.round(26 * u) : 0);
     fit = {headPx:headPx, bodyPx:bodyPx, headLines:headLines, bodyLines:bodyLines, headLH:headLH, bodyLH:bodyLH, total:total};
@@ -6069,6 +6111,164 @@ document.getElementById("ccCopyBtn").addEventListener("click", function(){
   var tag = "#" + name.replace(/[^A-Za-z0-9\u0980-\u09FF]+/g, "");
   copyText(head + (body ? "\n\n" + body : "") + "\n\n" + (handle ? handle + " · " : "") + name + "\n#NewsUpdate " + tag + " #Bangladesh", "Caption copied — paste it with your 4K card");
 });
+/* ---------- Save / restore: draft + branding + every setting ----------
+   The whole card — headline, details (line breaks included), badge,
+   source, the photo, the card logo, layout / theme / size, zoom and
+   position, headline size, the date toggle AND the channel name +
+   handle typed here — is saved on the signed-in account itself (the
+   Firestore profile, the same record My Branding lives on), never in
+   browser storage. Closing the tab or the browser therefore loses
+   nothing: sign back in (Firebase sign-in itself uses LOCAL
+   persistence, so it normally survives too) and the saved card is
+   restored exactly as it was. Saving happens automatically, debounced
+   after every edit in the panel, and on demand with the Save button.
+   For a paid plan the card's channel name / handle are also written
+   back to My Branding, so the branding and the card never disagree. */
+var ccSaveTimer = null;
+function ccUser(){ return (typeof currentUser !== "undefined" && currentUser && currentUser.email) ? currentUser : null; }
+function ccSaveStatus(msg){ var el = document.getElementById("ccSaveStatus"); if(el) el.textContent = msg; }
+function ccPhotoForSave(){
+  if(!cc.img) return "";
+  var img = cc.img, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if(!iw || !ih) return "";
+  /* Keep the profile document small: cap the saved copy at 1280px JPEG.
+     The full-resolution original is still what the 4K export uses in
+     this session; the saved copy is for restoring the work in progress. */
+  if(cc.imgSrc && cc.imgSrc.indexOf("data:image/jpeg") === 0 && Math.max(iw, ih) <= 1280 && cc.imgSrc.length < 700000) return cc.imgSrc;
+  var max = 1280, sc = Math.min(1, max / Math.max(iw, ih));
+  var c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(iw * sc)); c.height = Math.max(1, Math.round(ih * sc));
+  try{ c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.85); }
+  catch(e){ return ""; }
+}
+function ccCollectDraft(){
+  var d = {
+    v:1, savedAt:new Date().toISOString(),
+    badge:document.getElementById("ccBadge").value || "",
+    headline:document.getElementById("ccHeadline").value || "",
+    body:document.getElementById("ccBody").value || "",
+    source:document.getElementById("ccSource").value || "",
+    chanName:document.getElementById("ccChanName").value || "",
+    chanHandle:document.getElementById("ccChanHandle").value || "",
+    layout:cc.layout, theme:cc.theme, ratio:cc.ratio,
+    zoom:cc.zoom, posX:cc.posX, posY:cc.posY, shade:cc.shade,
+    headSize:cc.headSize, showDate:cc.showDate,
+    logoOwn:cc.logoOwn || "", sample:"", photo:""
+  };
+  if(cc.imgSrc && cc.imgSrc.indexOf("assets/") === 0) d.sample = cc.imgSrc;
+  else if(cc.img) d.photo = ccPhotoForSave();
+  return d;
+}
+function ccSaveAll(silent){
+  var u = ccUser();
+  if(!u){
+    if(!silent){
+      toast("কার্ড সেভ করতে আগে লগইন করুন — তাহলে ট্যাব বন্ধ করলেও ড্রাফট অ্যাকাউন্টে থেকে যাবে");
+      if(typeof openAuth === "function") openAuth("login");
+    }
+    return false;
+  }
+  u.ccDraft = JSON.stringify(ccCollectDraft());
+  if(typeof isPaidUser === "function" && isPaidUser()){
+    var nm = (document.getElementById("ccChanName").value || "").trim();
+    var hd = (document.getElementById("ccChanHandle").value || "").trim();
+    if(nm) u.brandName = nm;
+    u.brandHandle = hd;
+  }
+  if(typeof saveUserProfile === "function") saveUserProfile(u);
+  cc.draftRestored = true;
+  var onAccount = !!(u._fb && typeof fbDb !== "undefined" && fbDb);
+  ccSaveStatus(onAccount
+    ? ("সেভ হয়েছে ✓ · " + new Date().toLocaleTimeString("en-GB") + " — কার্ড, ছবি, ব্র্যান্ডিং আর সব সেটিং আপনার অ্যাকাউন্টে আছে। ট্যাব বন্ধ করে ফিরে এলেও কার্ডটা আগের মতোই পাবেন।")
+    : "এই সেশনের জন্য সেভ হয়েছে — Firebase কানেক্ট হলে সেভটা আপনার অ্যাকাউন্টে থেকে যাবে।");
+  if(!silent) toast("কার্ড সেভ হয়েছে — ট্যাব বন্ধ করে আবার এলেও সব ফিরে পাবেন");
+  return true;
+}
+function ccMarkSeg(id, attr, val){
+  var seg = document.getElementById(id); if(!seg) return;
+  var all = seg.querySelectorAll("button");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i].getAttribute(attr) === val);
+}
+function ccApplyDraft(d){
+  if(!d) return;
+  document.getElementById("ccBadge").value = d.badge || "";
+  document.getElementById("ccHeadline").value = d.headline || "";
+  document.getElementById("ccBody").value = d.body || "";
+  document.getElementById("ccSource").value = d.source || "";
+  if(d.chanName){ document.getElementById("ccChanName").value = d.chanName; cc.nameTouched = true; }
+  document.getElementById("ccChanHandle").value = d.chanHandle || "";
+  cc.layout = d.layout || "hero";
+  cc.theme = (typeof d.theme === "number" && CC_THEMES[d.theme]) ? d.theme : 0;
+  cc.ratio = CC_DIMS[d.ratio] ? d.ratio : "r45";
+  cc.zoom = +d.zoom || 100;
+  cc.posX = (d.posX === undefined ? 50 : +d.posX);
+  cc.posY = (d.posY === undefined ? 50 : +d.posY);
+  cc.shade = (d.shade === undefined ? 55 : +d.shade);
+  cc.headSize = +d.headSize || 100;
+  cc.showDate = d.showDate !== false;
+  cc.logoOwn = d.logoOwn || "";
+  var z = document.getElementById("ccZoom"); z.value = cc.zoom; document.getElementById("ccZoomVal").textContent = cc.zoom + "%";
+  document.getElementById("ccPosX").value = cc.posX;
+  document.getElementById("ccPosY").value = cc.posY;
+  var sh = document.getElementById("ccShade"); sh.value = cc.shade; document.getElementById("ccShadeVal").textContent = cc.shade + "%";
+  var hs = document.getElementById("ccHeadSize"); hs.value = cc.headSize;
+  document.getElementById("ccHeadSizeVal").textContent = cc.headSize < 92 ? "Small" : cc.headSize > 112 ? "Large" : "Medium";
+  ccMarkSeg("ccTplSeg", "data-layout", cc.layout);
+  ccMarkSeg("ccRatioSeg", "data-ccratio", cc.ratio);
+  ccMarkSeg("ccDateSeg", "data-ccdate", cc.showDate ? "on" : "off");
+  var sw = document.querySelectorAll("#ccSwatches .swatch");
+  for(var i=0;i<sw.length;i++) sw[i].classList.toggle("active", i === cc.theme);
+  ccRefreshLogoImg();
+  var srcToLoad = d.photo || d.sample || "";
+  if(srcToLoad){
+    var im = new Image();
+    im.onload = function(){ ccSetPhoto(im, srcToLoad); };
+    im.onerror = function(){ ccRender(); };
+    im.src = srcToLoad;
+  }
+  ccRender();
+}
+/* Restore at most once per page load, and never over work the user has
+   already started typing in this session. Called from ccSyncBrand
+   (section scrolled into view) and from the profile sync after
+   sign-in (window.ccApplySavedDraft). */
+function ccMaybeRestoreDraft(){
+  if(cc.draftRestored || cc.touched) return;
+  var u = ccUser(); if(!u || !u.ccDraft) return;
+  var d = null;
+  try{ d = JSON.parse(u.ccDraft); }catch(e){ return; }
+  if(!d) return;
+  cc.draftRestored = true;
+  ccApplyDraft(d);
+  ccSaveStatus("আপনার সেভ করা কার্ডটি ফিরিয়ে আনা হয়েছে — আগের লেখা, ছবি, ব্র্যান্ডিং আর সেটিং সব আগের মতোই আছে।");
+}
+window.ccApplySavedDraft = ccMaybeRestoreDraft;
+document.getElementById("ccSaveBtn").addEventListener("click", function(){ ccSaveAll(false); });
+document.getElementById("ccClearDraftBtn").addEventListener("click", function(){
+  var u = ccUser();
+  cc.draftRestored = true; /* a cleared draft must not pop back this session */
+  if(u){
+    u.ccDraft = "";
+    if(u._fb && typeof fbDb !== "undefined" && fbDb && u.uid){
+      try{ fbDb.collection("users").doc(u.uid).update({ccDraft:""}).catch(function(){}); }catch(e){}
+    }
+  }
+  ccSaveStatus("সেভ করা ড্রাফট মুছে ফেলা হয়েছে। আবার কিছু লিখলেই নতুন করে অটো-সেভ শুরু হবে।");
+  toast("Saved card draft cleared");
+});
+(function(){
+  var panel = document.querySelector("#custom .cc-grid .panel");
+  if(!panel) return;
+  var onEdit = function(){
+    cc.touched = true;
+    if(!ccUser()) return;
+    clearTimeout(ccSaveTimer);
+    ccSaveTimer = setTimeout(function(){ ccSaveAll(true); }, 1500);
+  };
+  panel.addEventListener("input", onEdit);
+  panel.addEventListener("change", onEdit);
+  panel.addEventListener("click", onEdit);
+})();
 /* Init + keep branding in sync when the section comes into view */
 ccSyncBrand(); ccRender();
 window.addEventListener("resize", ccRender);
