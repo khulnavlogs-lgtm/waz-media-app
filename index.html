@@ -856,7 +856,7 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
 .cc-card.r169{aspect-ratio:16/9;max-width:660px}
 .cc-card.r916{aspect-ratio:9/16;max-width:340px}
 .cc-media{position:relative;overflow:hidden;flex:none;background:#2b2b26}
-.cc-media img.cc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc-media img.cc-photo{position:absolute;max-width:none;max-height:none}
 .cc-media .cc-nophoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.85);font-size:14px;font-weight:600;padding:20px;text-align:center}
 .cc-media .cc-nophoto svg{width:40px;height:40px;opacity:.8}
 .cc-media .cc-shade{position:absolute;inset:0;pointer-events:none}
@@ -888,6 +888,28 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
 .cc-card[data-layout="split"].r916 .cc-media{width:100%;height:38%}
 .cc-mid{display:contents}
 .cc-card[data-layout="hero"] .cc-mid,.cc-card[data-layout="overlay"] .cc-mid{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+/* Multi-event editor (panel) */
+.cc-ev-block{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.cc-ev-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cc-ev-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.cc-ev-title{font-weight:700;font-size:14px;color:var(--ink2)}
+.cc-ev-remove{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--danger);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.cc-ev-block label{display:block;font-size:13px;font-weight:600;margin:8px 0 5px;color:var(--ink2)}
+.cc-ev-block textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 11px;font-size:15px;line-height:1.55;resize:vertical;font-family:inherit}
+/* Multi-event boxes (card preview) */
+.cc-events{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cc-event-box{display:flex;gap:10px;border:1.5px solid;border-radius:12px;padding:11px 13px 10px}
+.cc-event-idx{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;margin-top:3px}
+.cc-event-main{flex:1;min-width:0}
+.cc-event-name{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-weight:800;line-height:1.42;white-space:pre-line;overflow-wrap:break-word}
+.cc-event-det{line-height:1.6;white-space:pre-line;overflow-wrap:break-word;margin-top:4px}
+/* With 3+ events the photo gives some of its height to the event boxes */
+.cc-card[data-layout="hero"][data-events="3"] .cc-media{height:36%}
+.cc-card[data-layout="hero"][data-events="4"] .cc-media{height:32%}
+.cc-card[data-layout="hero"][data-events="5"] .cc-media,.cc-card[data-layout="hero"][data-events="6"] .cc-media{height:28%}
+.cc-card[data-layout="hero"][data-events="3"].r169 .cc-media,.cc-card[data-layout="hero"][data-events="4"].r169 .cc-media,.cc-card[data-layout="hero"][data-events="5"].r169 .cc-media,.cc-card[data-layout="hero"][data-events="6"].r169 .cc-media{height:30%}
+.cc-card[data-layout="hero"][data-events="3"].r916 .cc-media{height:34%}
+.cc-card[data-layout="hero"][data-events="4"].r916 .cc-media,.cc-card[data-layout="hero"][data-events="5"].r916 .cc-media,.cc-card[data-layout="hero"][data-events="6"].r916 .cc-media{height:30%}
 .cc-size-note{font-size:13.5px;color:var(--muted);text-align:center;margin:0}
 .cc-size-note b{color:var(--accent)}
 @media(prefers-reduced-motion: reduce){ .rl-phone img.rl-bg.zoom,.rl-rays,.rl-particles i,.rl-clouds i,.rl-sweep,.rl-birds svg,.rl-birds svg .wing,.rl-rise,.rl-riseT,.rl-pop,.rl-tafsirbox.pop{animation:none} .rl-birds{display:none} .rl-slidecontent{transition:none} .rl-arabic .w{opacity:1;transition:none} }
@@ -1498,14 +1520,15 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
             <input type="text" id="ccBadge" maxlength="40" value="সর্বশেষ আপডেট">
           </div>
           <div class="field">
-            <label for="ccHeadline">হেডলাইন — Headline</label>
-            <textarea id="ccHeadline" rows="3">আপনার খবরের হেডলাইন এখানে লিখুন</textarea>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রতিটা ইভেন্ট আলাদা লাইনে লিখুন — Enter দিলেই কার্ডে আলাদা লাইন হয়ে বসবে, প্রিভিউ আর 4K ডাউনলোড দুই জায়গাতেই।</p>
+            <label for="ccHeadline">কার্ডের শিরোনাম — Card title</label>
+            <textarea id="ccHeadline" rows="2">আজ খুলনায়</textarea>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">কার্ডের একদম উপরে বড় করে দেখাবে — যেমন “আজ খুলনায়”। না চাইলে খালি রাখুন। টাইপ বা পেস্ট — দুই ক্ষেত্রেই লাইন ব্রেক ঠিক থাকবে, প্রিভিউ আর 4K ডাউনলোড দুই জায়গাতেই।</p>
           </div>
           <div class="field">
-            <label for="ccBody">বিস্তারিত লেখা</label>
-            <textarea id="ccBody" rows="4">খবরের বিস্তারিত, গুরুত্বপূর্ণ তথ্য বা সূত্র এখানে লিখুন। নিজের ছবি আর চ্যানেলের ব্র্যান্ডিংসহ কার্ডটি 4K-তে ডাউনলোড হয়ে যাবে।</textarea>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">এখানেও Enter দিলে নতুন লাইন হবে — লাইনগুলো জোড়া লেগে যাবে না।</p>
+            <label>ইভেন্টসমূহ — Events (সর্বোচ্চ ৬টি)</label>
+            <div id="ccEventsList"></div>
+            <button class="btn btn-primary btn-sm" id="ccAddEvent" type="button">＋ Add event — আরও ইভেন্ট যোগ করুন</button>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রতিটা ইভেন্ট কার্ডে নিজের আলাদা বক্সে বসবে — ইভেন্টের নাম বড় বোল্ড করে, ঠিক নিচে ছোট করে তার সময় ও জায়গা। তাই কোন ডিটেইলস কোন ইভেন্টের, পাঠক সহজেই বুঝবে। ৩টা বা তার বেশি ইভেন্ট হলে লেখা নিজে নিজে একটু ছোট হয়ে সবকিছু কার্ডের ভেতরে বসে যাবে — কিছু কাটা পড়বে না। পেস্ট করলেও লাইন ব্রেক হারাবে না।</p>
           </div>
           <div class="field">
             <label for="ccSource">স্থান / তথ্যসূত্র (ঐচ্ছিক)</label>
@@ -1570,8 +1593,8 @@ textarea.rl-command:focus{outline:3px solid color-mix(in srgb, var(--gold) 40%, 
               </div>
               <div class="cc-body" id="ccBodyDiv">
                 <span class="cc-badge" id="ccBadgePrev">সর্বশেষ আপডেট</span>
-                <h3 class="cc-headline" id="ccHeadPrev">আপনার খবরের হেডলাইন এখানে লিখুন</h3>
-                <p class="cc-text" id="ccTextPrev"></p>
+                <h3 class="cc-headline" id="ccHeadPrev">আজ খুলনায়</h3>
+                <div class="cc-events" id="ccEventsPrev"></div>
                 <div class="cc-meta" id="ccMetaPrev"><span id="ccDatePrev"></span><span class="cc-dot" id="ccMetaDot" style="display:none"></span><span id="ccSourcePrev"></span></div>
               </div>
             </div>
@@ -5735,7 +5758,62 @@ var CC_THEMES = [
   {name:"Paper Gold — কাগজ ও সোনা", accent:"#b8892a", bg:"#f4efe1", fg:"#221d12", sub:"#7a7057", bar:"#221d12", barFg:"#f4efe1"}
 ];
 var CC_DIMS = {r45:[3072,3840], r11:[3840,3840], r169:[3840,2160], r916:[2160,3840]};
-var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, logoOwn:"", nameTouched:false, touched:false, draftRestored:false};
+var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, logoOwn:"", nameTouched:false, touched:false, draftRestored:false,
+  events:[
+    {name:"তুহিন হত্যার প্রতিবাদে ছাত্রদলের বিক্ষোভ মিছিল ও সমাবেশ", details:"দিনভর, ৫ দিনের কর্মসূচির ১ম দিন, খুলনা জেলা ও মহানগর ছাত্রদল"},
+    {name:"আন্তর্জাতিক দুর্নীতিবিরোধী দিবসের আলোচনা সভা", details:"আজ, রূপসা উপজেলা পরিষদ হল"},
+    {name:"কপিলমুনি মুক্ত দিবস", details:"আজ, কপিলমুনি, পাইকগাছা — ১৯৭১ সালে এই দিনে শত্রুমুক্ত হয়"}
+  ]};
+var CC_MAX_EVENTS = 6;
+function ccBnNum(n){ return String(n).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+/* Events that actually appear on the card: any event with a name or
+   details typed. Empty editor rows never render an empty box. */
+function ccVisibleEvents(){
+  return cc.events.filter(function(ev){ return ((ev.name || "").trim() || (ev.details || "").trim()); });
+}
+/* 3+ events: step the event type down a little so every box fits. */
+function ccCountFactor(n){ return n <= 2 ? 1 : n === 3 ? 0.88 : n === 4 ? 0.79 : n === 5 ? 0.72 : 0.67; }
+function ccHexA(hex, a){
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if(!m) return "rgba(0,0,0," + a + ")";
+  var n = parseInt(m[1], 16);
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+}
+/* ---------- Event editor rows (one name + details pair per event) ---------- */
+function ccBuildEventEditors(){
+  var list = document.getElementById("ccEventsList"); if(!list) return;
+  list.innerHTML = "";
+  cc.events.forEach(function(ev, i){
+    var block = document.createElement("div"); block.className = "cc-ev-block";
+    var head = document.createElement("div"); head.className = "cc-ev-head";
+    var num = document.createElement("span"); num.className = "cc-ev-num"; num.textContent = ccBnNum(i + 1);
+    var ttl = document.createElement("span"); ttl.className = "cc-ev-title"; ttl.textContent = "ইভেন্ট " + ccBnNum(i + 1);
+    head.appendChild(num); head.appendChild(ttl);
+    if(cc.events.length > 1){
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "cc-ev-remove";
+      rm.textContent = "মুছুন ✕"; rm.setAttribute("data-cc-remove", String(i));
+      rm.setAttribute("aria-label", "ইভেন্ট " + ccBnNum(i + 1) + " মুছুন");
+      head.appendChild(rm);
+    }
+    block.appendChild(head);
+    var l1 = document.createElement("label"); l1.textContent = "ইভেন্টের নাম (কার্ডে বড় বোল্ড লেখা)";
+    var t1 = document.createElement("textarea"); t1.rows = 2; t1.value = ev.name || "";
+    t1.setAttribute("data-cc-ev", String(i)); t1.setAttribute("data-cc-part", "name");
+    t1.setAttribute("placeholder", "যেমন: ছাত্রদলের বিক্ষোভ মিছিল ও সমাবেশ");
+    var l2 = document.createElement("label"); l2.textContent = "ডিটেইলস — সময় ও জায়গা (কার্ডে ছোট লেখা)";
+    var t2 = document.createElement("textarea"); t2.rows = 2; t2.value = ev.details || "";
+    t2.setAttribute("data-cc-ev", String(i)); t2.setAttribute("data-cc-part", "details");
+    t2.setAttribute("placeholder", "যেমন: আজ, রূপসা উপজেলা পরিষদ হল");
+    block.appendChild(l1); block.appendChild(t1); block.appendChild(l2); block.appendChild(t2);
+    list.appendChild(block);
+  });
+  var add = document.getElementById("ccAddEvent");
+  if(add){
+    var full = cc.events.length >= CC_MAX_EVENTS;
+    add.disabled = full;
+    add.style.opacity = full ? ".5" : "";
+    add.textContent = full ? "সর্বোচ্চ ৬টি ইভেন্ট হয়ে গেছে" : "＋ Add event — আরও ইভেন্ট যোগ করুন";
+  }
+}
 function ccBrand(){ try{ return (typeof window.getWazBrand === "function") ? window.getWazBrand() : {custom:false, name:"Waz Media", handle:"@WazMedia", logo:""}; }catch(e){ return {custom:false, name:"Waz Media", handle:"@WazMedia", logo:""}; } }
 function ccLogoSrc(){ return cc.logoOwn || (ccBrand().custom ? ccBrand().logo : "") || ""; }
 var ccLogoImg = new Image();
@@ -5759,19 +5837,48 @@ function ccRender(){
   card.setAttribute("data-layout", cc.layout);
   card.style.background = cc.layout === "overlay" ? "#22221e" : th.bg;
   card.style.color = th.fg;
+  /* Set the event count first: with 3+ events the photo area gives up
+     some height to the boxes (CSS), and the photo maths below must
+     measure the area at its final size. Also clear any explicit media
+     height a previous fit pass set, so measuring starts from the CSS
+     height again. */
+  card.setAttribute("data-events", String(Math.min(ccVisibleEvents().length, 6)));
+  var mediaReset = document.getElementById("ccMedia"); if(mediaReset) mediaReset.style.height = "";
   var photo = document.getElementById("ccPhoto"), noPhoto = document.getElementById("ccNoPhoto");
+  var media = document.getElementById("ccMedia");
   if(cc.imgSrc){
-    photo.src = cc.imgSrc; photo.style.display = "";
-    photo.style.objectPosition = cc.posX + "% " + cc.posY + "%";
-    /* Zoom AROUND the position point, not the centre: with object-fit
-       cover + object-position, scaling about transform-origin
-       (posX%, posY%) reproduces the export's ccDrawCover maths exactly
-       — offset = (box − image·zoom) · pos — so the zoom and the
-       left/right + up/down sliders behave identically in the preview
-       and in the 4K file. With the default centre origin the zoom
-       drifted to the middle and the sliders fought it. */
-    photo.style.transformOrigin = cc.posX + "% " + cc.posY + "%";
-    photo.style.transform = "scale(" + (cc.zoom/100) + ")";
+    if(photo.getAttribute("src") !== cc.imgSrc) photo.src = cc.imgSrc;
+    photo.style.display = "";
+    /* PHOTO FIT — the preview uses the EXACT cover maths of the 4K
+       export (ccDrawCover): scale = max(boxW/imgW, boxH/imgH) × zoom,
+       offset = (box − scaled image) × position. At 100% zoom the
+       photo precisely covers the photo area — not stretched, not
+       letterboxed, the whole frame filled — and the zoom plus the
+       left/right and up/down sliders move it exactly as the export
+       will, because preview and export run this one formula. (The old
+       object-fit + transform-scale approach drifted: the browser
+       re-cropped on top of the transform, so the sliders and the
+       export disagreed.) */
+    var iw = cc.img ? (cc.img.naturalWidth || cc.img.width) : 0;
+    var ih = cc.img ? (cc.img.naturalHeight || cc.img.height) : 0;
+    var mw = media ? media.clientWidth : 0, mh = media ? media.clientHeight : 0;
+    if(iw && ih && mw > 0 && mh > 0){
+      var pScale = Math.max(mw/iw, mh/ih) * (cc.zoom/100);
+      var pDw = Math.round(iw * pScale), pDh = Math.round(ih * pScale);
+      photo.style.width = pDw + "px"; photo.style.height = pDh + "px";
+      photo.style.left = Math.round((mw - pDw) * (cc.posX/100)) + "px";
+      photo.style.top = Math.round((mh - pDh) * (cc.posY/100)) + "px";
+      photo.style.objectFit = "fill";
+    } else {
+      /* Size not measurable yet (very first paint): plain cover as a
+         fallback — the next render (image load, resize, section
+         scrolled into view) switches to the exact geometry above. */
+      photo.style.width = "100%"; photo.style.height = "100%";
+      photo.style.left = "0px"; photo.style.top = "0px";
+      photo.style.objectFit = "cover";
+      photo.style.objectPosition = cc.posX + "% " + cc.posY + "%";
+    }
+    photo.style.transform = "none";
     noPhoto.style.display = "none";
   } else { photo.style.display = "none"; photo.removeAttribute("src"); noPhoto.style.display = ""; }
   var shade = document.getElementById("ccShadeDiv");
@@ -5785,16 +5892,43 @@ function ccRender(){
   badge.textContent = (document.getElementById("ccBadge").value || "").trim() || "আপডেট";
   badge.style.background = th.accent; badge.style.display = (document.getElementById("ccBadge").value || "").trim() ? "" : "none";
   var head = document.getElementById("ccHeadPrev");
-  head.textContent = document.getElementById("ccHeadline").value || "";
+  var titleTxt = document.getElementById("ccHeadline").value || "";
+  head.textContent = titleTxt;
+  head.style.display = titleTxt.trim() ? "" : "none";
   var w = card.clientWidth || 540;
   var headFactor = cc.ratio === "r169" ? 0.058 : cc.layout === "split" ? 0.088 : 0.068;
   var headPx = Math.max(17, Math.round(w * headFactor * cc.headSize/100));
-  var txt = document.getElementById("ccTextPrev");
-  txt.textContent = document.getElementById("ccBody").value || "";
-  var bodyPx = Math.max(12.5, Math.round(w * 0.031));
   head.style.fontSize = headPx + "px";
-  txt.style.fontSize = bodyPx + "px";
-  txt.style.opacity = cc.layout === "overlay" ? ".94" : "1";
+  /* Event boxes — EACH event in its OWN box: a number chip, the event
+     name big and bold, and that event's own details in smaller text
+     directly underneath, so a reader always knows which details
+     belong to which event. */
+  var evs = ccVisibleEvents();
+  var cf = ccCountFactor(evs.length);
+  var evNamePx = Math.max(14, Math.round(w * 0.054 * (cc.headSize/100) * cf));
+  var evDetPx = Math.max(11.5, Math.round(w * 0.0295 * cf));
+  var evWrap = document.getElementById("ccEventsPrev");
+  evWrap.innerHTML = "";
+  evs.forEach(function(ev, i){
+    var box = document.createElement("div"); box.className = "cc-event-box";
+    box.style.borderColor = th.accent;
+    box.style.background = cc.layout === "overlay" ? "rgba(0,0,0,.42)" : ccHexA(th.accent, 0.07);
+    var idx = document.createElement("span"); idx.className = "cc-event-idx";
+    idx.style.background = th.accent; idx.textContent = ccBnNum(i + 1);
+    var main = document.createElement("div"); main.className = "cc-event-main";
+    var nm = document.createElement("div"); nm.className = "cc-event-name";
+    nm.textContent = ev.name || ""; nm.style.fontSize = evNamePx + "px";
+    main.appendChild(nm);
+    if((ev.details || "").trim()){
+      var dt = document.createElement("div"); dt.className = "cc-event-det";
+      dt.textContent = ev.details || ""; dt.style.fontSize = evDetPx + "px";
+      dt.style.opacity = cc.layout === "overlay" ? ".94" : ".88";
+      main.appendChild(dt);
+    }
+    box.appendChild(idx); box.appendChild(main);
+    evWrap.appendChild(box);
+  });
+  evWrap.style.display = evs.length ? "" : "none";
   var meta = document.getElementById("ccMetaPrev");
   meta.style.color = cc.layout === "overlay" ? "rgba(255,255,255,.88)" : th.sub;
   var dateEl = document.getElementById("ccDatePrev"), srcEl = document.getElementById("ccSourcePrev"), dot = document.getElementById("ccMetaDot");
@@ -5807,11 +5941,48 @@ function ccRender(){
      body + date line are taller than the card's text area, step the
      type down together until everything — including the date line —
      sits inside the card instead of being clipped by its edge. */
+  /* NO CUT-OFF, even on a narrow phone preview: step the title and
+     event type down together, scale the box padding and gaps with
+     them, and — for the photo-top layout, whose text area is the
+     short one — let the photo give up height step by step until the
+     whole stack (badge + title + every event box + date line) sits
+     inside the card. The 4K export fits the same content by type
+     shrink alone, where the type stays large in absolute pixels. */
   var fitS = 1;
-  while(body.scrollHeight > body.clientHeight + 1 && fitS > 0.5){
-    fitS = Math.round((fitS - 0.06) * 100) / 100;
-    head.style.fontSize = Math.max(13, Math.round(headPx * fitS)) + "px";
-    txt.style.fontSize = Math.max(11, Math.round(bodyPx * fitS)) + "px";
+  var nameEls = evWrap.querySelectorAll(".cc-event-name");
+  var detEls = evWrap.querySelectorAll(".cc-event-det");
+  var boxEls = evWrap.querySelectorAll(".cc-event-box");
+  evWrap.style.gap = ""; head.style.marginTop = "";
+  if(media) media.style.height = "";
+  var canCutMedia = (cc.layout === "hero") || (cc.layout === "split" && cc.ratio === "r916");
+  var mediaCuts = 0;
+  while(body.scrollHeight > body.clientHeight + 1 && fitS > 0.34){
+    if(fitS <= 0.55 && canCutMedia && media && mediaCuts < 7){
+      mediaCuts++;
+      media.style.height = Math.max(56, media.clientHeight - Math.round((card.clientHeight || 400) * 0.045)) + "px";
+    } else {
+      fitS = Math.round((fitS - 0.05) * 100) / 100;
+    }
+    head.style.fontSize = Math.max(11, Math.round(headPx * fitS)) + "px";
+    head.style.marginTop = Math.round(14 * fitS) + "px";
+    evWrap.style.gap = Math.max(4, Math.round(10 * fitS)) + "px";
+    for(var bi2 = 0; bi2 < boxEls.length; bi2++) boxEls[bi2].style.padding = Math.round(11 * fitS) + "px " + Math.round(13 * fitS) + "px " + Math.round(10 * fitS) + "px";
+    for(var ni = 0; ni < nameEls.length; ni++) nameEls[ni].style.fontSize = Math.max(10, Math.round(evNamePx * fitS)) + "px";
+    for(var di = 0; di < detEls.length; di++) detEls[di].style.fontSize = Math.max(9, Math.round(evDetPx * fitS)) + "px";
+  }
+  if(mediaCuts > 0 && cc.imgSrc && cc.img && media){
+    /* The photo was cut down to make room for the boxes: re-run the
+       cover maths against the media area's final size so the photo
+       still fills its area exactly (no stretched or offset crop). */
+    var iw2 = cc.img.naturalWidth || cc.img.width, ih2 = cc.img.naturalHeight || cc.img.height;
+    var mw2 = media.clientWidth, mh2 = media.clientHeight;
+    if(iw2 && ih2 && mw2 > 0 && mh2 > 0){
+      var pScale2 = Math.max(mw2/iw2, mh2/ih2) * (cc.zoom/100);
+      var pDw2 = Math.round(iw2 * pScale2), pDh2 = Math.round(ih2 * pScale2);
+      photo.style.width = pDw2 + "px"; photo.style.height = pDh2 + "px";
+      photo.style.left = Math.round((mw2 - pDw2) * (cc.posX/100)) + "px";
+      photo.style.top = Math.round((mh2 - pDh2) * (cc.posY/100)) + "px";
+    }
   }
   var foot = document.getElementById("ccFoot");
   foot.style.background = th.bar; foot.style.color = th.barFg;
@@ -5831,8 +6002,19 @@ function ccRender(){
   document.getElementById("ccThemeName").textContent = th.name;
 }
 /* ---------- Photo & logo inputs ---------- */
-function ccSetPhoto(img, src){
+function ccSetPhoto(img, src, keepView){
   cc.img = img; cc.imgSrc = src;
+  if(!keepView){
+    /* A FRESH upload starts at 100% zoom, centred: the photo covers
+       the photo area exactly (cover maths) with the subject framed as
+       shot — the user then zooms / slides from that known-good start
+       instead of inheriting the previous photo's crop. A restored
+       draft passes keepView so its saved zoom/position survive. */
+    cc.zoom = 100; cc.posX = 50; cc.posY = 50;
+    var zEl = document.getElementById("ccZoom"); if(zEl){ zEl.value = 100; document.getElementById("ccZoomVal").textContent = "100%"; }
+    var xEl = document.getElementById("ccPosX"); if(xEl) xEl.value = 50;
+    var yEl = document.getElementById("ccPosY"); if(yEl) yEl.value = 50;
+  }
   var drop = document.getElementById("ccDrop"); drop.classList.add("has-img");
   var thumb = document.getElementById("ccThumb"); thumb.src = src; thumb.style.display = "";
   document.getElementById("ccDropText").textContent = "ছবি বসে গেছে — Zoom আর অবস্থান স্লাইডার দিয়ে ছবিটা ঠিক জায়গায় বসান। অন্য ছবি দিতে চাইলে আবার Upload করুন।";
@@ -5897,9 +6079,54 @@ document.getElementById("ccLogoRemove").addEventListener("click", function(){
   cc.logoOwn = ""; ccRefreshLogoImg(); ccRender(); toast("Logo removed from this card");
 });
 /* ---------- Controls ---------- */
-["ccBadge","ccHeadline","ccBody","ccSource"].forEach(function(id){
+["ccBadge","ccHeadline","ccSource"].forEach(function(id){
   document.getElementById(id).addEventListener("input", ccRender);
 });
+/* Event rows: typing in a row updates that event and re-renders. */
+document.getElementById("ccEventsList").addEventListener("input", function(e){
+  var t = e.target;
+  if(!t || t.tagName !== "TEXTAREA") return;
+  var i = +t.getAttribute("data-cc-ev"), part = t.getAttribute("data-cc-part");
+  if(cc.events[i]){ cc.events[i][part] = t.value; ccRender(); }
+});
+document.getElementById("ccEventsList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-cc-remove]"); if(!b) return;
+  var i = +b.getAttribute("data-cc-remove");
+  if(cc.events.length > 1){ cc.events.splice(i, 1); ccBuildEventEditors(); ccRender(); }
+});
+document.getElementById("ccAddEvent").addEventListener("click", function(){
+  if(cc.events.length >= CC_MAX_EVENTS){ toast("সর্বোচ্চ ৬টি ইভেন্ট যোগ করা যাবে"); return; }
+  cc.events.push({name:"", details:""});
+  ccBuildEventEditors(); ccRender();
+  var tas = document.querySelectorAll("#ccEventsList textarea[data-cc-part='name']");
+  var last = tas[tas.length - 1]; if(last) last.focus();
+});
+/* PASTE MUST KEEP LINE BREAKS: a plain browser paste can arrive as
+   rich text whose plain-text form loses its newlines on some phones /
+   browsers, gluing the lines together. Intercept paste on every text
+   field in this section, take ONLY the clipboard's plain text,
+   normalise CRLF to LF and insert it verbatim at the cursor — exactly
+   what typing Enter produces — then let the normal input flow render
+   it in the preview (and the same value feeds the 4K export). */
+document.addEventListener("paste", function(e){
+  var t = e.target;
+  if(!t || (t.tagName !== "TEXTAREA" && !(t.tagName === "INPUT" && (t.type === "text" || t.type === "")))) return;
+  var sec = document.getElementById("custom");
+  if(!sec || !sec.contains(t)) return;
+  var cd = e.clipboardData || window.clipboardData;
+  if(!cd || typeof cd.getData !== "function") return;
+  var text = cd.getData("text/plain");
+  if(text === undefined || text === null) return;
+  e.preventDefault();
+  text = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  var start = (typeof t.selectionStart === "number") ? t.selectionStart : (t.value || "").length;
+  var end = (typeof t.selectionEnd === "number") ? t.selectionEnd : start;
+  var v = t.value || "";
+  t.value = v.slice(0, start) + text + v.slice(end);
+  var pos = start + text.length;
+  try{ t.setSelectionRange(pos, pos); }catch(err){}
+  t.dispatchEvent(new Event("input", {bubbles:true}));
+}, true);
 ["ccChanName","ccChanHandle"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){ cc.nameTouched = true; ccRender(); });
 });
@@ -5983,7 +6210,14 @@ function ccDownload(format){
   if(cc.layout === "overlay"){ media = {x:0, y:0, w:W, h:contentH}; bodyR = media; }
   else if(cc.layout === "split" && cc.ratio !== "r916"){ media = {x:0, y:0, w:Math.round(W * 0.42), h:contentH}; bodyR = {x:media.w, y:0, w:W - media.w, h:contentH}; splitSide = true; }
   else {
-    var frac = cc.layout === "split" ? 0.38 : (cc.ratio === "r169" ? 0.56 : cc.ratio === "r916" ? 0.46 : 0.52);
+    /* Photo share of the card — mirrors the preview CSS exactly,
+       including the smaller photo when there are 3+ event boxes. */
+    var evN0 = ccVisibleEvents().length;
+    var frac;
+    if(cc.layout === "split"){ frac = evN0 >= 3 ? 0.30 : 0.38; }
+    else if(cc.ratio === "r169"){ frac = evN0 >= 3 ? 0.30 : 0.56; }
+    else if(cc.ratio === "r916"){ frac = evN0 >= 5 ? 0.30 : evN0 === 4 ? 0.30 : evN0 === 3 ? 0.34 : 0.46; }
+    else { frac = evN0 >= 5 ? 0.28 : evN0 === 4 ? 0.32 : evN0 === 3 ? 0.36 : 0.50; }
     media = {x:0, y:0, w:W, h:Math.round(contentH * frac)}; bodyR = {x:0, y:media.h, w:W, h:contentH - media.h};
   }
   /* Photo */
@@ -6006,27 +6240,48 @@ function ccDownload(format){
   ctx.fillStyle = th.accent;
   if(splitSide) ctx.fillRect(media.w - Math.round(7 * u), 0, Math.round(7 * u), contentH);
   else if(cc.layout !== "overlay") ctx.fillRect(0, media.h - Math.round(7 * u), W, Math.round(7 * u));
-  /* Text block — auto-fit: shrink headline/body together until they fit */
+  /* Text block — title + one box per event, auto-fit: shrink the
+     title and the event type together until EVERY box fits inside
+     the card. Nothing is drawn until a size is found where the whole
+     stack (badge + title + all boxes + date line) fits, so with 3–5
+     events no text can overflow or be cut off in the 4K file. */
   var padX = Math.round((splitSide ? 52 : 68) * u), padTop = Math.round(48 * u), padBot = Math.round(36 * u);
   var maxW = bodyR.w - padX * 2;
   var badgeTxt = (document.getElementById("ccBadge").value || "").trim();
   var headTxt = (document.getElementById("ccHeadline").value || "").trim();
-  var bodyTxt = (document.getElementById("ccBody").value || "").trim();
+  var evs = ccVisibleEvents();
+  var cfX = ccCountFactor(evs.length);
   var dateTxt = cc.showDate ? new Date().toLocaleDateString("bn-BD", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) : "";
   var srcTxt = (document.getElementById("ccSource").value || "").trim();
   var metaTxt = [dateTxt, srcTxt].filter(Boolean).join("  •  ");
   var ink = cc.layout === "overlay" ? "#ffffff" : th.fg;
+  var boxPadX = Math.round(30 * u), boxPadTop = Math.round(24 * u), boxPadBot = Math.round(22 * u);
+  var idxW = Math.round(58 * u); /* number circle + gap, reserved inside each box */
+  var boxGap = Math.round(20 * u);
+  var evTextW = maxW - boxPadX * 2 - idxW;
   var fit = null;
-  for(var s = 1; s >= 0.34; s = Math.round((s - 0.05) * 100) / 100){
+  for(var s = 1; s >= 0.30; s = Math.round((s - 0.04) * 100) / 100){
     var headPx = Math.round((cc.ratio === "r169" ? 60 : splitSide ? 62 : 66) * u * (cc.headSize/100) * s);
-    var bodyPx = Math.round(31 * u * s);
+    var evNamePx = Math.round(56 * u * (cc.headSize/100) * cfX * s);
+    var evDetPx = Math.round(30 * u * cfX * s);
     ctx.font = "800 " + headPx + "px 'Noto Serif Bengali','Noto Sans Bengali',serif";
     var headLines = headTxt ? ccWrapText(ctx, headTxt, maxW) : [];
-    ctx.font = "500 " + bodyPx + "px 'Noto Sans Bengali',sans-serif";
-    var bodyLines = bodyTxt ? ccWrapText(ctx, bodyTxt, maxW) : [];
-    var headLH = Math.round(headPx * 1.38), bodyLH = Math.round(bodyPx * 1.75);
-    var total = (badgeTxt ? Math.round(48 * u) + Math.round(26 * u) : 0) + headLines.length * headLH + (bodyLines.length ? Math.round(16 * u) + bodyLines.length * bodyLH : 0) + (metaTxt ? Math.round(30 * u) + Math.round(26 * u) : 0);
-    fit = {headPx:headPx, bodyPx:bodyPx, headLines:headLines, bodyLines:bodyLines, headLH:headLH, bodyLH:bodyLH, total:total};
+    var headLH = Math.round(headPx * 1.38);
+    var evNameLH = Math.round(evNamePx * 1.42), evDetLH = Math.round(evDetPx * 1.6);
+    var boxes = evs.map(function(ev){
+      ctx.font = "800 " + evNamePx + "px 'Noto Serif Bengali','Noto Sans Bengali',serif";
+      var nl = (ev.name || "").trim() ? ccWrapText(ctx, (ev.name || "").trim(), evTextW) : [];
+      ctx.font = "500 " + evDetPx + "px 'Noto Sans Bengali',sans-serif";
+      var dl = (ev.details || "").trim() ? ccWrapText(ctx, (ev.details || "").trim(), evTextW) : [];
+      var h = boxPadTop + nl.length * evNameLH + (dl.length ? Math.round(8 * u) + dl.length * evDetLH : 0) + boxPadBot;
+      return {nameLines:nl, detLines:dl, h:h};
+    });
+    var total = (badgeTxt ? Math.round(48 * u) + Math.round(26 * u) : 0)
+      + (headLines.length ? headLines.length * headLH + (boxes.length ? Math.round(24 * u) : 0) : 0)
+      + boxes.reduce(function(acc, b){ return acc + b.h; }, 0)
+      + (boxes.length > 1 ? (boxes.length - 1) * boxGap : 0)
+      + (metaTxt ? Math.round(30 * u) + Math.round(26 * u) : 0);
+    fit = {headPx:headPx, headLines:headLines, headLH:headLH, evNamePx:evNamePx, evDetPx:evDetPx, evNameLH:evNameLH, evDetLH:evDetLH, boxes:boxes, total:total};
     if(total <= bodyR.h - padTop - padBot) break;
   }
   var y;
@@ -6046,13 +6301,39 @@ function ccDownload(format){
   if(fit.headLines.length){
     ctx.font = "800 " + fit.headPx + "px 'Noto Serif Bengali','Noto Sans Bengali',serif"; ctx.fillStyle = ink;
     fit.headLines.forEach(function(l){ ctx.fillText(l, x0, y + fit.headPx * 0.82); y += fit.headLH; });
+    if(fit.boxes.length) y += Math.round(24 * u);
   }
-  if(fit.bodyLines.length){
-    y += Math.round(10 * u);
-    ctx.font = "500 " + fit.bodyPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink; ctx.globalAlpha = cc.layout === "overlay" ? 0.94 : 0.92;
-    fit.bodyLines.forEach(function(l){ ctx.fillText(l, x0, y + fit.bodyPx * 0.82); y += fit.bodyLH; });
-    ctx.globalAlpha = 1;
-  }
+  /* One box per event — same boxes as the preview: tinted fill,
+     accent border, number circle, name big and bold, details small
+     directly underneath. */
+  fit.boxes.forEach(function(b, bi){
+    var boxY = y;
+    ctx.fillStyle = cc.layout === "overlay" ? "rgba(0,0,0,.42)" : ccHexA(th.accent, 0.07);
+    rr(x0, boxY, maxW, b.h, Math.round(26 * u)); ctx.fill();
+    ctx.strokeStyle = th.accent; ctx.lineWidth = Math.max(2, Math.round(3 * u));
+    rr(x0, boxY, maxW, b.h, Math.round(26 * u)); ctx.stroke();
+    var cx = x0 + boxPadX + Math.round(20 * u), cy = boxY + boxPadTop + Math.round(20 * u);
+    ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(cx, cy, Math.round(20 * u), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 " + Math.round(26 * u) + "px 'Noto Sans Bengali',sans-serif";
+    var prevAlign = ctx.textAlign; ctx.textAlign = "center";
+    ctx.fillText(ccBnNum(bi + 1), cx, cy + Math.round(9 * u));
+    ctx.textAlign = prevAlign || "left";
+    var tx = x0 + boxPadX + idxW, ty = boxY + boxPadTop;
+    if(b.nameLines.length){
+      ctx.font = "800 " + fit.evNamePx + "px 'Noto Serif Bengali','Noto Sans Bengali',serif"; ctx.fillStyle = ink;
+      b.nameLines.forEach(function(l){ ctx.fillText(l, tx, ty + fit.evNamePx * 0.82); ty += fit.evNameLH; });
+    }
+    if(b.detLines.length){
+      ty += Math.round(8 * u);
+      ctx.font = "500 " + fit.evDetPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+      ctx.globalAlpha = cc.layout === "overlay" ? 0.94 : 0.88;
+      b.detLines.forEach(function(l){ ctx.fillText(l, tx, ty + fit.evDetPx * 0.82); ty += fit.evDetLH; });
+      ctx.globalAlpha = 1;
+    }
+    y = boxY + b.h + boxGap;
+  });
+  if(fit.boxes.length) y -= boxGap;
   if(metaTxt){
     var metaY = cc.layout === "overlay" ? y + Math.round(30 * u) : contentH - Math.round(38 * u);
     ctx.font = "600 " + Math.round(24 * u) + "px 'Noto Sans Bengali',sans-serif";
@@ -6105,7 +6386,11 @@ document.getElementById("ccDlJpg").addEventListener("click", function(){
 });
 document.getElementById("ccCopyBtn").addEventListener("click", function(){
   var head = (document.getElementById("ccHeadline").value || "").trim();
-  var body = (document.getElementById("ccBody").value || "").trim();
+  var evParts = ccVisibleEvents().map(function(ev){
+    var n = (ev.name || "").trim(), d = (ev.details || "").trim();
+    return n + (d ? "\n" + d : "");
+  });
+  var body = evParts.join("\n\n");
   var name = (document.getElementById("ccChanName").value || "").trim() || "Waz Media";
   var handle = (document.getElementById("ccChanHandle").value || "").trim();
   var tag = "#" + name.replace(/[^A-Za-z0-9\u0980-\u09FF]+/g, "");
@@ -6146,7 +6431,8 @@ function ccCollectDraft(){
     v:1, savedAt:new Date().toISOString(),
     badge:document.getElementById("ccBadge").value || "",
     headline:document.getElementById("ccHeadline").value || "",
-    body:document.getElementById("ccBody").value || "",
+    events:cc.events.map(function(ev){ return {name:ev.name || "", details:ev.details || ""}; }),
+    body:ccVisibleEvents().map(function(ev){ return (ev.details || ""); }).join("\n"),
     source:document.getElementById("ccSource").value || "",
     chanName:document.getElementById("ccChanName").value || "",
     chanHandle:document.getElementById("ccChanHandle").value || "",
@@ -6193,7 +6479,30 @@ function ccApplyDraft(d){
   if(!d) return;
   document.getElementById("ccBadge").value = d.badge || "";
   document.getElementById("ccHeadline").value = d.headline || "";
-  document.getElementById("ccBody").value = d.body || "";
+  /* Events: new drafts carry the events array. Older drafts only had
+     one headline + one details field — pair their lines up (line 1 of
+     the headline with line 1 of the details, and so on) so a card
+     saved before multi-event support still comes back as boxes. */
+  if(Array.isArray(d.events) && d.events.length){
+    cc.events = d.events.slice(0, CC_MAX_EVENTS).map(function(ev){
+      return {name:(ev && ev.name) || "", details:(ev && ev.details) || ""};
+    });
+  } else if(d.headline !== undefined || d.body !== undefined){
+    var hLines = String(d.headline || "").split(/\r\n|\r|\n/).filter(function(l){ return l.trim(); });
+    var bLines = String(d.body || "").split(/\r\n|\r|\n/);
+    var evSet = false;
+    if(hLines.length > 1 || (hLines.length === 1 && bLines.filter(function(l){ return l.trim(); }).length > 1)){
+      cc.events = hLines.map(function(l, i){ return {name:l, details:(bLines[i] || "").trim()}; });
+      document.getElementById("ccHeadline").value = "";
+      evSet = true;
+    } else if((d.body || "").trim()){
+      cc.events = [{name:hLines[0] || "", details:String(d.body || "")}];
+      document.getElementById("ccHeadline").value = "";
+      evSet = true;
+    }
+    if(!evSet || !cc.events.length) cc.events = [{name:"", details:""}];
+  }
+  ccBuildEventEditors();
   document.getElementById("ccSource").value = d.source || "";
   if(d.chanName){ document.getElementById("ccChanName").value = d.chanName; cc.nameTouched = true; }
   document.getElementById("ccChanHandle").value = d.chanHandle || "";
@@ -6222,7 +6531,7 @@ function ccApplyDraft(d){
   var srcToLoad = d.photo || d.sample || "";
   if(srcToLoad){
     var im = new Image();
-    im.onload = function(){ ccSetPhoto(im, srcToLoad); };
+    im.onload = function(){ ccSetPhoto(im, srcToLoad, true); };
     im.onerror = function(){ ccRender(); };
     im.src = srcToLoad;
   }
@@ -6270,6 +6579,7 @@ document.getElementById("ccClearDraftBtn").addEventListener("click", function(){
   panel.addEventListener("click", onEdit);
 })();
 /* Init + keep branding in sync when the section comes into view */
+ccBuildEventEditors();
 ccSyncBrand(); ccRender();
 window.addEventListener("resize", ccRender);
 if("IntersectionObserver" in window){
