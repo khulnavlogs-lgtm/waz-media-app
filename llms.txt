@@ -1,21 +1,23 @@
-# Waz Media
+# Waz Media — ইসলামিক পোস্টার মেকার
 
-> Waz Media is a free Islamic poster maker. Find a Quran verse, hadith or dua and turn it into a beautiful poster in a few clicks. Library: 2,297 verified sayings — 1,348 Quran verses, 905 authentic hadith, 30 duas and 14 quotes. Full Quran: 114 surahs, 6,236 ayahs, Arabic Uthmani text with Bangla translation. Hadith Books: Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta Malik, Nawawi 40, Hadith Qudsi and Dehlawi. Features: Poster Studio with paper themes (4:5, 1:1 and 9:16 posters), Bulk Pack weekly/monthly poster packs with ZIP download, Automatic Reels Maker for 9:16 vertical Quran reminder reels, 7-Day Planner, My Gallery, and Free/Pro plans. Content in Arabic and Bangla, menus in English.
+> Waz Media is a free Bangla-first Islamic poster maker from Khulna, Bangladesh. Find a Quran verse, hadith or dua and turn it into a beautiful poster in a few clicks, or build news/quiz/mahfil/prayer-times cards with 15 ready templates. Library: 3,150 verified sayings — 1,816 Quran verses, 1,239 authentic hadith, 69 duas and 26 quotes, each with its source reference. Full Quran: 114 surahs, 6,236 ayahs, Arabic Uthmani text with Bangla translation. Hadith Books: Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta Malik, Nawawi 40, Hadith Qudsi and Dehlawi. Also: Allah's 99 names with Bangla meanings, Islamic important dates, today's prayer times for Khulna, daily dua. Features: Poster Studio with paper themes (4:5, 1:1 and 9:16 posters), Custom Card with 15 templates (Single News, Daily Events, Breaking News, Quiz, Waz Mahfil, Prayer Times, Greeting, Weather, Quote/Hadith, Obituary, Notice, Opinion Poll, This Day in History, Offer/Price List) with 4K export, Bulk Pack weekly/monthly poster packs with ZIP download, 7-Day Planner, My Gallery, share buttons, installable PWA, and Free/Pro plans. Content in Arabic and Bangla.
 
 ## Sections
 
-- [Library — 2,297 verified sayings](https://khulnavlogs-lgtm.github.io/waz-media-app/#library)
+- [আজ খুলনায় — Khulna prayer times and daily dua](https://khulnavlogs-lgtm.github.io/waz-media-app/#today)
+- [Library — 3,150 verified sayings](https://khulnavlogs-lgtm.github.io/waz-media-app/#library)
 - [Full Quran — 114 surahs, 6,236 ayahs](https://khulnavlogs-lgtm.github.io/waz-media-app/#quran)
 - [Hadith Books — 10 books](https://khulnavlogs-lgtm.github.io/waz-media-app/#hadith)
+- [আল্লাহর ৯৯ নাম — 99 names of Allah](https://khulnavlogs-lgtm.github.io/waz-media-app/#names)
 - [Poster Studio](https://khulnavlogs-lgtm.github.io/waz-media-app/#studio)
+- [Custom Card — 15 templates](https://khulnavlogs-lgtm.github.io/waz-media-app/#custom)
 - [Bulk Pack — weekly and monthly poster packs](https://khulnavlogs-lgtm.github.io/waz-media-app/#bulk)
-- [Reels Maker — Quran reminder reels](https://khulnavlogs-lgtm.github.io/waz-media-app/#reels)
 - [7-Day Planner](https://khulnavlogs-lgtm.github.io/waz-media-app/#planner)
 - [My Gallery](https://khulnavlogs-lgtm.github.io/waz-media-app/#gallery)
 - [Pricing — Free and Pro](https://khulnavlogs-lgtm.github.io/waz-media-app/#pricing)
+- [FAQ — সাধারণ জিজ্ঞাসা](https://khulnavlogs-lgtm.github.io/waz-media-app/#faq)
 
 ## Optional
 
-- [About us](https://khulnavlogs-lgtm.github.io/waz-media-app/)
 - [Terms](https://khulnavlogs-lgtm.github.io/waz-media-app/)
 - [Privacy Policy](https://khulnavlogs-lgtm.github.io/waz-media-app/)

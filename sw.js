@@ -11,7 +11,7 @@
    old caches are deleted on activate. The page shows a Bangla
    "নতুন version এসেছে — refresh করুন" prompt when a new worker is
    waiting, and only then sends SKIP_WAITING. */
-var CACHE_VERSION = "waz-media-v3.5.0";
+var CACHE_VERSION = "waz-media-v3.6.0";
 var STATIC_CACHE = CACHE_VERSION + "-static";
 var PAGE_CACHE = CACHE_VERSION + "-page";
 var PRECACHE = [
