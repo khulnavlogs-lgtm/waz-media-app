@@ -793,9 +793,9 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
 .cc-tt-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .cc-tt-head h3{margin:0;font-size:19px}
 .cc-tt-head p{margin:0;font-size:13.5px;color:var(--muted);flex:1 1 300px;line-height:1.55}
-.cc-tt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:900px){.cc-tt-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.cc-tt-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.cc-tt-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1100px){.cc-tt-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.cc-tt-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 .cc-tt-card{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:0 1px 4px rgba(29,43,33,.05)}
 .cc-tt-card:hover{border-color:var(--accent)}
 .cc-tt-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
@@ -804,17 +804,44 @@ dialog{max-height:calc(100dvh - 40px); overflow:auto}
 .cc-tt-del{position:absolute;top:6px;right:6px;z-index:3;width:30px;height:30px;min-height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--danger);font-size:14px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
 .cc-tt-prev{border-radius:9px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;aspect-ratio:4/3.4}
 .cc-tt-prev .tp-media{flex:none;position:relative}
-.cc-tt-prev .tp-body{flex:1;min-height:0;padding:7px 8px 6px;display:flex;flex-direction:column;gap:4px}
-.cc-tt-prev .tp-badge{display:inline-block;align-self:flex-start;font-size:7.5px;font-weight:800;letter-spacing:.08em;color:#fff;padding:2px 6px;border-radius:999px;max-width:100%;white-space:nowrap;overflow:hidden}
+.cc-tt-prev .tp-body{flex:1;min-height:0;padding:6px 7px 5px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.cc-tt-prev .tp-badge{display:inline-block;align-self:flex-start;font-size:7.5px;font-weight:800;letter-spacing:.08em;color:#fff;padding:2px 6px;border-radius:999px;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-tt-prev .tp-title{height:7px;border-radius:99px;margin-top:2px}
 .cc-tt-prev .tp-title.short{width:62%}
-.cc-tt-prev .tp-ev{display:flex;gap:4px;align-items:flex-start;border:1px solid;border-radius:5px;padding:4px 5px}
+.cc-tt-prev .tp-ev{display:flex;gap:4px;align-items:flex-start;border:1px solid;border-radius:5px;padding:3px 4px}
 .cc-tt-prev .tp-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:1px}
 .cc-tt-prev .tp-lines{flex:1;min-width:0}
 .cc-tt-prev .tp-line{height:4.5px;border-radius:99px;margin-bottom:3px}
 .cc-tt-prev .tp-line.dim{opacity:.55}
 .cc-tt-prev .tp-foot{flex:none;display:flex;align-items:center;gap:5px;padding:4px 8px;font-size:7.5px;font-weight:800;letter-spacing:.1em}
 .cc-tt-prev .tp-foot i{width:11px;height:11px;border-radius:3px;flex:none}
+.cc-tt-prev .tp-opt{display:flex;align-items:center;gap:4px;font-size:8px;font-weight:800;line-height:1}
+.cc-tt-prev .tp-opt .tp-letter{width:11px;height:11px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid}
+.cc-tt-prev .tp-opt .tp-line{flex:1;margin:0}
+.cc-tt-prev .tp-opt.correct .tp-letter{color:#fff!important}
+.cc-tt-prev .tp-row{display:flex;align-items:center;gap:5px;font-size:8px;font-weight:700;line-height:1.25}
+.cc-tt-prev .tp-row .tp-line{flex:1;margin:0}
+.cc-tt-prev .tp-big{font-size:17px;font-weight:900;line-height:1.1}
+.cc-tt-prev .tp-center{text-align:center;align-self:center}
+.cc-tt-prev .tp-poll{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cc-tt-prev .tp-poll span{border:1px solid;border-radius:6px;padding:6px 2px;text-align:center;font-size:9px;font-weight:900}
+/* Quiz + structured-card editors: same block language as events */
+.cc-ev-block,.cc-q-block,.cc-row-block{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;margin:0 0 12px;cursor:default}
+.cc-ev-block.dragging,.cc-q-block.dragging,.cc-row-block.dragging{opacity:.45}
+.cc-ev-block.drag-over,.cc-q-block.drag-over,.cc-row-block.drag-over{outline:2px dashed var(--accent);outline-offset:2px}
+.cc-ev-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cc-ev-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;flex:none}
+.cc-ev-title{font-weight:800;color:var(--ink)}
+.cc-q-mode{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cc-q-mode button{border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:9px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:700;min-height:44px}
+.cc-q-mode button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cc-q-opt{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.cc-q-letter{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:900;background:var(--accent-soft)}
+.cc-q-correct{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:9px;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer;min-height:44px;white-space:nowrap}
+.cc-q-correct.active{background:#12805c;border-color:#12805c;color:#fff}
+.cc-special-fields{display:grid;gap:0}
+.cc-struct-select{width:100%}
+@media(max-width:420px){.cc-q-opt{grid-template-columns:32px minmax(0,1fr)}.cc-q-correct{grid-column:2;justify-self:start}.cc-q-letter{width:30px;height:30px}}
 .cc-panel-sec{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 .cc-panel-sec>h4{margin:0 0 10px;font-size:15px}
 .cc-color-row{display:flex;gap:10px;align-items:center}
@@ -1413,14 +1440,14 @@ select.sel{font-size:16px; min-height:46px; max-width:100%}
       <div class="cc-templates-top" id="ccTemplatesTop">
         <div class="cc-tt-head">
           <h3>টেমপ্লেট — Templates</h3>
-          <p>একটা টেমপ্লেটে চাপ দিলেই তার লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং আর গঠন (একক কার্ডে নম্বর ছাড়া / একাধিক ইভেন্টে নম্বরসহ বক্স) কার্ডে বসে যাবে — তারপর শুধু ছবি, শিরোনাম আর ডিটেইলস বদলেই ডাউনলোড। নিজের সেভ করা টেমপ্লেটও এখানেই পাশাপাশি দেখাবে, আর লগইন থাকলে সেগুলো আপনার অ্যাকাউন্টে থেকে যাবে।</p>
+          <p>একটা টেমপ্লেটে চাপ দিলেই তার লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং আর গঠন কার্ডে বসে যাবে — নিউজ, কুইজ, ওয়াজ মাহফিল, নামাজের সময়, শুভেচ্ছা, আবহাওয়া, হাদিস, শোক সংবাদ, বিজ্ঞপ্তি, পোল, ইতিহাস আর অফারসহ মোট ১৫টি তৈরি টেমপ্লেট। আপনার ছবি আর লেখা থেকে যাবে; শুধু দরকারি ঘরগুলো বদলেই ডাউনলোড। নিজের সেভ করা টেমপ্লেটও এখানেই পাশাপাশি দেখাবে, আর লগইন থাকলে সেগুলো আপনার অ্যাকাউন্টে থেকে যাবে।</p>
         </div>
         <div class="cc-tt-grid" id="ccTopTplGrid"></div>
       </div>
       <div class="cc-grid">
         <div class="panel">
           <h3>Design your card</h3>
-          <div class="cc-ver"><b>Custom Card v3.3</b><span>টেমপ্লেট, একাধিক ইভেন্ট বক্স, পেস্টে লাইন ব্রেক, ৫০% পর্যন্ত Zoom আর ছবির Undo — সব চালু আছে। নতুন অটো-ফিল: লেখা ছোট হলে হেডলাইন নিজে বড় হয়ে পুরো কার্ড ভরে যাবে, ফাঁকা জায়গা থাকবে না — প্রিভিউ আর 4K ডাউনলোড হুবহু একই হবে।</span></div>
+          <div class="cc-ver"><b>Custom Card v3.4</b><span>১৫টি তৈরি টেমপ্লেট — কুইজ/প্রশ্নোত্তর, ওয়াজ মাহফিল, নামাজের সময়, শুভেচ্ছা, আবহাওয়া, হাদিস, শোক সংবাদ, বিজ্ঞপ্তি, পোল, ইতিহাস ও অফারসহ। অটো-ফিলে লেখা ছোট হলে কার্ড নিজে বড় হয়ে ভরে যাবে, বেশি হলে ছোট/গ্রিড হয়ে বসবে — ফাঁকা জায়গা থাকবে না, প্রিভিউ আর 4K/2K ডাউনলোড হুবহু একই হবে।</span></div>
           <a class="btn btn-ghost btn-sm preview-jump" href="#ccPreview">See the live preview ↓</a>
 
           <div class="field">
@@ -1492,12 +1519,23 @@ select.sel{font-size:16px; min-height:46px; max-width:100%}
           </div>
 
           <div class="field">
-            <label>কার্ডের গঠন — Structure</label>
-            <div class="seg" id="ccStructSeg">
-              <button type="button" data-ccstruct="multi" class="active">একাধিক ইভেন্ট — নম্বরসহ বক্স</button>
-              <button type="button" data-ccstruct="single">একক খবর — নম্বর ছাড়া</button>
-            </div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">একক গঠনে শিরোনাম + ডিটেইলস নম্বর ছাড়াই বসে — Single News / Feature কার্ডের জন্য। আর কার্ডে ইভেন্ট মাত্র একটা থাকলে, যেকোনো গঠনেই নম্বর দেখায় না।</p>
+            <label for="ccStructSelect">কার্ডের গঠন — Structure</label>
+            <select class="sel cc-struct-select" id="ccStructSelect">
+              <option value="multi">একাধিক ইভেন্ট — নম্বরসহ বক্স</option>
+              <option value="single">একক খবর — নম্বর ছাড়া</option>
+              <option value="quiz">কুইজ / প্রশ্নোত্তর — প্রশ্ন + ক খ গ ঘ অপশন</option>
+              <option value="mahfil">ওয়াজ মাহফিল — বক্তা, তারিখ, সময়, স্থান</option>
+              <option value="prayer">নামাজের সময়সূচি — সময়ের টেবিল</option>
+              <option value="greeting">শুভেচ্ছা — বড় শুভেচ্ছা + দোয়া</option>
+              <option value="weather">আবহাওয়া — তাপমাত্রা ও অবস্থা</option>
+              <option value="quote">উক্তি / আজকের হাদিস — বড় উক্তি + সূত্র</option>
+              <option value="obituary">শোক সংবাদ — নাম, জানাজা ও দোয়া</option>
+              <option value="notice">বিজ্ঞপ্তি — ভর্তি / নিয়োগের পয়েন্ট</option>
+              <option value="poll">মতামত পোল — প্রশ্ন + দুটি অপশন</option>
+              <option value="history">ইতিহাসের এই দিনে — সালসহ পয়েন্ট</option>
+              <option value="offer">অফার / প্রাইস লিস্ট — সার্ভিস ও দাম</option>
+            </select>
+            <p id="ccStructHelp" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">একক গঠনে শিরোনাম + ডিটেইলস নম্বর ছাড়াই বসে — Single News / Feature কার্ডের জন্য। আর কার্ডে ইভেন্ট মাত্র একটা থাকলে নম্বর দেখায় না।</p>
           </div>
 
           <div class="field">
@@ -1509,11 +1547,27 @@ select.sel{font-size:16px; min-height:46px; max-width:100%}
             <textarea id="ccHeadline" rows="2">আজ খুলনায়</textarea>
             <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">কার্ডের একদম উপরে বড় করে দেখাবে — যেমন “আজ খুলনায়”। না চাইলে খালি রাখুন। টাইপ বা পেস্ট — দুই ক্ষেত্রেই লাইন ব্রেক ঠিক থাকবে, প্রিভিউ আর 4K ডাউনলোড দুই জায়গাতেই।</p>
           </div>
-          <div class="field">
+          <div class="field" id="ccEventsField">
             <label>ইভেন্টসমূহ — Events (সর্বোচ্চ ৬টি)</label>
             <div id="ccEventsList"></div>
             <button class="btn btn-primary btn-sm" id="ccAddEvent" type="button">＋ Add event — আরও ইভেন্ট যোগ করুন</button>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রতিটা ইভেন্ট কার্ডে নিজের আলাদা বক্সে বসবে — ইভেন্টের নাম বড় বোল্ড করে, ঠিক নিচে ছোট করে তার সময় ও জায়গা। তাই কোন ডিটেইলস কোন ইভেন্টের, পাঠক সহজেই বুঝবে। লেখা ছোট হলে হেডলাইন আর বক্স নিজে বড় হয়ে ছবির জায়গাসহ পুরো কার্ড ভরে যাবে — নিচে ফাঁকা জায়গা পড়ে থাকবে না; লেখা বেশি হলে ছবির জায়গা কমে লেখা ছোট হয়ে সবকিছু কার্ডের ভেতরে বসে যাবে — কিছু কাটা পড়বে না। পেস্ট করলেও লাইন ব্রেক হারাবে না।</p>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রতিটা ইভেন্ট কার্ডে নিজের আলাদা বক্সে বসবে — ইভেন্টের নাম বড় বোল্ড করে, ঠিক নিচে ছোট করে তার সময় ও জায়গা। লেখা ছোট হলে হেডলাইন আর বক্স নিজে বড় হয়ে পুরো কার্ড ভরে যাবে; লেখা বেশি হলে ছবির জায়গা কমে লেখা ছোট হয়ে সবকিছু কার্ডের ভেতরে বসে যাবে — কিছু কাটা পড়বে না। পেস্ট করলেও লাইন ব্রেক হারাবে না।</p>
+          </div>
+          <div class="field" id="ccQuizField" style="display:none">
+            <label>প্রশ্নসমূহ — Questions (সর্বোচ্চ ৬টি)</label>
+            <div class="seg" id="ccAnswersSeg" style="margin-bottom:8px">
+              <button type="button" data-ccanswers="hidden" class="active">উত্তর লুকান — কমেন্টে উত্তর নিন</button>
+              <button type="button" data-ccanswers="shown">সঠিক উত্তর দেখান — Answer key</button>
+            </div>
+            <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted)">উত্তর লুকানো থাকলে পোস্টারে শুধু প্রশ্ন আর ক খ গ ঘ অপশন যাবে, ক্যাপশনে কমেন্টে উত্তর চাওয়া হবে। উত্তর দেখালে সঠিক অপশন সবুজে হাইলাইট হবে আর ক্যাপশনে উত্তরমালা যাবে। প্রতিটা প্রশ্নে অপশনসহ কুইজ বা অপশন ছাড়া সরাসরি প্রশ্নোত্তর — দুটোই করা যায়।</p>
+            <div id="ccQuestionsList"></div>
+            <button class="btn btn-primary btn-sm" id="ccAddQuestion" type="button">＋ Add question — আরও প্রশ্ন যোগ করুন</button>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">প্রশ্ন কম হলে লেখা নিজে বড় হয়ে কার্ড ভরে যাবে; প্রশ্ন বেশি হলে লেখা ছোট হবে, Wide/Square সাইজে দুই কলামে বসবে। খালি অপশন পোস্টারে যাবে না।</p>
+          </div>
+          <div class="field" id="ccSpecialField" style="display:none">
+            <label id="ccSpecialTitle">কার্ডের তথ্য</label>
+            <div id="ccSpecialBody"></div>
+            <p id="ccSpecialHelp" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)"></p>
           </div>
           <div class="field">
             <label for="ccSource">স্থান / তথ্যসূত্র (ঐচ্ছিক)</label>
@@ -1596,7 +1650,7 @@ select.sel{font-size:16px; min-height:46px; max-width:100%}
               <button class="btn btn-ghost btn-sm" id="ccDuplicate" type="button">Duplicate card — কপি My Cards-এ রাখুন</button>
             </div>
             <div id="ccTplList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">সর্বোচ্চ ৪টি নিজের টেমপ্লেট সেভ করা যায়। টেমপ্লেটে লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং অন/অফ আর গঠন (একক / একাধিক) — সব সেভ হয়, আর সেভ করা টেমপ্লেটগুলো সেকশনের একদম উপরে প্রিভিউ কার্ড হিসেবেও দেখায়। টেমপ্লেট আর My Cards আপনার অ্যাকাউন্টে সেভ থাকে (লগইন থাকলে) — প্রতিদিন সকালে টেমপ্লেট খুলে শুধু ছবি, শিরোনাম আর আজকের ইভেন্ট বদলালেই কার্ড তৈরি।</p>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">সর্বোচ্চ ৪টি নিজের টেমপ্লেট সেভ করা যায়। টেমপ্লেটে লেআউট, থিম, সাইজ, ব্যাজ, ব্র্যান্ডিং অন/অফ, গঠন, কুইজের উত্তর দেখানো/লুকানো আর সব ঘরের লেখা সেভ হয়, আর সেভ করা টেমপ্লেটগুলো সেকশনের একদম উপরে প্রিভিউ কার্ড হিসেবেও দেখায়। টেমপ্লেট, My Cards আর অটো-সেভ ড্রাফট আপনার অ্যাকাউন্টে থাকে (লগইন থাকলে)।</p>
           </div>
 
           <div class="field" style="margin-bottom:0">
@@ -6040,10 +6094,14 @@ var CC_THEMES = [
   {name:"Midnight — গভীর রাত", accent:"#e2b13c", bg:"#151a17", fg:"#f2eee1", sub:"#b9b4a0", bar:"#0a0d0b", barFg:"#f2eee1"},
   {name:"Ocean — নীল", accent:"#0369a1", bg:"#eef4f8", fg:"#132a3e", sub:"#5f7a8f", bar:"#0b2f4a", barFg:"#ffffff"},
   {name:"Maroon — মেরুন", accent:"#7f1d2d", bg:"#fdf3ec", fg:"#33151a", sub:"#8a6a62", bar:"#4a0f1c", barFg:"#ffffff"},
-  {name:"Paper Gold — কাগজ ও সোনা", accent:"#b8892a", bg:"#f4efe1", fg:"#221d12", sub:"#7a7057", bar:"#221d12", barFg:"#f4efe1"}
+  {name:"Paper Gold — কাগজ ও সোনা", accent:"#b8892a", bg:"#f4efe1", fg:"#221d12", sub:"#7a7057", bar:"#221d12", barFg:"#f4efe1"},
+  {name:"Sober Grey — শোকের ধূসর", accent:"#4b5563", bg:"#f4f4f2", fg:"#1f2421", sub:"#666d68", bar:"#232825", barFg:"#f4f4f2"},
+  {name:"Royal Purple — রাজকীয় বেগুনি", accent:"#6d28d9", bg:"#f5f1ff", fg:"#241536", sub:"#6f6285", bar:"#2e1065", barFg:"#ffffff"},
+  {name:"Teal Fresh — টিল সবুজ", accent:"#0f766e", bg:"#effaf7", fg:"#12332f", sub:"#5b7a74", bar:"#0b3d38", barFg:"#ffffff"},
+  {name:"Warm Amber — উষ্ণ অ্যাম্বার", accent:"#c2410c", bg:"#fff7ed", fg:"#331a0d", sub:"#8a6a55", bar:"#431407", barFg:"#fff7ed"}
 ];
 var CC_DIMS = {r45:[3072,3840], r11:[3840,3840], r169:[3840,2160], r916:[2160,3840]};
-var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, showBrand:true, structure:"multi", tplActive:"", logoOwn:"", nameTouched:false, touched:false, draftRestored:false,
+var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, posX:50, posY:50, shade:55, headSize:100, showDate:true, showBrand:true, structure:"multi", showAnswers:false, headlineAuto:"আজ খুলনায়", tplActive:"", logoOwn:"", nameTouched:false, touched:false, draftRestored:false,
   font:"serif", bright:100, contrast:100, filter:"none", quality:"4k", safe:false, captionAuto:true,
   /* Seeded with the three preset photos so the "আগের ছবি" row and
      the Undo button are VISIBLE on first load, before any upload:
@@ -6054,8 +6112,51 @@ var cc = {layout:"hero", theme:0, ratio:"r45", img:null, imgSrc:"", zoom:100, po
     {name:"তুহিন হত্যার প্রতিবাদে ছাত্রদলের বিক্ষোভ মিছিল ও সমাবেশ", details:"দিনভর, ৫ দিনের কর্মসূচির ১ম দিন, খুলনা জেলা ও মহানগর ছাত্রদল"},
     {name:"আন্তর্জাতিক দুর্নীতিবিরোধী দিবসের আলোচনা সভা", details:"আজ, রূপসা উপজেলা পরিষদ হল"},
     {name:"কপিলমুনি মুক্ত দিবস", details:"আজ, কপিলমুনি, পাইকগাছা — ১৯৭১ সালে এই দিনে শত্রুমুক্ত হয়"}
-  ]};
+  ],
+  questions:[
+    {q:"ইসলামের প্রথম স্তম্ভ কোনটি?", mode:"options", options:["কালিমা","নামাজ","রোজা","হজ"], correct:0, answer:""},
+    {q:"কুরআনের সবচেয়ে বড় সূরা কোনটি?", mode:"options", options:["আল-ফাতিহা","আল-বাকারা","ইয়াসিন","আল-কাহফ"], correct:1, answer:""},
+    {q:"বাংলাদেশের জাতীয় ফুল কোনটি?", mode:"options", options:["গোলাপ","জবা","শাপলা","বেলি"], correct:2, answer:""}
+  ],
+  fields:{
+    mahfil:{speaker:"বক্তার নাম এখানে লিখুন", date:"শুক্রবার, তারিখ এখানে লিখুন", time:"বাদ মাগরিব", venue:"মাহফিলের স্থান এখানে লিখুন", organiser:"আয়োজকদের নাম এখানে লিখুন"},
+    prayer:{place:"খুলনা", dateLine:"আজকের সময়সূচি"},
+    greeting:{message:"আল্লাহ আপনার জীবনে শান্তি, রহমত ও বরকত দান করুন।", from:"— আপনার প্রিয়জন"},
+    weather:{place:"খুলনা", temp:"৩২°", condition:"আংশিক মেঘলা", max:"৩৪°", min:"২৬°", rain:"২০%", note:"বিকেলের দিকে হালকা বাতাস থাকতে পারে।"},
+    quote:{arabic:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", quote:"সকল কাজ নিয়তের উপর নির্ভরশীল।", source:"সহীহ বুখারী, হাদিস ১"},
+    obituary:{name:"মরহুমের নাম এখানে লিখুন", ageVillage:"বয়স ও গ্রাম/এলাকা এখানে লিখুন", death:"মৃত্যুর তারিখ ও সময় এখানে লিখুন", janaza:"জানাজার সময় ও স্থান এখানে লিখুন", dua:"আল্লাহ মরহুমকে জান্নাতুল ফেরদাউস নসিব করুন। আমিন।"},
+    notice:{institution:"খুলনা মডেল মাদরাসা", deadline:"আবেদনের শেষ তারিখ: ৩১ ডিসেম্বর", contact:"যোগাযোগ: 01XXXXXXXXX"},
+    poll:{optionA:"পক্ষে", optionB:"বিপক্ষে"},
+    history:{date:"১২ ডিসেম্বর"},
+    offer:{business:"আপনার ব্যবসার নাম", contact:"অর্ডার করতে কল করুন: 01XXXXXXXXX"}
+  },
+  rows:{
+    prayer:[
+      {label:"ফজর", time:"৫:১৫"}, {label:"সূর্যোদয়", time:"৬:৩৫"}, {label:"যোহর", time:"১২:০৫"},
+      {label:"আসর", time:"৩:৪৫"}, {label:"মাগরিব", time:"৫:২০"}, {label:"এশা", time:"৭:০০"},
+      {label:"জুম্মা", time:"১২:৩০"}
+    ],
+    notice:[
+      {point:"নতুন শিক্ষাবর্ষে ভর্তি চলছে"},
+      {point:"আসন সীমিত — আগে এলে আগে পাবেন"},
+      {point:"ভর্তির সময় জন্ম নিবন্ধন ও ছবি আনতে হবে"}
+    ],
+    history:[
+      {year:"১৯১১", point:"ব্রিটিশ ভারতের রাজধানী কলকাতা থেকে দিল্লিতে স্থানান্তরের ঘোষণা দেওয়া হয়"},
+      {year:"১৯৬৩", point:"কেনিয়া ব্রিটিশ শাসন থেকে স্বাধীনতা লাভ করে"},
+      {year:"২০০০", point:"যুক্তরাষ্ট্রের সুপ্রিম কোর্ট বুশ বনাম গোর মামলায় রায় দেন"}
+    ],
+    offer:[
+      {item:"ফেসবুক পোস্টার ডিজাইন", price:"৳২০০"},
+      {item:"লোগো ডিজাইন", price:"৳৫০০"},
+      {item:"ভিডিও এডিটিং", price:"৳৮০০"},
+      {item:"পেজ সেটআপ", price:"৳৩০০"}
+    ]
+  }};
 var CC_MAX_EVENTS = 6;
+var CC_MAX_QUESTIONS = 6;
+var CC_OPT_LETTERS = ["ক","খ","গ","ঘ"];
+var CC_STRUCTURES = ["multi","single","quiz","mahfil","prayer","greeting","weather","quote","obituary","notice","poll","history","offer"];
 /* Bengali font choices (item 8): the headline + event names render in
    the picked stack in the preview AND the canvas export. */
 var CC_FONTS = {
@@ -6085,6 +6186,139 @@ function ccBnNum(n){ return String(n).replace(/[0-9]/g, function(d){ return "০
    details typed. Empty editor rows never render an empty box. */
 function ccVisibleEvents(){
   return cc.events.filter(function(ev){ return ((ev.name || "").trim() || (ev.details || "").trim()); });
+}
+function ccVisibleQuestions(){
+  return cc.questions.filter(function(q){
+    return ((q.q || "").trim() || (q.answer || "").trim() || (q.options || []).some(function(o){ return (o || "").trim(); }));
+  });
+}
+function ccField(structure, key){
+  var f = cc.fields[structure] || {};
+  return (f[key] || "").trim();
+}
+function ccVisibleRows(structure){
+  return (cc.rows[structure] || []).filter(function(r){
+    return Object.keys(r || {}).some(function(k){ return String(r[k] || "").trim(); });
+  });
+}
+/* Structured-card schemas: one definition drives the editor fields,
+   the row editor, draft restore and the caption, so every template
+   persists and behaves the same way. */
+var CC_FIELD_SCHEMAS = {
+  mahfil:{title:"ওয়াজ মাহফিলের তথ্য", help:"শিরোনামে মাহফিলের নাম দিন। বক্তা একাধিক হলে প্রতিজনের নাম আলাদা লাইনে লিখুন। নমুনা লেখাগুলো বদলে নিজের তথ্য বসান।", fields:[
+    {key:"speaker", label:"বক্তা — Speaker(s)", type:"textarea", rows:2, placeholder:"যেমন: হাফেজ মাওলানা মোঃ …"},
+    {key:"date", label:"তারিখ — Date", placeholder:"যেমন: শুক্রবার, ২০ ডিসেম্বর"},
+    {key:"time", label:"সময় — Time", placeholder:"যেমন: বাদ মাগরিব"},
+    {key:"venue", label:"স্থান — Venue", placeholder:"যেমন: খুলনা জেলা স্টেডিয়াম মাঠ"},
+    {key:"organiser", label:"আয়োজনে — Organiser", placeholder:"যেমন: খুলনা ওলামা পরিষদ"}
+  ]},
+  prayer:{title:"নামাজের সময়সূচি", help:"স্থান ও তারিখের লাইন বদলান, তারপর প্রতিটা নামাজের সময় ঠিক করুন। সূর্যোদয় বা জুম্মা না চাইলে সেই সারি মুছে দিন; চাইলে আরও সারি যোগও করা যায়।", fields:[
+    {key:"place", label:"স্থান — Place", placeholder:"যেমন: খুলনা"},
+    {key:"dateLine", label:"তারিখের লাইন — Date line", placeholder:"যেমন: আজকের সময়সূচি"}
+  ], rows:{title:"নামাজ ও সময়", max:8, add:"＋ Add row — আরও সারি যোগ করুন", fields:[
+    {key:"label", label:"নাম", placeholder:"যেমন: ফজর"},
+    {key:"time", label:"সময়", placeholder:"যেমন: ৫:১৫"}
+  ]}},
+  greeting:{title:"শুভেচ্ছা কার্ডের লেখা", help:"শিরোনামে বড় শুভেচ্ছা লিখুন — জুম্মা মোবারক, ঈদ মোবারক বা রমজান মোবারক। নিচে ছোট দোয়া আর কার পক্ষ থেকে, তা বসান।", fields:[
+    {key:"message", label:"দোয়া / বার্তা — Dua / message", type:"textarea", rows:3, placeholder:"যেমন: আল্লাহ আপনার জীবনে শান্তি ও বরকত দান করুন।"},
+    {key:"from", label:"কার পক্ষ থেকে — From", placeholder:"যেমন: — আপনার প্রিয়জন"}
+  ]},
+  weather:{title:"আবহাওয়ার তথ্য", help:"তাপমাত্রা বড় করে দেখাবে। নমুনা মানগুলো বদলে আজকের আসল তথ্য বসান — সর্বোচ্চ, সর্বনিম্ন বা বৃষ্টির ঘর খালি রাখলে তা পোস্টারে যাবে না।", fields:[
+    {key:"place", label:"স্থান — Place", placeholder:"যেমন: খুলনা"},
+    {key:"temp", label:"তাপমাত্রা — Temperature", placeholder:"যেমন: ৩২°"},
+    {key:"condition", label:"অবস্থা — Condition", placeholder:"যেমন: আংশিক মেঘলা"},
+    {key:"max", label:"সর্বোচ্চ — Max", placeholder:"যেমন: ৩৪°"},
+    {key:"min", label:"সর্বনিম্ন — Min", placeholder:"যেমন: ২৬°"},
+    {key:"rain", label:"বৃষ্টির সম্ভাবনা — Rain chance", placeholder:"যেমন: ২০%"},
+    {key:"note", label:"ছোট নোট — Note", type:"textarea", rows:2, placeholder:"যেমন: বিকেলে হালকা বাতাস থাকতে পারে।"}
+  ]},
+  quote:{title:"উক্তি / হাদিসের লেখা", help:"উক্তিটা বড় করে বসবে। আরবি লাইন ঐচ্ছিক — খালি রাখলে দেখাবে না। সূত্র সবসময় লিখুন, যাতে পাঠক যাচাই করতে পারেন।", fields:[
+    {key:"arabic", label:"আরবি লাইন (ঐচ্ছিক) — Arabic", type:"textarea", rows:2, placeholder:"আরবি মূল লেখা"},
+    {key:"quote", label:"উক্তি — Quote", type:"textarea", rows:4, placeholder:"যেমন: সকল কাজ নিয়তের উপর নির্ভরশীল।"},
+    {key:"source", label:"সূত্র — Source / reference", placeholder:"যেমন: সহীহ বুখারী, হাদিস ১"}
+  ]},
+  obituary:{title:"শোক সংবাদের তথ্য", help:"সম্মানজনক, শান্ত রঙে কার্ড তৈরি হবে। নাম বড় করে দেখাবে; জানাজা বা দোয়ার ঘর খালি রাখলে তা যাবে না। নমুনা লেখা বদলে সঠিক তথ্য বসান।", fields:[
+    {key:"name", label:"মরহুম/মরহুমার নাম — Name", placeholder:"নাম এখানে লিখুন"},
+    {key:"ageVillage", label:"বয়স ও গ্রাম/এলাকা — Age / village", placeholder:"যেমন: বয়স ৭২ বছর · গল্লামারী, খুলনা"},
+    {key:"death", label:"মৃত্যুর তারিখ ও সময় — Death date/time", placeholder:"যেমন: আজ ভোর ৫টা ৩০ মিনিটে ইন্তেকাল করেছেন"},
+    {key:"janaza", label:"জানাজার সময় ও স্থান — Janaza", placeholder:"যেমন: বাদ যোহর, জামে মসজিদ মাঠ"},
+    {key:"dua", label:"দোয়ার লাইন — Dua", type:"textarea", rows:2, placeholder:"যেমন: আল্লাহ মরহুমকে জান্নাতুল ফেরদাউস নসিব করুন। আমিন।"}
+  ]},
+  notice:{title:"বিজ্ঞপ্তির তথ্য", help:"শিরোনামে বিজ্ঞপ্তির নাম দিন, প্রতিষ্ঠানের নাম বসান, তারপর মূল পয়েন্টগুলো একটা একটা করে যোগ করুন।", fields:[
+    {key:"institution", label:"প্রতিষ্ঠানের নাম — Institution", placeholder:"যেমন: খুলনা মডেল মাদরাসা"},
+    {key:"deadline", label:"শেষ তারিখ — Deadline", placeholder:"যেমন: আবেদনের শেষ তারিখ: ৩১ ডিসেম্বর"},
+    {key:"contact", label:"যোগাযোগ — Contact", placeholder:"যেমন: যোগাযোগ: 01XXXXXXXXX"}
+  ], rows:{title:"মূল পয়েন্টসমূহ", max:6, add:"＋ Add point — আরও পয়েন্ট যোগ করুন", fields:[
+    {key:"point", label:"পয়েন্ট", type:"textarea", rows:2, placeholder:"যেমন: নতুন শিক্ষাবর্ষে ভর্তি চলছে"}
+  ]}},
+  poll:{title:"পোলের অপশন", help:"শিরোনামে বড় প্রশ্নটা লিখুন। দুটি অপশন পাশাপাশি বসবে — পক্ষে/বিপক্ষে বা নিজের মতো নাম দিন। ক্যাপশনে কমেন্টে মতামত চাওয়া হবে।", fields:[
+    {key:"optionA", label:"প্রথম অপশন — Option 1", placeholder:"যেমন: পক্ষে"},
+    {key:"optionB", label:"দ্বিতীয় অপশন — Option 2", placeholder:"যেমন: বিপক্ষে"}
+  ]},
+  history:{title:"ইতিহাসের এই দিনে", help:"তারিখ বড় করে দেখাবে। প্রতিটা পয়েন্টে সাল আর ছোট ঘটনা লিখুন — সর্বোচ্চ ৪টি পয়েন্ট।", fields:[
+    {key:"date", label:"তারিখ — Date", placeholder:"যেমন: ১২ ডিসেম্বর"}
+  ], rows:{title:"ইতিহাসের পয়েন্টসমূহ", max:4, add:"＋ Add point — আরও পয়েন্ট যোগ করুন", fields:[
+    {key:"year", label:"সাল — Year", placeholder:"যেমন: ১৯৭১"},
+    {key:"point", label:"ঘটনা — Point", type:"textarea", rows:2, placeholder:"ছোট করে ঘটনাটা লিখুন"}
+  ]}},
+  offer:{title:"অফার / প্রাইস লিস্ট", help:"ব্যাজে অফারের কথা লিখুন (যেমন: ২০% ছাড়), ব্যবসার নাম বসান, তারপর সার্ভিস/পণ্য আর দাম একটা একটা করে যোগ করুন — সর্বোচ্চ ৬টি।", fields:[
+    {key:"business", label:"ব্যবসার নাম — Business name", placeholder:"যেমন: আপনার ব্যবসার নাম"},
+    {key:"contact", label:"ফোন / যোগাযোগ — Phone / contact", placeholder:"যেমন: অর্ডার করতে কল করুন: 01XXXXXXXXX"}
+  ], rows:{title:"সার্ভিস / পণ্য ও দাম", max:6, add:"＋ Add row — আরও সারি যোগ করুন", fields:[
+    {key:"item", label:"সার্ভিস / পণ্য", placeholder:"যেমন: ফেসবুক পোস্টার ডিজাইন"},
+    {key:"price", label:"দাম — Price", placeholder:"যেমন: ৳২০০"}
+  ]}}
+};
+var CC_STRUCT_HELP = {
+  multi:"একাধিক ইভেন্টে প্রতিটা ইভেন্ট নম্বরসহ আলাদা বক্সে বসে। মাত্র একটা ইভেন্ট থাকলে নম্বর দেখায় না।",
+  single:"একক গঠনে শিরোনাম + ডিটেইলস নম্বর ছাড়াই বসে — Single News / Feature কার্ডের জন্য।",
+  quiz:"কুইজে প্রতিটা প্রশ্ন নম্বরসহ বক্সে বসে, অপশন ক খ গ ঘ লেবেলে। উত্তর লুকিয়ে কমেন্টে উত্তর নিন, বা উত্তরমালা দেখান।",
+  mahfil:"ওয়াজ মাহফিলে বক্তা, তারিখ, সময়, স্থান আর আয়োজক — সব একটা পরিষ্কার তথ্য-বক্সে বসে।",
+  prayer:"নামাজের সময় পরিষ্কার টেবিলে বসে — সূর্যোদয় ও জুম্মা ঐচ্ছিক, না চাইলে সারি মুছে দিন।",
+  greeting:"শুভেচ্ছা কার্ডে শিরোনামটাই সবচেয়ে বড় — জুম্মা মোবারক, ঈদ মোবারক, রমজান মোবারক।",
+  weather:"আবহাওয়া কার্ডে তাপমাত্রা বড় করে, সঙ্গে অবস্থা, সর্বোচ্চ/সর্বনিম্ন আর বৃষ্টির সম্ভাবনা।",
+  quote:"উক্তি বড় করে বসে, উপরে ঐচ্ছিক আরবি লাইন, নিচে সূত্র।",
+  obituary:"শোক সংবাদে শান্ত, সম্মানজনক রঙ — নাম বড় করে, জানাজা ও দোয়ার লাইনসহ।",
+  notice:"বিজ্ঞপ্তিতে প্রতিষ্ঠান, মূল পয়েন্ট, শেষ তারিখ আর যোগাযোগ পরিষ্কারভাবে বসে।",
+  poll:"পোলে একটা বড় প্রশ্ন আর পাশাপাশি দুটি অপশন — ক্যাপশনে কমেন্টে মতামত চাওয়া হয়।",
+  history:"ইতিহাসের এই দিনে তারিখ বড় করে, নিচে সালসহ ২–৪টি পয়েন্ট।",
+  offer:"অফার কার্ডে ব্যবসার নাম, সার্ভিস/পণ্যের দামের তালিকা আর যোগাযোগের লাইন বসে।"
+};
+function ccNormalizeQuestion(q){
+  q = q || {};
+  var opts = Array.isArray(q.options) ? q.options.slice(0, 4) : [];
+  while(opts.length < 4) opts.push("");
+  var correct = (typeof q.correct === "number" && q.correct >= 0 && q.correct < 4) ? q.correct : -1;
+  return {q:q.q || "", mode:q.mode === "qa" ? "qa" : "options", options:opts.map(function(o){ return o || ""; }), correct:correct, answer:q.answer || ""};
+}
+function ccNormalizeFields(src){
+  var out = JSON.parse(JSON.stringify(cc.fields));
+  if(src && typeof src === "object"){
+    Object.keys(out).forEach(function(st){
+      if(src[st] && typeof src[st] === "object"){
+        Object.keys(out[st]).forEach(function(k){ if(typeof src[st][k] === "string") out[st][k] = src[st][k]; });
+      }
+    });
+  }
+  return out;
+}
+function ccNormalizeRows(src){
+  var out = JSON.parse(JSON.stringify(cc.rows));
+  if(src && typeof src === "object"){
+    Object.keys(out).forEach(function(st){
+      if(Array.isArray(src[st])){
+        var schema = CC_FIELD_SCHEMAS[st] && CC_FIELD_SCHEMAS[st].rows;
+        var max = schema ? schema.max : 6;
+        out[st] = src[st].slice(0, max).map(function(r){
+          var row = {};
+          (schema ? schema.fields : []).forEach(function(f){ row[f.key] = (r && typeof r[f.key] === "string") ? r[f.key] : ""; });
+          return row;
+        });
+        if(!out[st].length) out[st] = [{}];
+      }
+    });
+  }
+  return out;
 }
 /* 3+ events: bias the event type a little smaller; the layout
    engine then solves the exact scale so the stack fills the card. */
@@ -6150,6 +6384,182 @@ function ccBuildEventEditors(){
     add.textContent = full ? "সর্বোচ্চ ৬টি ইভেন্ট হয়ে গেছে" : "＋ Add event — আরও ইভেন্ট যোগ করুন";
   }
 }
+/* ---------- Quiz editor rows (question + ক খ গ ঘ options / Q&A) ---------- */
+function ccBlockHead(kind, i, total, title){
+  var head = document.createElement("div"); head.className = "cc-ev-head";
+  var grip = document.createElement("span"); grip.className = "cc-drag-handle"; grip.textContent = "⠿";
+  grip.setAttribute("data-cc-drag-" + kind, String(i));
+  grip.setAttribute("title", "টেনে ক্রম বদলান");
+  grip.setAttribute("aria-label", title + " টেনে সরান");
+  var num = document.createElement("span"); num.className = "cc-ev-num"; num.textContent = ccBnNum(i + 1);
+  var ttl = document.createElement("span"); ttl.className = "cc-ev-title"; ttl.textContent = title;
+  head.appendChild(grip); head.appendChild(num); head.appendChild(ttl);
+  var acts = document.createElement("div"); acts.className = "cc-ev-actions";
+  if(total > 1){
+    var up = document.createElement("button"); up.type = "button"; up.className = "cc-ev-act";
+    up.textContent = "↑"; up.setAttribute("data-cc-" + kind + "-move", String(i)); up.setAttribute("data-cc-dir", "-1");
+    up.setAttribute("aria-label", title + " উপরে নিন");
+    var dn = document.createElement("button"); dn.type = "button"; dn.className = "cc-ev-act";
+    dn.textContent = "↓"; dn.setAttribute("data-cc-" + kind + "-move", String(i)); dn.setAttribute("data-cc-dir", "1");
+    dn.setAttribute("aria-label", title + " নিচে নিন");
+    acts.appendChild(up); acts.appendChild(dn);
+  }
+  var dup = document.createElement("button"); dup.type = "button"; dup.className = "cc-ev-act";
+  dup.textContent = "কপি"; dup.setAttribute("data-cc-" + kind + "-dup", String(i));
+  dup.setAttribute("aria-label", title + " কপি করুন");
+  acts.appendChild(dup);
+  if(total > 1){
+    var rm = document.createElement("button"); rm.type = "button"; rm.className = "cc-ev-act cc-ev-remove";
+    rm.textContent = "মুছুন ✕"; rm.setAttribute("data-cc-" + kind + "-remove", String(i));
+    rm.setAttribute("aria-label", title + " মুছুন");
+    acts.appendChild(rm);
+  }
+  head.appendChild(acts);
+  return head;
+}
+function ccBuildQuestionEditors(){
+  var list = document.getElementById("ccQuestionsList"); if(!list) return;
+  list.innerHTML = "";
+  cc.questions.forEach(function(q, i){
+    var block = document.createElement("div"); block.className = "cc-q-block";
+    block.setAttribute("data-cc-qblock", String(i));
+    block.appendChild(ccBlockHead("q", i, cc.questions.length, "প্রশ্ন " + ccBnNum(i + 1)));
+    var lq = document.createElement("label"); lq.textContent = "প্রশ্ন — Question";
+    var tq = document.createElement("textarea"); tq.rows = 2; tq.value = q.q || "";
+    tq.setAttribute("data-cc-q", String(i)); tq.setAttribute("data-cc-qpart", "q");
+    tq.setAttribute("placeholder", "যেমন: কুরআনের সবচেয়ে বড় সূরা কোনটি?");
+    block.appendChild(lq); block.appendChild(tq);
+    var mode = document.createElement("div"); mode.className = "cc-q-mode";
+    [["options","অপশনসহ কুইজ — ক খ গ ঘ"],["qa","সরাসরি প্রশ্নোত্তর — অপশন ছাড়া"]].forEach(function(pair){
+      var b = document.createElement("button"); b.type = "button";
+      b.textContent = pair[1];
+      b.className = (q.mode === pair[0] || (pair[0] === "options" && q.mode !== "qa")) ? "active" : "";
+      b.setAttribute("data-cc-qmode", String(i)); b.setAttribute("data-cc-qmode-val", pair[0]);
+      mode.appendChild(b);
+    });
+    block.appendChild(mode);
+    if(q.mode === "qa"){
+      var la = document.createElement("label"); la.textContent = "উত্তর — Answer (উত্তর দেখালে পোস্টারে যাবে)";
+      var ta = document.createElement("textarea"); ta.rows = 2; ta.value = q.answer || "";
+      ta.setAttribute("data-cc-q", String(i)); ta.setAttribute("data-cc-qpart", "answer");
+      ta.setAttribute("placeholder", "যেমন: আল-বাকারা");
+      block.appendChild(la); block.appendChild(ta);
+    } else {
+      var lo = document.createElement("label"); lo.textContent = "অপশনসমূহ — সঠিক অপশনে “সঠিক” চাপুন";
+      block.appendChild(lo);
+      CC_OPT_LETTERS.forEach(function(letter, oi){
+        var row = document.createElement("div"); row.className = "cc-q-opt";
+        var chip = document.createElement("span"); chip.className = "cc-q-letter"; chip.textContent = letter;
+        var inp = document.createElement("input"); inp.type = "text"; inp.value = (q.options && q.options[oi]) || "";
+        inp.setAttribute("data-cc-q", String(i)); inp.setAttribute("data-cc-qopt", String(oi));
+        inp.setAttribute("placeholder", letter + " অপশন");
+        inp.setAttribute("aria-label", "প্রশ্ন " + ccBnNum(i + 1) + " অপশন " + letter);
+        var corr = document.createElement("button"); corr.type = "button";
+        corr.className = "cc-q-correct" + (q.correct === oi ? " active" : "");
+        corr.textContent = q.correct === oi ? "✓ সঠিক" : "সঠিক?";
+        corr.setAttribute("data-cc-qcorrect", String(i)); corr.setAttribute("data-cc-qcorrect-val", String(oi));
+        corr.setAttribute("aria-label", "অপশন " + letter + " সঠিক উত্তর হিসেবে চিহ্নিত করুন");
+        corr.setAttribute("aria-pressed", q.correct === oi ? "true" : "false");
+        row.appendChild(chip); row.appendChild(inp); row.appendChild(corr);
+        block.appendChild(row);
+      });
+    }
+    list.appendChild(block);
+  });
+  var add = document.getElementById("ccAddQuestion");
+  if(add){
+    var full = cc.questions.length >= CC_MAX_QUESTIONS;
+    add.disabled = full;
+    add.style.opacity = full ? ".5" : "";
+    add.textContent = full ? "সর্বোচ্চ ৬টি প্রশ্ন হয়ে গেছে" : "＋ Add question — আরও প্রশ্ন যোগ করুন";
+  }
+  var seg = document.getElementById("ccAnswersSeg");
+  if(seg){
+    var btns = seg.querySelectorAll("button");
+    for(var bi = 0; bi < btns.length; bi++) btns[bi].classList.toggle("active", btns[bi].getAttribute("data-ccanswers") === (cc.showAnswers ? "shown" : "hidden"));
+  }
+}
+/* ---------- Structured-card editor (mahfil / prayer / greeting / …) ----------
+   Fields come from CC_FIELD_SCHEMAS; row lists (prayer times, notice
+   points, history points, price rows) reuse the events block pattern:
+   drag handle, number, up/down, copy, remove, add. */
+function ccBuildSpecialEditor(){
+  var body = document.getElementById("ccSpecialBody"); if(!body) return;
+  var schema = CC_FIELD_SCHEMAS[cc.structure];
+  var titleEl = document.getElementById("ccSpecialTitle");
+  var helpEl = document.getElementById("ccSpecialHelp");
+  body.innerHTML = "";
+  if(!schema){ if(titleEl) titleEl.textContent = "কার্ডের তথ্য"; if(helpEl) helpEl.textContent = ""; return; }
+  if(titleEl) titleEl.textContent = schema.title;
+  if(helpEl) helpEl.textContent = schema.help || "";
+  var fieldsWrap = document.createElement("div"); fieldsWrap.className = "cc-special-fields";
+  schema.fields.forEach(function(f){
+    var wrap = document.createElement("div"); wrap.className = "field"; wrap.style.marginBottom = "12px";
+    var lab = document.createElement("label"); lab.textContent = f.label;
+    var inp;
+    if(f.type === "textarea"){ inp = document.createElement("textarea"); inp.rows = f.rows || 2; }
+    else { inp = document.createElement("input"); inp.type = "text"; }
+    inp.value = (cc.fields[cc.structure] && cc.fields[cc.structure][f.key]) || "";
+    inp.setAttribute("data-cc-field", cc.structure + "." + f.key);
+    if(f.placeholder) inp.setAttribute("placeholder", f.placeholder);
+    wrap.appendChild(lab); wrap.appendChild(inp);
+    fieldsWrap.appendChild(wrap);
+  });
+  body.appendChild(fieldsWrap);
+  if(schema.rows){
+    var rows = cc.rows[cc.structure] || [];
+    var rTitle = document.createElement("label");
+    rTitle.textContent = schema.rows.title + " (সর্বোচ্চ " + ccBnNum(schema.rows.max) + "টি)";
+    body.appendChild(rTitle);
+    var list = document.createElement("div"); list.id = "ccRowsList";
+    rows.forEach(function(row, i){
+      var block = document.createElement("div"); block.className = "cc-row-block";
+      block.setAttribute("data-cc-rowblock", String(i));
+      var rowName = schema.rows.title.replace(/সমূহ$/, "") + " " + ccBnNum(i + 1);
+      block.appendChild(ccBlockHead("row", i, rows.length, rowName));
+      schema.rows.fields.forEach(function(f){
+        var lab = document.createElement("label"); lab.textContent = f.label;
+        var inp;
+        if(f.type === "textarea"){ inp = document.createElement("textarea"); inp.rows = f.rows || 2; }
+        else { inp = document.createElement("input"); inp.type = "text"; }
+        inp.value = row[f.key] || "";
+        inp.setAttribute("data-cc-row", String(i)); inp.setAttribute("data-cc-rowpart", f.key);
+        if(f.placeholder) inp.setAttribute("placeholder", f.placeholder);
+        block.appendChild(lab); block.appendChild(inp);
+      });
+      list.appendChild(block);
+    });
+    body.appendChild(list);
+    var add = document.createElement("button"); add.type = "button";
+    add.className = "btn btn-primary btn-sm"; add.id = "ccAddRow";
+    var full = rows.length >= schema.rows.max;
+    add.disabled = full; add.style.opacity = full ? ".5" : "";
+    add.textContent = full ? "সর্বোচ্চ " + ccBnNum(schema.rows.max) + "টি হয়ে গেছে" : schema.rows.add;
+    body.appendChild(add);
+  }
+}
+function ccSyncStructureUI(){
+  var st = cc.structure;
+  var sel = document.getElementById("ccStructSelect");
+  if(sel && sel.value !== st) sel.value = st;
+  var help = document.getElementById("ccStructHelp");
+  if(help) help.textContent = CC_STRUCT_HELP[st] || "";
+  var evF = document.getElementById("ccEventsField");
+  var qF = document.getElementById("ccQuizField");
+  var spF = document.getElementById("ccSpecialField");
+  if(evF) evF.style.display = (st === "multi" || st === "single") ? "" : "none";
+  if(qF) qF.style.display = st === "quiz" ? "" : "none";
+  if(spF) spF.style.display = CC_FIELD_SCHEMAS[st] ? "" : "none";
+  if(st === "quiz") ccBuildQuestionEditors();
+  if(CC_FIELD_SCHEMAS[st]) ccBuildSpecialEditor();
+  var libBtn = document.getElementById("ccLibInsert");
+  if(libBtn){
+    libBtn.textContent = st === "quiz" ? "কার্ডে প্রশ্নোত্তর হিসেবে বসান"
+      : st === "quote" ? "কার্ডে উক্তি হিসেবে বসান"
+      : st === "greeting" ? "কার্ডে দোয়া হিসেবে বসান"
+      : "কার্ডে ইভেন্ট হিসেবে বসান";
+  }
+}
 function ccBrand(){ try{ return (typeof window.getWazBrand === "function") ? window.getWazBrand() : {custom:false, name:"Waz Media", handle:"@WazMedia", logo:"", color:""}; }catch(e){ return {custom:false, name:"Waz Media", handle:"@WazMedia", logo:"", color:""}; } }
 function ccLogoSrc(){ return cc.logoOwn || (ccBrand().custom ? ccBrand().logo : "") || ""; }
 var ccLogoImg = new Image();
@@ -6164,6 +6574,115 @@ function ccSyncBrand(){
   }
   ccRefreshLogoImg();
   ccMaybeRestoreDraft();
+}
+/* ---------- Render items: every structure becomes boxes ----------
+   The layout solver below only knows boxes with measured heights.
+   Each structure converts its fields into items (event, quiz, info
+   panel, prayer table, price list, poll options, quote, …) and the
+   same solver fills the card for all of them — short content scales
+   up, long content shrinks or grids, preview and export identical. */
+function ccInfoRows(pairs){
+  return pairs.filter(function(p){ return p[1]; }).map(function(p){ return {label:p[0], value:p[1]}; });
+}
+function ccRenderItems(){
+  var st = cc.structure;
+  if(st === "quiz"){
+    return ccVisibleQuestions().map(function(q){
+      return {kind:"quiz", q:(q.q || "").trim(), mode:q.mode === "qa" ? "qa" : "options",
+        options:(q.options || []).map(function(o, oi){ return {letter:CC_OPT_LETTERS[oi], text:(o || "").trim(), correct:q.correct === oi}; }).filter(function(o){ return o.text; }),
+        answer:(q.answer || "").trim()};
+    });
+  }
+  if(st === "mahfil"){
+    var rows = ccInfoRows([
+      ["বক্তা", ccField("mahfil","speaker")], ["তারিখ", ccField("mahfil","date")],
+      ["সময়", ccField("mahfil","time")], ["স্থান", ccField("mahfil","venue")],
+      ["আয়োজনে", ccField("mahfil","organiser")]
+    ]);
+    return rows.length ? [{kind:"panel", rows:rows, strongFirst:true}] : [];
+  }
+  if(st === "prayer"){
+    var items = [];
+    var place = ccField("prayer","place"), dateLine = ccField("prayer","dateLine");
+    var sub = [place, dateLine].filter(Boolean).join("  •  ");
+    if(sub) items.push({kind:"subtitle", text:sub});
+    var prows = ccVisibleRows("prayer").map(function(r){ return {label:(r.label || "").trim(), value:(r.time || "").trim()}; }).filter(function(r){ return r.label || r.value; });
+    if(prows.length) items.push({kind:"table", rows:prows});
+    return items;
+  }
+  if(st === "greeting"){
+    var msg = ccField("greeting","message"), from = ccField("greeting","from");
+    return (msg || from) ? [{kind:"message", text:msg, from:from}] : [];
+  }
+  if(st === "weather"){
+    return [{kind:"weather", place:ccField("weather","place"), temp:ccField("weather","temp"),
+      condition:ccField("weather","condition"), max:ccField("weather","max"), min:ccField("weather","min"),
+      rain:ccField("weather","rain"), note:ccField("weather","note")}].filter(function(it){
+        return it.place || it.temp || it.condition || it.max || it.min || it.rain || it.note;
+      });
+  }
+  if(st === "quote"){
+    var qq = ccField("quote","quote"), ar = ccField("quote","arabic"), src = ccField("quote","source");
+    return (qq || ar || src) ? [{kind:"quote", arabic:ar, text:qq, source:src}] : [];
+  }
+  if(st === "obituary"){
+    var oItems = [];
+    var nm = ccField("obituary","name");
+    if(nm) oItems.push({kind:"bigName", text:nm});
+    var orows = ccInfoRows([
+      ["", ccField("obituary","ageVillage")],
+      ["মৃত্যু", ccField("obituary","death")],
+      ["জানাজা", ccField("obituary","janaza")]
+    ]);
+    if(orows.length) oItems.push({kind:"panel", rows:orows});
+    var dua = ccField("obituary","dua");
+    if(dua) oItems.push({kind:"message", text:dua, from:"", small:true});
+    return oItems;
+  }
+  if(st === "notice"){
+    var nItems = [];
+    var inst = ccField("notice","institution");
+    if(inst) nItems.push({kind:"subtitle", text:inst});
+    ccVisibleRows("notice").forEach(function(r){
+      if((r.point || "").trim()) nItems.push({kind:"point", text:(r.point || "").trim()});
+    });
+    var nrows = ccInfoRows([["শেষ তারিখ", ccField("notice","deadline").replace(/^আবেদনের শেষ তারিখ:\s*/, "")], ["যোগাযোগ", ccField("notice","contact").replace(/^যোগাযোগ:\s*/, "")]]);
+    /* Keep the user's full deadline/contact wording when it already
+       carries its own label; the panel label above is the fallback. */
+    if(ccField("notice","deadline") && ccField("notice","deadline").indexOf("তারিখ") >= 0 && nrows[0]) nrows[0] = {label:"", value:ccField("notice","deadline")};
+    if(ccField("notice","contact") && ccField("notice","contact").indexOf("যোগাযোগ") >= 0 && nrows.length) nrows[nrows.length - 1] = {label:"", value:ccField("notice","contact")};
+    if(nrows.length) nItems.push({kind:"panel", rows:nrows});
+    return nItems;
+  }
+  if(st === "poll"){
+    var a = ccField("poll","optionA"), b = ccField("poll","optionB");
+    var opts = [];
+    if(a) opts.push({kind:"pollOpt", letter:"ক", text:a});
+    if(b) opts.push({kind:"pollOpt", letter:"খ", text:b});
+    return opts;
+  }
+  if(st === "history"){
+    var hItems = [];
+    var dt = ccField("history","date");
+    if(dt) hItems.push({kind:"bigDate", text:dt});
+    ccVisibleRows("history").forEach(function(r){
+      if((r.year || "").trim() || (r.point || "").trim()) hItems.push({kind:"historyPoint", year:(r.year || "").trim(), text:(r.point || "").trim()});
+    });
+    return hItems;
+  }
+  if(st === "offer"){
+    var fItems = [];
+    var biz = ccField("offer","business");
+    if(biz) fItems.push({kind:"subtitle", text:biz});
+    var frows = ccVisibleRows("offer").map(function(r){ return {label:(r.item || "").trim(), value:(r.price || "").trim()}; }).filter(function(r){ return r.label || r.value; });
+    if(frows.length) fItems.push({kind:"price", rows:frows});
+    var contact = ccField("offer","contact");
+    if(contact) fItems.push({kind:"panel", rows:[{label:"", value:contact}]});
+    return fItems;
+  }
+  return ccVisibleEvents().map(function(ev){
+    return {kind:"event", title:(ev.name || "").trim(), body:(ev.details || "").trim()};
+  });
 }
 /* ---------- Card layout engine — ONE engine for preview + export ----------
    The preview is a canvas drawn by ccDrawCard at screen size and the
@@ -6201,20 +6720,28 @@ function ccLayoutCard(ctx, W, H){
   var dateTxt = cc.showDate ? new Date().toLocaleDateString("bn-BD", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) : "";
   var metaTxt = [dateTxt, srcTxt].filter(Boolean).join("  •  ");
   var evs = ccVisibleEvents();
+  var items = ccRenderItems();
   var single = cc.structure === "single";
-  var showNums = cc.structure === "multi" && evs.length > 1;
-  var boxed = !single; /* multi structure: one box per event (a single
-     event still gets its box, just no number). Single structure
-     (Single News / Breaking / Feature): no box — an accent rule, the
-     name as a standfirst and the details as body copy, so the
-     headline stays clearly dominant. */
-  var cf = ccCountFactor(evs.length);
-  /* Wide-enough bodies lay the event boxes out in two columns: the
-     width stops being dead space inside full-width boxes and the
-     type can grow instead of shrinking to fit one tall column.
-     The search below tries both and keeps the better-balanced one. */
-  var colsEligible = boxed && !side && cc.ratio !== "r916" && evs.length >= 2 &&
-    (cc.ratio === "r169" || cc.ratio === "r11" || evs.length >= 4);
+  var quiz = cc.structure === "quiz";
+  var unboxed = single || cc.structure === "greeting" || cc.structure === "quote";
+  var pointCount = items.filter(function(it){ return it.kind === "point"; }).length;
+  var showNums = (cc.structure === "multi" && evs.length > 1) || quiz || (cc.structure === "notice" && pointCount > 1);
+  var boxed = !unboxed; /* multi/quiz/structured: one box per item.
+     Single / greeting / quote: no box — an accent rule and body
+     copy, so the headline or quote stays clearly dominant. */
+  var cf = ccCountFactor(Math.max(items.length, quiz ? items.length : evs.length));
+  if(quiz) cf = items.length <= 1 ? 1 : items.length === 2 ? 0.94 : items.length === 3 ? 0.86 : items.length === 4 ? 0.78 : 0.70;
+  /* Wide-enough bodies lay boxes out in two columns: the width stops
+     being dead space inside full-width boxes and the type can grow
+     instead of shrinking to fit one tall column. The search below
+     tries both and keeps the better-balanced one. Poll options are
+     always side by side; panels/tables stay full width (their rows
+     grid internally instead). */
+  var gridKinds = {event:1, quiz:1, point:1, historyPoint:1};
+  var gridItems = items.filter(function(it){ return gridKinds[it.kind]; }).length;
+  var colsEligible = boxed && !side && cc.ratio !== "r916" && gridItems >= 2 &&
+    (cc.ratio === "r169" || cc.ratio === "r11" || gridItems >= 4);
+  var forceCols = cc.structure === "poll" && items.length === 2 ? 2 : 0;
   var cols = 1;
   var hs = cc.headSize / 100;
   var hasPhoto = !!(cc.img && (cc.img.naturalWidth || cc.img.width));
@@ -6222,8 +6749,13 @@ function ccLayoutCard(ctx, W, H){
   var padBot = ccClamp(0.030 * H, 22 * u, 44 * u);
   var wideK = cc.ratio === "r169" ? 0.8 : 1;
   var headBase = (overlay ? 78 : side ? 64 : cc.ratio === "r169" ? 68 : 72) * u * wideK;
+  if(cc.structure === "greeting") headBase *= 1.22;
+  if(cc.structure === "poll") headBase *= 1.08;
+  if(cc.structure === "quote") headBase *= 0.78;
   var nameBase = (side ? 52 : 54) * u * cf;
+  if(quiz) nameBase = (side ? 44 : 46) * u * cf;
   var detBase = (single ? 34 : side ? 29 : 30) * u * cf;
+  if(cc.structure === "greeting" || cc.structure === "quote") detBase = 36 * u;
 
   var measureCache = {};
   function measure(s, bodyW){
@@ -6256,25 +6788,197 @@ function ccLayoutCard(ctx, W, H){
     var idxW = showNums ? chipR * 2 + 16 * u : 0;
     var boxPadX = 30 * u * gapScale, boxPadTop = 22 * u * gapScale, boxPadBot = 20 * u * gapScale;
     var colGap = 20 * u * gapScale;
-    var colW = cols === 2 ? (maxW - colGap) / 2 : maxW;
-    var boxes = evs.map(function(ev, bi){
-      var span = cols === 2 && evs.length % 2 === 1 && bi === evs.length - 1;
-      var boxW = span ? maxW : colW;
-      var evTextW = boxed ? boxW - boxPadX * 2 - idxW : maxW;
-      ctx.font = "800 " + namePx + "px " + ccFontStack();
-      var nl = (ev.name || "").trim() ? ccWrapText(ctx, (ev.name || "").trim(), evTextW) : [];
-      ctx.font = "500 " + detPx + "px 'Noto Sans Bengali',sans-serif";
-      var dl = (ev.details || "").trim() ? ccWrapText(ctx, (ev.details || "").trim(), evTextW) : [];
-      var inner = nl.length * nameLH + (nl.length && dl.length ? 10 * u * gapScale : 0) + dl.length * detLH;
-      var h = boxed ? boxPadTop + inner + boxPadBot
-                    : 7 * u + 20 * u * gapScale + inner;
-      return {nameLines:nl, detLines:dl, h:h, inner:inner, w:boxW, span:span};
+    var colW = cols > 1 ? (maxW - (cols - 1) * colGap) / cols : maxW;
+    var optPx = (side ? 31 : 33) * u * s * cf, optLH = optPx * 1.5;
+    var labelPx = 27 * u * s, labelLH = labelPx * 1.45;
+    var valuePx = 34 * u * s, valueLH = valuePx * 1.5;
+    var tablePx = 36 * u * s, tableLH = tablePx * 1.45;
+    var subtitlePx = 36 * u * s, subtitleLH = subtitlePx * 1.45;
+    function wrapAt(text, font, width){
+      if(!text) return [];
+      ctx.font = font;
+      return ccWrapText(ctx, text, Math.max(40 * u, width));
+    }
+    function measurePanelRows(panelRows, textW, strongFirst){
+      var innerCols = (panelRows.length >= 4 && textW > 760 * u && !side) ? 2 : 1;
+      var colInnerW = innerCols === 2 ? (textW - 28 * u * gapScale) / 2 : textW;
+      var perCol = Math.ceil(panelRows.length / innerCols);
+      var layouts = [], colHeights = [0, 0];
+      panelRows.forEach(function(r, ri){
+        var col = innerCols === 2 ? Math.floor(ri / perCol) : 0;
+        var stacked = !!r.label && colInnerW < 520 * u;
+        var labelW = r.label && !stacked ? Math.min(190 * u, colInnerW * 0.30) : 0;
+        var vPx = (strongFirst && ri === 0) ? valuePx * 1.18 : valuePx;
+        var vLH = vPx * 1.5;
+        var valueW = stacked || !r.label ? colInnerW : colInnerW - labelW - 18 * u;
+        var labelLines = r.label ? wrapAt(r.label, "800 " + labelPx + "px 'Noto Sans Bengali',sans-serif", stacked ? colInnerW : labelW) : [];
+        var valueLines = wrapAt(r.value, (strongFirst && ri === 0 ? "800 " : "600 ") + vPx + "px 'Noto Sans Bengali',sans-serif", valueW);
+        var h = stacked ? labelLines.length * labelLH + 4 * u + valueLines.length * vLH
+                        : Math.max(labelLines.length * labelLH, valueLines.length * vLH);
+        layouts.push({label:r.label, value:r.value, labelLines:labelLines, valueLines:valueLines,
+          labelW:labelW, valueW:valueW, stacked:stacked, col:col, colW:colInnerW, h:h, vPx:vPx, vLH:vLH});
+        colHeights[col] += h + (ri % perCol > 0 || (innerCols === 1 && ri > 0) ? 14 * u * gapScale : 0);
+      });
+      return {layouts:layouts, innerCols:innerCols, colW:colInnerW,
+        h:Math.max(colHeights[0], colHeights[1])};
+    }
+    function measureTableRows(tableRows, textW){
+      var innerCols = (tableRows.length >= 4 && textW > 760 * u && !side) ? 2 : 1;
+      var colInnerW = innerCols === 2 ? (textW - 28 * u * gapScale) / 2 : textW;
+      var perCol = Math.ceil(tableRows.length / innerCols);
+      var layouts = [], colHeights = [0, 0];
+      tableRows.forEach(function(r, ri){
+        var col = innerCols === 2 ? Math.floor(ri / perCol) : 0;
+        ctx.font = "800 " + tablePx + "px 'Noto Sans Bengali',sans-serif";
+        var valueW = Math.min(colInnerW * 0.42, Math.max(110 * u, ctx.measureText(r.value || "").width + 18 * u));
+        var labelW = colInnerW - valueW - 16 * u;
+        var labelLines = wrapAt(r.label, "700 " + tablePx + "px 'Noto Sans Bengali',sans-serif", labelW);
+        var valueLines = wrapAt(r.value, "800 " + tablePx + "px 'Noto Sans Bengali',sans-serif", valueW);
+        var h = Math.max(labelLines.length, valueLines.length, 1) * tableLH + 18 * u * gapScale;
+        layouts.push({label:r.label, value:r.value, labelLines:labelLines, valueLines:valueLines,
+          labelW:labelW, valueW:valueW, col:col, colW:colInnerW, h:h});
+        colHeights[col] += h;
+      });
+      return {layouts:layouts, innerCols:innerCols, colW:colInnerW,
+        h:Math.max(colHeights[0], colHeights[1])};
+    }
+    var spanKinds = {subtitle:1, bigName:1, bigDate:1, panel:1, table:1, price:1, weather:1, message:1, quote:1};
+    var gridSeen = 0;
+    var boxes = items.map(function(it, bi){
+      var isGrid = !!gridKinds[it.kind] || it.kind === "pollOpt";
+      var gridIndex = isGrid ? gridSeen++ : -1;
+      var span = cols > 1 && (!isGrid || !!spanKinds[it.kind] ||
+        (gridItems % cols === 1 && gridIndex === gridItems - 1 && cc.structure !== "poll"));
+      var boxW = cols > 1 && !span ? colW : maxW;
+      var drawBox = boxed && !spanKinds[it.kind] || it.kind === "panel" || it.kind === "table" || it.kind === "price" || it.kind === "weather";
+      if(it.kind === "subtitle" || it.kind === "bigName" || it.kind === "bigDate" || it.kind === "message" || it.kind === "quote") drawBox = false;
+      var numW = (showNums && (it.kind === "event" || it.kind === "quiz" || it.kind === "point")) ? idxW : 0;
+      var textW = drawBox ? boxW - boxPadX * 2 - numW : boxW;
+      var box = {item:it, kind:it.kind, w:boxW, span:span, drawBox:drawBox, numW:numW, textW:textW};
+      var inner = 0;
+      if(it.kind === "event"){
+        box.nameLines = wrapAt(it.title, "800 " + namePx + "px " + ccFontStack(), textW);
+        box.detLines = wrapAt(it.body, "500 " + detPx + "px 'Noto Sans Bengali',sans-serif", textW);
+        inner = box.nameLines.length * nameLH + (box.nameLines.length && box.detLines.length ? 10 * u * gapScale : 0) + box.detLines.length * detLH;
+      } else if(it.kind === "quiz"){
+        box.qLines = wrapAt(it.q, "800 " + namePx + "px " + ccFontStack(), textW);
+        inner = box.qLines.length * nameLH;
+        if(it.mode === "qa"){
+          box.answerLines = cc.showAnswers && it.answer
+            ? wrapAt("উত্তর: " + it.answer, "700 " + valuePx + "px 'Noto Sans Bengali',sans-serif", textW) : [];
+          if(box.answerLines.length) inner += (box.qLines.length ? 14 * u * gapScale : 0) + box.answerLines.length * valueLH;
+        } else {
+          var chipD = 40 * u * ccClamp(s, 0.58, 1.3);
+          box.chipD = chipD;
+          /* Two or more questions: options sit in a ২×২ grid (ক খ /
+             গ ঘ) instead of one tall list — the width stops being
+             dead space and the type stays readable instead of
+             shrinking to fit four stacked rows per question. A
+             single-question card keeps the tall list and scales up. */
+          box.optCols = (it.options.length >= 3 && items.length >= 2 && textW >= 200 * u) ? 2 : 1;
+          box.optColW = box.optCols === 2 ? (textW - 18 * u * gapScale) / 2 : textW;
+          box.optLayouts = it.options.map(function(o, oi){
+            var lines = wrapAt(o.text, "600 " + optPx + "px 'Noto Sans Bengali',sans-serif", box.optColW - chipD - 16 * u - (cc.showAnswers && o.correct ? 38 * u : 0));
+            return {letter:o.letter, text:o.text, correct:o.correct, lines:lines,
+              col:box.optCols === 2 ? oi % 2 : 0, row:box.optCols === 2 ? Math.floor(oi / 2) : oi,
+              h:Math.max(lines.length * optLH, chipD) + 6 * u * gapScale};
+          });
+          box.optRowHeights = [];
+          box.optLayouts.forEach(function(o){
+            box.optRowHeights[o.row] = Math.max(box.optRowHeights[o.row] || 0, o.h);
+          });
+          if(box.optLayouts.length){
+            inner += (box.qLines.length ? 12 * u * gapScale : 0)
+              + box.optRowHeights.reduce(function(a, h){ return a + h; }, 0)
+              + (box.optRowHeights.length - 1) * 8 * u * gapScale;
+          }
+        }
+      } else if(it.kind === "panel"){
+        var pm = measurePanelRows(it.rows, textW, it.strongFirst);
+        box.rowLayouts = pm.layouts; box.innerCols = pm.innerCols; box.innerColW = pm.colW;
+        inner = pm.h;
+      } else if(it.kind === "table" || it.kind === "price"){
+        var tm = measureTableRows(it.rows, textW);
+        box.rowLayouts = tm.layouts; box.innerCols = tm.innerCols; box.innerColW = tm.colW;
+        inner = tm.h;
+      } else if(it.kind === "subtitle"){
+        box.lines = wrapAt(it.text, "800 " + subtitlePx + "px " + ccFontStack(), textW);
+        inner = box.lines.length * subtitleLH;
+      } else if(it.kind === "bigName" || it.kind === "bigDate"){
+        box.bigPx = (it.kind === "bigName" ? 62 : 66) * u * s;
+        box.lines = wrapAt(it.text, "800 " + box.bigPx + "px " + ccFontStack(), textW);
+        inner = box.lines.length * box.bigPx * 1.35 + 18 * u * gapScale;
+      } else if(it.kind === "message"){
+        box.msgPx = (it.small ? 34 : 40) * u * s;
+        box.lines = wrapAt(it.text, "600 " + box.msgPx + "px " + ccFontStack(), textW);
+        box.fromLines = wrapAt(it.from, "700 " + valuePx + "px 'Noto Sans Bengali',sans-serif", textW);
+        inner = box.lines.length * box.msgPx * 1.55
+          + (box.lines.length && box.fromLines.length ? 16 * u * gapScale : 0)
+          + box.fromLines.length * valueLH;
+      } else if(it.kind === "quote"){
+        box.arPx = 46 * u * s;
+        box.quotePx = 47 * u * s;
+        box.arLines = wrapAt(it.arabic, "700 " + box.arPx + "px Amiri,serif", textW);
+        box.lines = wrapAt(it.text, "700 " + box.quotePx + "px " + ccFontStack(), textW);
+        box.sourceLines = wrapAt(it.source ? "— " + it.source : "", "700 " + valuePx + "px 'Noto Sans Bengali',sans-serif", textW);
+        inner = box.arLines.length * box.arPx * 1.7
+          + (box.arLines.length && box.lines.length ? 18 * u * gapScale : 0)
+          + box.lines.length * box.quotePx * 1.55
+          + (box.lines.length && box.sourceLines.length ? 18 * u * gapScale : 0)
+          + box.sourceLines.length * valueLH;
+      } else if(it.kind === "weather"){
+        box.placeLines = wrapAt(it.place, "800 " + subtitlePx + "px " + ccFontStack(), textW);
+        box.tempPx = 118 * u * s;
+        box.tempLines = wrapAt(it.temp, "800 " + box.tempPx + "px 'Noto Sans Bengali',sans-serif", textW);
+        box.condLines = wrapAt(it.condition, "700 " + valuePx * 1.1 + "px 'Noto Sans Bengali',sans-serif", textW);
+        box.stats = [["সর্বোচ্চ", it.max], ["সর্বনিম্ন", it.min], ["বৃষ্টি", it.rain]].filter(function(p){ return p[1]; })
+          .map(function(p){
+            return {label:p[0], value:p[1],
+              valueLines:wrapAt(p[1], "800 " + tablePx + "px 'Noto Sans Bengali',sans-serif", textW / 3 - 16 * u)};
+          });
+        box.noteLines = wrapAt(it.note, "500 " + detPx + "px 'Noto Sans Bengali',sans-serif", textW);
+        inner = box.placeLines.length * subtitleLH
+          + (box.placeLines.length && box.tempLines.length ? 8 * u * gapScale : 0)
+          + box.tempLines.length * box.tempPx * 1.15
+          + (box.tempLines.length && box.condLines.length ? 6 * u * gapScale : 0)
+          + box.condLines.length * valuePx * 1.1 * 1.45
+          + (box.stats.length ? 20 * u * gapScale + labelLH + Math.max.apply(null, box.stats.map(function(st){ return Math.max(1, st.valueLines.length); })) * tableLH : 0)
+          + (box.noteLines.length ? 16 * u * gapScale + box.noteLines.length * detLH : 0);
+      } else if(it.kind === "pollOpt"){
+        box.pollPx = 50 * u * s;
+        box.chipD = 46 * u * ccClamp(s, 0.75, 1.3);
+        box.lines = wrapAt(it.text, "800 " + box.pollPx + "px " + ccFontStack(), textW);
+        inner = box.chipD + 14 * u * gapScale + box.lines.length * box.pollPx * 1.35;
+      } else if(it.kind === "point"){
+        box.lines = wrapAt(it.text, "700 " + valuePx + "px 'Noto Sans Bengali',sans-serif", textW);
+        inner = Math.max(box.lines.length * valueLH, showNums ? chipR * 2 : 0);
+      } else if(it.kind === "historyPoint"){
+        box.yearW = it.year ? Math.min(150 * u, textW * 0.28) : 0;
+        box.yearLines = wrapAt(it.year, "800 " + valuePx + "px 'Noto Sans Bengali',sans-serif", box.yearW || textW);
+        box.lines = wrapAt(it.text, "600 " + valuePx + "px 'Noto Sans Bengali',sans-serif", textW - (box.yearW ? box.yearW + 18 * u : 0));
+        inner = Math.max(box.yearLines.length * valueLH, box.lines.length * valueLH);
+      }
+      box.inner = inner;
+      box.h = drawBox ? boxPadTop + inner + boxPadBot
+            : unboxed && it.kind === "event" ? 7 * u + 20 * u * gapScale + inner
+            : inner;
+      return box;
     });
     var rows = [];
-    for(var ri = 0; ri < boxes.length; ri += cols){
-      var rowBoxes = boxes.slice(ri, ri + cols);
-      rows.push({boxes:rowBoxes, start:ri,
-        h:Math.max.apply(null, rowBoxes.map(function(b){ return b.h; }))});
+    for(var ri2 = 0; ri2 < boxes.length;){
+      var first = boxes[ri2];
+      if(cols > 1 && !first.span){
+        var group = [first];
+        while(group.length < cols && ri2 + group.length < boxes.length && !boxes[ri2 + group.length].span){
+          group.push(boxes[ri2 + group.length]);
+        }
+        rows.push({boxes:group, start:ri2,
+          h:Math.max.apply(null, group.map(function(b){ return b.h; }))});
+        ri2 += group.length;
+      } else {
+        rows.push({boxes:[first], start:ri2, h:first.h});
+        ri2 += 1;
+      }
     }
     var metaFont = 25 * u * ccClamp(s, 0.78, 1.25) * wideK, metaH = 0;
     if(metaTxt){
@@ -6295,16 +6999,23 @@ function ccLayoutCard(ctx, W, H){
       badgeFont:badgeFont, badgeH:badgeH, badgeW:badgeW, badgeScale:badgeScale * wideK,
       headPx:headPx, headLH:headLH, headLines:headLines,
       namePx:namePx, nameLH:nameLH, detPx:detPx, detLH:detLH,
+      optPx:optPx, optLH:optLH, labelPx:labelPx, labelLH:labelLH,
+      valuePx:valuePx, valueLH:valueLH, tablePx:tablePx, tableLH:tableLH,
+      subtitlePx:subtitlePx, subtitleLH:subtitleLH,
       chipR:chipR, idxW:idxW, boxPadX:boxPadX, boxPadTop:boxPadTop, boxPadBot:boxPadBot,
       boxes:boxes, rows:rows, colGap:colGap, metaFont:metaFont, metaH:metaH,
       badgeGap:badgeGap, headGap:headGap, boxGap:boxGap, metaGap:metaGap, total:total};
   }
 
-  var sMax = single ? 2.05 : 1.8;
+  var sMax = unboxed ? 2.05 : 1.8;
   if(overlay) sMax = Math.min(sMax, cc.ratio === "r916" ? 2.05 : 1.78);
-  var sPref = evs.length >= 5 ? 0.98 : evs.length === 4 ? 1.0 : evs.length === 3 ? 1.06 : evs.length === 2 ? 1.15 : 1.22;
+  var contentCount = Math.max(items.length, evs.length);
+  var sPref = contentCount >= 5 ? 0.98 : contentCount === 4 ? 1.0 : contentCount === 3 ? 1.06 : contentCount === 2 ? 1.15 : 1.22;
   if(single) sPref = 1.25;
-  if(overlay) sPref = 1.15;
+  if(quiz) sPref = items.length >= 5 ? 0.92 : items.length === 4 ? 0.98 : items.length === 3 ? 1.04 : items.length === 2 ? 1.14 : 1.24;
+  if(cc.structure === "prayer" || cc.structure === "offer") sPref = 1.08;
+  if(cc.structure === "greeting" || cc.structure === "quote" || cc.structure === "poll") sPref = 1.22;
+  if(overlay) sPref = Math.min(sPref, 1.15);
   function solveS(bodyW, availH){
     var mHi = measure(sMax, bodyW);
     if(mHi.total <= availH) return {m:mHi, leftover:availH - mHi.total, overflow:false};
@@ -6327,7 +7038,7 @@ function ccLayoutCard(ctx, W, H){
     availH = 0.76 * contentH - padBot;
     best = solveS(W, availH);
     if(best.overflow){ availH = 0.94 * contentH - padBot; best = solveS(W, availH); }
-    best.score = Math.abs(Math.log(best.m.s / sPref)) + (best.overflow ? 2 : 0);
+    best.score = Math.abs(Math.log(best.m.s / sPref)) + (best.overflow ? 2 + Math.max(0, Math.log(best.m.total / Math.max(1, availH))) : 0);
   } else if(side){
     availH = contentH - padTop - padBot;
     var wfMax = hasPhoto ? 0.52 : 0.42;
@@ -6335,7 +7046,7 @@ function ccLayoutCard(ctx, W, H){
       var bw = W * (1 - wf);
       var r = solveS(bw, availH);
       var score = Math.abs(Math.log(r.m.s / sPref)) + 0.95 * Math.abs(wf - 0.42)
-        + 0.9 * (r.leftover / availH) + (r.overflow ? 2 : 0);
+        + 0.9 * (r.leftover / availH) + (r.overflow ? 2 + Math.max(0, Math.log(r.m.total / Math.max(1, availH))) : 0);
       if(!best || score < best.score){ best = r; best.score = score; frac = wf; bodyW = bw; }
     }
     media = {x:0, y:0, w:W * frac, h:contentH};
@@ -6343,8 +7054,10 @@ function ccLayoutCard(ctx, W, H){
   } else {
     /* Stacked: photo on top (hero, and split on Story). The photo
        share adapts to the content instead of the old fixed table. */
-    var fDef = cc.ratio === "r169" ? (evs.length >= 2 ? 0.36 : 0.46) : cc.ratio === "r916" ? 0.46 : 0.50;
-    var fMin = (cc.ratio === "r169" || (evs.length >= 5 && cc.ratio !== "r916")) ? 0.20 : 0.24;
+    var fDef = cc.ratio === "r169" ? (contentCount >= 2 ? 0.36 : 0.46) : cc.ratio === "r916" ? 0.46 : 0.50;
+    if(cc.structure === "greeting" || cc.structure === "quote" || cc.structure === "poll") fDef = cc.ratio === "r169" ? 0.44 : 0.54;
+    if(quiz || cc.structure === "prayer" || cc.structure === "offer" || cc.structure === "notice") fDef = cc.ratio === "r169" ? 0.30 : cc.ratio === "r916" ? 0.38 : 0.40;
+    var fMin = (cc.ratio === "r169" || (contentCount >= 5 && cc.ratio !== "r916") || quiz || cc.structure === "prayer") ? 0.20 : 0.24;
     var fMax = cc.ratio === "r169" ? 0.58 : cc.ratio === "r11" ? 0.60 : 0.63;
     if(!hasPhoto) fMax = Math.min(fMax, 0.44);
     for(var f = fMin; f <= fMax + 0.001; f += 0.025){
@@ -6355,7 +7068,7 @@ function ccLayoutCard(ctx, W, H){
       var aspect = W / Math.max(1, contentH * f);
       var score2 = Math.abs(Math.log(r2.m.s / sPref)) + 0.95 * Math.abs(f - fDef)
         + 0.22 * Math.max(0, Math.log(aspect / (cc.ratio === "r169" ? 4.6 : 3.4)))
-        + 0.9 * (r2.leftover / Math.max(1, av)) + (r2.overflow ? 2 : 0);
+        + 0.9 * (r2.leftover / Math.max(1, av)) + (r2.overflow ? 2 + Math.max(0, Math.log(r2.m.total / Math.max(1, av))) : 0);
       if(!best || score2 < best.score){ best = r2; best.score = score2; frac = f; availH = av; }
     }
     media = {x:0, y:0, w:W, h:contentH * frac};
@@ -6363,11 +7076,20 @@ function ccLayoutCard(ctx, W, H){
   }
   return {media:media, bodyX:bodyX, bodyY:bodyY, bodyW:bodyW, availH:availH, best:best, frac:frac};
   }
+  if(forceCols) cols = forceCols;
   var lay = searchLayout();
-  if(colsEligible){
-    cols = 2;
-    var lay2 = searchLayout();
-    if(lay2.best.score < lay.best.score - 0.02) lay = lay2; else cols = 1;
+  if(colsEligible && !forceCols){
+    /* Wide cards with six grid items (6 questions, 6 notice points,
+       6 events) also try three columns — two columns of three tall
+       boxes shrink the type far more than three columns of two. */
+    var maxCols = (cc.ratio === "r169" && gridItems >= 6 && gridItems % 3 === 0) ? 3 : 2;
+    var bestCols = 1;
+    for(var tryCols = 2; tryCols <= maxCols; tryCols++){
+      cols = tryCols;
+      var layTry = searchLayout();
+      if(layTry.best.score < lay.best.score - 0.02){ lay = layTry; bestCols = tryCols; }
+    }
+    cols = bestCols;
   }
   var media = lay.media, bodyX = lay.bodyX, bodyY = lay.bodyY, bodyW = lay.bodyW,
       availH = lay.availH, best = lay.best, frac = lay.frac;
@@ -6376,6 +7098,7 @@ function ccLayoutCard(ctx, W, H){
      zone remains: top breathing room, section gaps, event-box gaps
      and padding, and the space above the date line all share it. */
   var m = best.m, extra = best.leftover;
+  var drawRows = m.rows.filter(function(r){ return r.boxes.some(function(b){ return b.drawBox; }); }).length;
   var add = {top:0, badgeGap:0, headGap:0, boxGap:0, boxPadV:0, metaGap:0};
   if(extra > 0.5){
     var parts = [];
@@ -6383,7 +7106,7 @@ function ccLayoutCard(ctx, W, H){
     if(m.badgeGap) parts.push({k:"badgeGap", w:0.5, cap:60 * u});
     if(m.headGap) parts.push({k:"headGap", w:0.7, cap:80 * u});
     if(m.rows.length > 1) parts.push({k:"boxGap", w:1.1 * (m.rows.length - 1), cap:100 * u, per:m.rows.length - 1});
-    if(boxed && m.rows.length) parts.push({k:"boxPadV", w:0.6 * m.rows.length, cap:42 * u, per:m.rows.length});
+    if(drawRows) parts.push({k:"boxPadV", w:0.6 * drawRows, cap:42 * u, per:drawRows});
     if(m.metaGap) parts.push({k:"metaGap", w:0.9, cap:125 * u});
     var rest = extra, guard = 0;
     while(rest > 0.5 && parts.length && guard++ < 12){
@@ -6408,11 +7131,11 @@ function ccLayoutCard(ctx, W, H){
   }
   var insideExtra = add.badgeGap + add.headGap
     + add.boxGap * Math.max(0, m.rows.length - 1)
-    + add.boxPadV * (boxed ? m.rows.length : 0) + add.metaGap;
+    + add.boxPadV * drawRows + add.metaGap;
   return {th:th, accent:accent, u:u, barH:barH, contentH:contentH,
     overlay:overlay, side:side, media:media, bodyX:bodyX, bodyY:bodyY, bodyW:bodyW,
     padTop:padTop, padBot:padBot, m:m, add:add, insideExtra:insideExtra,
-    badgeTxt:badgeTxt, metaTxt:metaTxt, evs:evs, single:single,
+    badgeTxt:badgeTxt, metaTxt:metaTxt, evs:evs, items:items, single:single,
     showNums:showNums, boxed:boxed, hasPhoto:hasPhoto,
     /* Warn also when everything technically fits but only by
        shrinking the type below a readable size in the feed. */
@@ -6495,48 +7218,250 @@ function ccDrawCard(ctx, W, H){
   }
   if(m.headLines.length){
     ctx.font = "800 " + m.headPx + "px " + ccFontStack(); ctx.fillStyle = ink;
-    m.headLines.forEach(function(l){ ctx.fillText(l, x0, y + m.headPx * 0.82); y += m.headLH; });
+    var centerHead = ["greeting","poll","quote","obituary"].indexOf(cc.structure) >= 0;
+    if(centerHead) ctx.textAlign = "center";
+    m.headLines.forEach(function(l){ ctx.fillText(l, centerHead ? x0 + m.maxW / 2 : x0, y + m.headPx * 0.82); y += m.headLH; });
+    ctx.textAlign = "left";
     y += m.headGap + add.headGap;
   }
+  var numCounter = 0;
   m.rows.forEach(function(row, rowI){
-    var rowH = row.h + (L.boxed ? add.boxPadV : 0);
-    row.boxes.forEach(function(b, colI){
-    var bi = row.start + colI;
-    var bx = x0 + (colI === 1 ? b.w + m.colGap : 0);
-    var boxH = rowH;
+    var rowDrawsBox = row.boxes.some(function(b){ return b.drawBox; });
+    var rowH = row.h + (rowDrawsBox ? add.boxPadV : 0);
+    var colX = x0;
+    row.boxes.forEach(function(b){
+    var bx = colX;
+    colX += b.w + m.colGap;
+    var boxH = b.drawBox ? rowH : b.h;
     var tx = bx, ty = y;
-    if(L.boxed){
+    if(b.drawBox){
       ctx.fillStyle = L.overlay ? "rgba(0,0,0,.5)" : ccHexA(accent, 0.07);
       rr(bx, y, b.w, boxH, 26 * u); ctx.fill();
       ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1.5, 3 * u);
       rr(bx, y, b.w, boxH, 26 * u); ctx.stroke();
-      if(L.showNums){
+      if(L.showNums && (b.kind === "event" || b.kind === "quiz" || b.kind === "point")){
+        numCounter++;
         var ccx = bx + m.boxPadX + m.chipR, ccy = y + m.boxPadTop + add.boxPadV / 2 + m.chipR;
         ctx.fillStyle = accent;
         ctx.beginPath(); ctx.arc(ccx, ccy, m.chipR, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 " + (m.chipR * 1.25) + "px 'Noto Sans Bengali',sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(ccBnNum(bi + 1), ccx, ccy + m.chipR * 0.44);
+        ctx.fillText(ccBnNum(numCounter), ccx, ccy + m.chipR * 0.44);
         ctx.textAlign = "left";
       }
-      tx = bx + m.boxPadX + m.idxW;
+      tx = bx + m.boxPadX + b.numW;
       ty = y + m.boxPadTop + add.boxPadV / 2;
-    } else {
+    } else if(b.kind === "event"){
       ctx.fillStyle = accent;
       rr(bx, y, 72 * u, 7 * u, 3.5 * u); ctx.fill();
       ty = y + 7 * u + 20 * u * m.gapScale;
     }
-    if(b.nameLines.length){
-      ctx.font = "800 " + m.namePx + "px " + ccFontStack(); ctx.fillStyle = ink;
-      b.nameLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.namePx * 0.82); ty += m.nameLH; });
-    }
-    if(b.detLines.length){
-      if(b.nameLines.length) ty += 10 * u * m.gapScale;
-      ctx.font = "500 " + m.detPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
-      ctx.globalAlpha = L.overlay ? 0.95 : 0.88;
-      b.detLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.detPx * 0.82); ty += m.detLH; });
-      ctx.globalAlpha = 1;
+    var centerX = bx + b.w / 2;
+    if(b.kind === "event"){
+      if(b.nameLines.length){
+        ctx.font = "800 " + m.namePx + "px " + ccFontStack(); ctx.fillStyle = ink;
+        b.nameLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.namePx * 0.82); ty += m.nameLH; });
+      }
+      if(b.detLines.length){
+        if(b.nameLines.length) ty += 10 * u * m.gapScale;
+        ctx.font = "500 " + m.detPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+        ctx.globalAlpha = L.overlay ? 0.95 : 0.88;
+        b.detLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.detPx * 0.82); ty += m.detLH; });
+        ctx.globalAlpha = 1;
+      }
+    } else if(b.kind === "quiz"){
+      if(b.qLines.length){
+        ctx.font = "800 " + m.namePx + "px " + ccFontStack(); ctx.fillStyle = ink;
+        b.qLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.namePx * 0.82); ty += m.nameLH; });
+      }
+      if(b.item.mode === "qa"){
+        if(b.answerLines && b.answerLines.length){
+          if(b.qLines.length) ty += 14 * u * m.gapScale;
+          ctx.font = "700 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = "#12805c";
+          if(L.overlay) ctx.fillStyle = "#4ade80";
+          b.answerLines.forEach(function(l){ ctx.fillText(l, tx, ty + m.valuePx * 0.82); ty += m.valueLH; });
+        }
+      } else if(b.optLayouts && b.optLayouts.length){
+        if(b.qLines.length) ty += 12 * u * m.gapScale;
+        var optBaseY = ty;
+        var optRowY = [];
+        b.optRowHeights.forEach(function(h, ri){
+          optRowY[ri] = ri === 0 ? optBaseY : optRowY[ri - 1] + b.optRowHeights[ri - 1] + 8 * u * m.gapScale;
+        });
+        b.optLayouts.forEach(function(o){
+          var isCorrect = cc.showAnswers && o.correct;
+          var ox = tx + (o.col === 1 ? b.optColW + 18 * u * m.gapScale : 0);
+          var oy0 = optRowY[o.row];
+          if(isCorrect){
+            ctx.fillStyle = L.overlay ? "rgba(18,128,92,.88)" : "rgba(18,128,92,.14)";
+            rr(ox - 10 * u, oy0 - 5 * u, b.optColW + 20 * u, o.h, 16 * u); ctx.fill();
+            ctx.strokeStyle = "#12805c"; ctx.lineWidth = Math.max(1.5, 2.5 * u);
+            rr(ox - 10 * u, oy0 - 5 * u, b.optColW + 20 * u, o.h, 16 * u); ctx.stroke();
+          }
+          var chipCx = ox + b.chipD / 2, chipCy = oy0 + b.chipD / 2;
+          ctx.beginPath(); ctx.arc(chipCx, chipCy, b.chipD / 2, 0, Math.PI * 2);
+          if(isCorrect){ ctx.fillStyle = "#12805c"; ctx.fill(); }
+          else { ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1.5, 2.5 * u); ctx.stroke(); }
+          ctx.fillStyle = isCorrect ? "#ffffff" : accent;
+          ctx.font = "800 " + (b.chipD * 0.52) + "px 'Noto Sans Bengali',sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(o.letter, chipCx, chipCy + b.chipD * 0.19);
+          ctx.textAlign = "left";
+          ctx.font = (isCorrect ? "800 " : "600 ") + m.optPx + "px 'Noto Sans Bengali',sans-serif";
+          ctx.fillStyle = isCorrect && L.overlay ? "#ffffff" : ink;
+          var oy = oy0 + Math.max(0, (b.chipD - m.optLH) / 2);
+          o.lines.forEach(function(l){ ctx.fillText(l, ox + b.chipD + 16 * u, oy + m.optPx * 0.82); oy += m.optLH; });
+          if(isCorrect){
+            ctx.fillStyle = L.overlay ? "#ffffff" : "#12805c";
+            ctx.font = "800 " + m.optPx + "px 'Noto Sans Bengali',sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText("✓", ox + b.optColW, oy0 + m.optPx * 0.95);
+            ctx.textAlign = "left";
+          }
+        });
+        ty = optBaseY + b.optRowHeights.reduce(function(a, h){ return a + h; }, 0)
+          + (b.optRowHeights.length - 1) * 8 * u * m.gapScale;
+      }
+    } else if(b.kind === "panel"){
+      var colY = [ty, ty];
+      var seenInCol = [0, 0];
+      b.rowLayouts.forEach(function(r){
+        var rx = tx + (r.col === 1 ? b.innerColW + 28 * u * m.gapScale : 0);
+        var ry = colY[r.col] + (seenInCol[r.col] > 0 ? 14 * u * m.gapScale : 0);
+        seenInCol[r.col]++;
+        if(r.labelLines.length){
+          ctx.font = "800 " + m.labelPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+          r.labelLines.forEach(function(l, li){ ctx.fillText(l, rx, ry + li * m.labelLH + m.labelPx * 0.82); });
+        }
+        var vx = r.stacked || !r.label ? rx : rx + r.labelW + 18 * u;
+        var vy = r.stacked && r.label ? ry + r.labelLines.length * m.labelLH + 4 * u : ry;
+        ctx.font = ((b.item.strongFirst && b.rowLayouts.indexOf(r) === 0) ? "800 " : "600 ") + r.vPx + "px 'Noto Sans Bengali',sans-serif";
+        ctx.fillStyle = ink;
+        r.valueLines.forEach(function(l, li){ ctx.fillText(l, vx, vy + li * r.vLH + r.vPx * 0.82); });
+        colY[r.col] = ry + r.h;
+      });
+    } else if(b.kind === "table" || b.kind === "price"){
+      var tColY = [ty, ty];
+      b.rowLayouts.forEach(function(r, ri){
+        var rx2 = tx + (r.col === 1 ? b.innerColW + 28 * u * m.gapScale : 0);
+        var ry2 = tColY[r.col];
+        if(ri > 0 && (b.innerCols === 1 || ri % Math.ceil(b.rowLayouts.length / b.innerCols) !== 0)){
+          ctx.strokeStyle = L.overlay ? "rgba(255,255,255,.28)" : ccHexA(accent, 0.28);
+          ctx.lineWidth = Math.max(1, 1.6 * u);
+          ctx.beginPath(); ctx.moveTo(rx2, ry2); ctx.lineTo(rx2 + b.innerColW, ry2); ctx.stroke();
+        }
+        var textY = ry2 + 9 * u * m.gapScale;
+        ctx.font = "700 " + m.tablePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+        r.labelLines.forEach(function(l, li){ ctx.fillText(l, rx2, textY + li * m.tableLH + m.tablePx * 0.82); });
+        ctx.font = "800 " + m.tablePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+        ctx.textAlign = "right";
+        r.valueLines.forEach(function(l, li){ ctx.fillText(l, rx2 + b.innerColW, textY + li * m.tableLH + m.tablePx * 0.82); });
+        ctx.textAlign = "left";
+        tColY[r.col] = ry2 + r.h;
+      });
+    } else if(b.kind === "subtitle"){
+      ctx.font = "800 " + m.subtitlePx + "px " + ccFontStack(); ctx.fillStyle = accent;
+      ctx.textAlign = "center";
+      b.lines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.subtitlePx * 0.82); ty += m.subtitleLH; });
+      ctx.textAlign = "left";
+    } else if(b.kind === "bigName" || b.kind === "bigDate"){
+      ctx.font = "800 " + b.bigPx + "px " + ccFontStack(); ctx.fillStyle = ink;
+      ctx.textAlign = "center";
+      b.lines.forEach(function(l){ ctx.fillText(l, centerX, ty + b.bigPx * 0.82); ty += b.bigPx * 1.35; });
+      ctx.textAlign = "left";
+      ctx.fillStyle = accent;
+      rr(centerX - 36 * u, ty + 4 * u, 72 * u, 6 * u, 3 * u); ctx.fill();
+    } else if(b.kind === "message"){
+      ctx.textAlign = "center";
+      if(b.lines.length){
+        ctx.font = "600 " + b.msgPx + "px " + ccFontStack(); ctx.fillStyle = ink;
+        b.lines.forEach(function(l){ ctx.fillText(l, centerX, ty + b.msgPx * 0.82); ty += b.msgPx * 1.55; });
+      }
+      if(b.fromLines.length){
+        if(b.lines.length) ty += 16 * u * m.gapScale;
+        ctx.font = "700 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+        b.fromLines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.valuePx * 0.82); ty += m.valueLH; });
+      }
+      ctx.textAlign = "left";
+    } else if(b.kind === "quote"){
+      ctx.textAlign = "center";
+      if(b.arLines.length){
+        ctx.font = "700 " + b.arPx + "px Amiri,serif"; ctx.fillStyle = accent;
+        b.arLines.forEach(function(l){ ctx.fillText(l, centerX, ty + b.arPx * 0.9); ty += b.arPx * 1.7; });
+      }
+      if(b.lines.length){
+        if(b.arLines.length) ty += 18 * u * m.gapScale;
+        ctx.font = "700 " + b.quotePx + "px " + ccFontStack(); ctx.fillStyle = ink;
+        b.lines.forEach(function(l){ ctx.fillText(l, centerX, ty + b.quotePx * 0.82); ty += b.quotePx * 1.55; });
+      }
+      if(b.sourceLines.length){
+        if(b.lines.length) ty += 18 * u * m.gapScale;
+        ctx.font = "700 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+        b.sourceLines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.valuePx * 0.82); ty += m.valueLH; });
+      }
+      ctx.textAlign = "left";
+    } else if(b.kind === "weather"){
+      ctx.textAlign = "center";
+      if(b.placeLines.length){
+        ctx.font = "800 " + m.subtitlePx + "px " + ccFontStack(); ctx.fillStyle = accent;
+        b.placeLines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.subtitlePx * 0.82); ty += m.subtitleLH; });
+      }
+      if(b.tempLines.length){
+        if(b.placeLines.length) ty += 8 * u * m.gapScale;
+        ctx.font = "800 " + b.tempPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+        b.tempLines.forEach(function(l){ ctx.fillText(l, centerX, ty + b.tempPx * 0.85); ty += b.tempPx * 1.15; });
+      }
+      if(b.condLines.length){
+        if(b.tempLines.length) ty += 6 * u * m.gapScale;
+        ctx.font = "700 " + (m.valuePx * 1.1) + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.9;
+        b.condLines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.valuePx * 1.1 * 0.82); ty += m.valuePx * 1.1 * 1.45; });
+        ctx.globalAlpha = 1;
+      }
+      if(b.stats.length){
+        ty += 20 * u * m.gapScale;
+        var statW = b.textW / b.stats.length;
+        b.stats.forEach(function(st, si){
+          var sx = tx + statW * si + statW / 2;
+          ctx.font = "800 " + m.labelPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+          ctx.fillText(st.label, sx, ty + m.labelPx * 0.82);
+          ctx.font = "800 " + m.tablePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+          st.valueLines.forEach(function(l, li){ ctx.fillText(l, sx, ty + m.labelLH + li * m.tableLH + m.tablePx * 0.82); });
+        });
+        ty += m.labelLH + Math.max.apply(null, b.stats.map(function(st){ return Math.max(1, st.valueLines.length); })) * m.tableLH;
+      }
+      if(b.noteLines.length){
+        ty += 16 * u * m.gapScale;
+        ctx.font = "500 " + m.detPx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.88;
+        b.noteLines.forEach(function(l){ ctx.fillText(l, centerX, ty + m.detPx * 0.82); ty += m.detLH; });
+        ctx.globalAlpha = 1;
+      }
+      ctx.textAlign = "left";
+    } else if(b.kind === "pollOpt"){
+      var pCx = centerX, pCy = ty + b.chipD / 2;
+      ctx.beginPath(); ctx.arc(pCx, pCy, b.chipD / 2, 0, Math.PI * 2);
+      ctx.fillStyle = accent; ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 " + (b.chipD * 0.52) + "px 'Noto Sans Bengali',sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.item.letter, pCx, pCy + b.chipD * 0.19);
+      ctx.font = "800 " + b.pollPx + "px " + ccFontStack(); ctx.fillStyle = ink;
+      var py = ty + b.chipD + 14 * u * m.gapScale;
+      b.lines.forEach(function(l){ ctx.fillText(l, centerX, py + b.pollPx * 0.82); py += b.pollPx * 1.35; });
+      ctx.textAlign = "left";
+    } else if(b.kind === "point"){
+      ctx.font = "700 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+      b.lines.forEach(function(l){ ctx.fillText(l, tx, ty + m.valuePx * 0.82); ty += m.valueLH; });
+    } else if(b.kind === "historyPoint"){
+      if(b.yearLines.length){
+        ctx.font = "800 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = accent;
+        b.yearLines.forEach(function(l, li){ ctx.fillText(l, tx, ty + li * m.valueLH + m.valuePx * 0.82); });
+      }
+      ctx.font = "600 " + m.valuePx + "px 'Noto Sans Bengali',sans-serif"; ctx.fillStyle = ink;
+      var hx = tx + (b.yearW ? b.yearW + 18 * u : 0);
+      b.lines.forEach(function(l){ ctx.fillText(l, hx, ty + m.valuePx * 0.82); ty += m.valueLH; });
     }
     });
     y += rowH + (rowI < m.rows.length - 1 ? m.boxGap + add.boxGap : 0);
@@ -6626,7 +7551,12 @@ function ccRender(){
   var ow = document.getElementById("ccOverflowWarn");
   if(ow){
     ow.classList.toggle("show", !!res.overflow);
-    if(res.overflow) ow.innerHTML = "<b>লেখা বেশি লম্বা হয়ে গেছে!</b> ছবির জায়গা কমিয়ে আর লেখা ছোট করেও এই কার্ডে সব লেখা বসছে না — কোনো ইভেন্টের নাম বা ডিটেইলস একটু ছোট করুন, হেডলাইনের সাইজ কমান, অথবা বড় সাইজ (4:5 / 9:16) বেছে নিন। এভাবে ডাউনলোড করলে লেখা কাটা পড়তে পারে।";
+    if(res.overflow){
+      var what = cc.structure === "quiz" ? "কোনো প্রশ্ন বা অপশন একটু ছোট করুন, বা প্রশ্ন কমান"
+        : CC_FIELD_SCHEMAS[cc.structure] ? "কার্ডের তথ্য একটু ছোট করুন, বা সারি/পয়েন্ট কমান"
+        : "কোনো ইভেন্টের নাম বা ডিটেইলস একটু ছোট করুন";
+      ow.innerHTML = "<b>লেখা বেশি লম্বা হয়ে গেছে!</b> ছবির জায়গা কমিয়ে আর লেখা ছোট করেও এই কার্ডে সব লেখা বসছে না — " + what + ", হেডলাইনের সাইজ কমান, অথবা বড় সাইজ (4:5 / 9:16) বেছে নিন। এভাবে ডাউনলোড করলে লেখা কাটা পড়তে পারে।";
+    }
   }
   ccUpdateOutputs();
   var lp = document.getElementById("ccLogoPreview"), le = document.getElementById("ccLogoEmpty"), lr = document.getElementById("ccLogoRemove");
@@ -6650,46 +7580,169 @@ function ccRender(){
 }
 /* ---------- Auto caption, alt text, file name (items 12, 17, 18, 20) ---------- */
 function ccTodayBn(){ return new Date().toLocaleDateString("bn-BD", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); }
+function ccCaptionTags(extra){
+  var name = (document.getElementById("ccChanName").value || "").trim() || "Waz Media";
+  var tag = "#" + name.replace(/[^A-Za-z0-9\u0980-\u09FF]+/g, "");
+  var tags = (extra || []).concat(["#খুলনা", "#Khulna", tag, "#Bangladesh"]);
+  var seen = {}, uniq = [];
+  tags.forEach(function(t){ if(t.length > 1 && !seen[t]){ seen[t] = 1; uniq.push(t); } });
+  return uniq.join(" ");
+}
 function ccBuildCaption(){
   var head = (document.getElementById("ccHeadline").value || "").trim();
   var src = (document.getElementById("ccSource").value || "").trim();
   var name = (document.getElementById("ccChanName").value || "").trim() || "Waz Media";
   var handle = (document.getElementById("ccChanHandle").value || "").trim();
-  var evs = ccVisibleEvents();
+  var st = cc.structure;
   /* First line carries the searchable weight on Facebook: headline +
      place + date, before anything else. */
   var first = (head || "আজকের আপডেট") + (src ? " — " + src.split("·")[0].trim() : "") + (cc.showDate ? " | " + ccTodayBn() : "");
   var lines = [first, ""];
-  evs.forEach(function(ev, i){
-    var n = (ev.name || "").trim(), d = (ev.details || "").trim();
-    if(n) lines.push(ccBnNum(i + 1) + ". " + n);
-    if(d) lines.push("    " + d.replace(/\n/g, "\n    "));
-  });
-  if(evs.length) lines.push("");
-  lines.push("আপনার এলাকায় আজ আর কী ঘটছে? কমেন্টে জানান।");
+  var cta = "আপনার এলাকায় আজ আর কী ঘটছে? কমেন্টে জানান।";
+  var tags = ["#আজখুলনায়", "#খুলনানিউজ", "#NewsUpdate"];
+  function pushPair(label, value){
+    if(value) lines.push((label ? label + ": " : "") + value.replace(/\n/g, "\n    "));
+  }
+  if(st === "quiz"){
+    var qs = ccVisibleQuestions();
+    qs.forEach(function(q, i){
+      if((q.q || "").trim()) lines.push(ccBnNum(i + 1) + ". " + q.q.trim());
+      if(q.mode !== "qa"){
+        (q.options || []).forEach(function(o, oi){
+          if((o || "").trim()) lines.push("    " + CC_OPT_LETTERS[oi] + ") " + o.trim());
+        });
+      }
+    });
+    if(qs.length) lines.push("");
+    if(cc.showAnswers){
+      lines.push("সঠিক উত্তর:");
+      qs.forEach(function(q, i){
+        if(q.mode === "qa"){
+          if((q.answer || "").trim()) lines.push(ccBnNum(i + 1) + ". " + q.answer.trim());
+        } else if(q.correct >= 0 && (q.options[q.correct] || "").trim()){
+          lines.push(ccBnNum(i + 1) + ". " + CC_OPT_LETTERS[q.correct] + ") " + q.options[q.correct].trim());
+        }
+      });
+      cta = "কয়টি উত্তর সঠিক হলো? কমেন্টে জানান।";
+    } else {
+      cta = "সঠিক উত্তর কমেন্টে জানান — দেখি কে কে সবগুলো পারেন!";
+    }
+    tags = ["#কুইজ", "#প্রশ্নোত্তর", "#IslamicQuiz", "#Quiz"];
+  } else if(st === "mahfil"){
+    pushPair("বক্তা", ccField("mahfil","speaker"));
+    pushPair("তারিখ", ccField("mahfil","date"));
+    pushPair("সময়", ccField("mahfil","time"));
+    pushPair("স্থান", ccField("mahfil","venue"));
+    pushPair("আয়োজনে", ccField("mahfil","organiser"));
+    cta = "সবাইকে মাহফিলে উপস্থিত থাকার অনুরোধ রইল। পোস্টটি শেয়ার করে অন্যদের জানিয়ে দিন।";
+    tags = ["#ওয়াজমাহফিল", "#WazMahfil", "#ইসলামিক"];
+  } else if(st === "prayer"){
+    pushPair("", [ccField("prayer","place"), ccField("prayer","dateLine")].filter(Boolean).join(" • "));
+    ccVisibleRows("prayer").forEach(function(r){
+      if((r.label || "").trim() || (r.time || "").trim()) lines.push("    " + (r.label || "").trim() + " — " + (r.time || "").trim());
+    });
+    cta = "নামাজের সময়সূচি সেভ করে রাখুন, অন্যদেরও জানিয়ে দিন।";
+    tags = ["#নামাজেরসময়", "#PrayerTimes", "#ইসলামিক"];
+  } else if(st === "greeting"){
+    pushPair("", ccField("greeting","message"));
+    pushPair("", ccField("greeting","from"));
+    cta = "আপনার প্রিয়জনকে শুভেচ্ছা জানাতে পোস্টটি শেয়ার করুন।";
+    tags = ["#শুভেচ্ছা", "#জুম্মামোবারক", "#IslamicGreeting"];
+  } else if(st === "weather"){
+    pushPair("স্থান", ccField("weather","place"));
+    pushPair("তাপমাত্রা", ccField("weather","temp"));
+    pushPair("অবস্থা", ccField("weather","condition"));
+    pushPair("সর্বোচ্চ", ccField("weather","max"));
+    pushPair("সর্বনিম্ন", ccField("weather","min"));
+    pushPair("বৃষ্টির সম্ভাবনা", ccField("weather","rain"));
+    pushPair("", ccField("weather","note"));
+    cta = "আপনার এলাকার আবহাওয়া কেমন? কমেন্টে জানান।";
+    tags = ["#আবহাওয়া", "#Weather", "#খুলনানিউজ"];
+  } else if(st === "quote"){
+    pushPair("", ccField("quote","arabic"));
+    pushPair("", ccField("quote","quote"));
+    pushPair("", ccField("quote","source") ? "— " + ccField("quote","source") : "");
+    cta = "আল্লাহ আমাদের সবাইকে আমল করার তাওফিক দান করুন। আমিন।";
+    tags = ["#হাদিস", "#আজকেরহাদিস", "#IslamicReminder"];
+  } else if(st === "obituary"){
+    pushPair("", ccField("obituary","name"));
+    pushPair("", ccField("obituary","ageVillage"));
+    pushPair("", ccField("obituary","death"));
+    pushPair("জানাজা", ccField("obituary","janaza"));
+    pushPair("", ccField("obituary","dua"));
+    cta = "মরহুমের জন্য দোয়া করবেন।";
+    tags = ["#শোকসংবাদ"];
+  } else if(st === "notice"){
+    pushPair("", ccField("notice","institution"));
+    ccVisibleRows("notice").forEach(function(r, i){
+      if((r.point || "").trim()) lines.push(ccBnNum(i + 1) + ". " + r.point.trim());
+    });
+    pushPair("", ccField("notice","deadline"));
+    pushPair("", ccField("notice","contact"));
+    cta = "বিস্তারিত জানতে যোগাযোগ করুন। পোস্টটি শেয়ার করে আগ্রহীদের জানিয়ে দিন।";
+    tags = ["#বিজ্ঞপ্তি", "#ভর্তি", "#Notice"];
+  } else if(st === "poll"){
+    var oa = ccField("poll","optionA"), ob = ccField("poll","optionB");
+    if(oa) lines.push("ক) " + oa);
+    if(ob) lines.push("খ) " + ob);
+    cta = "আপনার মতামত কোনটি — ক নাকি খ? কমেন্টে জানান!";
+    tags = ["#মতামত", "#পোল", "#Poll"];
+  } else if(st === "history"){
+    pushPair("", ccField("history","date"));
+    ccVisibleRows("history").forEach(function(r){
+      if((r.year || "").trim() || (r.point || "").trim()) lines.push(ccBnNum((r.year || "").trim()) + " — " + (r.point || "").trim());
+    });
+    cta = "ইতিহাসের আরও এমন তথ্য পেতে পেজটি ফলো করুন।";
+    tags = ["#ইতিহাসেরএইদিনে", "#History", "#OnThisDay"];
+  } else if(st === "offer"){
+    pushPair("", ccField("offer","business"));
+    ccVisibleRows("offer").forEach(function(r){
+      if((r.item || "").trim() || (r.price || "").trim()) lines.push("    " + (r.item || "").trim() + " — " + (r.price || "").trim());
+    });
+    pushPair("", ccField("offer","contact"));
+    cta = "অর্ডার করতে আজই যোগাযোগ করুন!";
+    tags = ["#অফার", "#Offer", "#প্রাইসলিস্ট"];
+  } else {
+    ccVisibleEvents().forEach(function(ev, i){
+      var n = (ev.name || "").trim(), d = (ev.details || "").trim();
+      if(n) lines.push(ccBnNum(i + 1) + ". " + n);
+      if(d) lines.push("    " + d.replace(/\n/g, "\n    "));
+    });
+  }
+  if(lines.length > 2 && lines[lines.length - 1] !== "") lines.push("");
+  lines.push(cta);
   lines.push("");
-  var tag = "#" + name.replace(/[^A-Za-z0-9\u0980-\u09FF]+/g, "");
-  var tags = ["#আজখুলনায়", "#খুলনা", "#Khulna", "#খুলনানিউজ", tag, "#NewsUpdate", "#Bangladesh"];
-  var seen = {}, uniq = [];
-  tags.forEach(function(t){ if(t.length > 1 && !seen[t]){ seen[t] = 1; uniq.push(t); } });
-  lines.push(uniq.join(" "));
+  lines.push(ccCaptionTags(tags));
   if(handle) lines.push(handle + " · " + name);
   return lines.join("\n");
 }
 function ccBuildAlt(){
   var head = (document.getElementById("ccHeadline").value || "").trim() || "আজকের আপডেট";
   var src = (document.getElementById("ccSource").value || "").trim();
-  var evs = ccVisibleEvents();
-  var names = evs.map(function(ev){ return (ev.name || "").trim(); }).filter(Boolean);
+  var parts = [];
+  if(cc.structure === "quiz"){
+    parts = ccVisibleQuestions().map(function(q){ return (q.q || "").trim(); }).filter(Boolean);
+  } else if(CC_FIELD_SCHEMAS[cc.structure]){
+    ccRenderItems().forEach(function(it){
+      if(it.kind === "subtitle" || it.kind === "bigName" || it.kind === "bigDate" || it.kind === "message" || it.kind === "quote") parts.push(it.text || "");
+      else if(it.kind === "panel" || it.kind === "table" || it.kind === "price") it.rows.forEach(function(r){ parts.push([r.label, r.value].filter(Boolean).join(": ")); });
+      else if(it.kind === "weather") parts.push([it.place, it.temp, it.condition].filter(Boolean).join(" "));
+      else if(it.kind === "pollOpt" || it.kind === "point") parts.push(it.text || "");
+      else if(it.kind === "historyPoint") parts.push([it.year, it.text].filter(Boolean).join(" — "));
+    });
+    parts = parts.filter(Boolean);
+  } else {
+    parts = ccVisibleEvents().map(function(ev){ return (ev.name || "").trim(); }).filter(Boolean);
+  }
   var txt = head + (cc.showDate ? " — " + ccTodayBn() : "") + (src ? " — " + src : "");
-  if(names.length) txt += ": " + names.join("; ");
+  if(parts.length) txt += ": " + parts.join("; ");
   return txt;
 }
 /* Descriptive download names (item 17): handle + headline slug +
    date. Bengali words go through a small map for the words this
    card uses every day (আজ খুলনায় → aj-khulnay); anything else
    falls back to the ASCII words in the headline, then "card". */
-var CC_SLUG_WORDS = {"আজ":"aj","খুলনায়":"khulnay","খুলনা":"khulna","খুলনার":"khulnar","আজকের":"ajker","সংবাদ":"songbad","খবর":"khobor","আপডেট":"update","ব্রেকিং":"breaking","সর্বশেষ":"sorbosesh"};
+var CC_SLUG_WORDS = {"আজ":"aj","খুলনায়":"khulnay","খুলনা":"khulna","খুলনার":"khulnar","আজকের":"ajker","সংবাদ":"songbad","খবর":"khobor","আপডেট":"update","ব্রেকিং":"breaking","সর্বশেষ":"sorbosesh","কুইজ":"quiz","প্রশ্নোত্তর":"quiz","ওয়াজ":"waz","মাহফিল":"mahfil","নামাজের":"namazer","সময়সূচি":"somoysuchi","শুভেচ্ছা":"shubhechha","জুম্মা":"jumma","মোবারক":"mubarak","ঈদ":"eid","রমজান":"ramadan","আবহাওয়া":"abohawa","হাদিস":"hadith","উক্তি":"ukti","শোক":"shok","বিজ্ঞপ্তি":"biggopti","ভর্তি":"vorti","মতামত":"motamot","পোল":"poll","ইতিহাসের":"itihasher","দিনে":"dine","অফার":"offer","প্রাইস":"price","লিস্ট":"list"};
 function ccSlug(text){
   var parts = String(text || "").split(/[\s,।:;—–-]+/).filter(Boolean);
   var out = [];
@@ -6869,7 +7922,10 @@ document.getElementById("ccLogoRemove").addEventListener("click", function(){
 });
 /* ---------- Controls ---------- */
 ["ccBadge","ccHeadline","ccSource"].forEach(function(id){
-  document.getElementById(id).addEventListener("input", ccRender);
+  document.getElementById(id).addEventListener("input", function(){
+    if(id === "ccHeadline" && this.value.trim() !== cc.headlineAuto) cc.headlineAuto = "";
+    ccRender();
+  });
 });
 /* Event rows: typing in a row updates that event and re-renders. */
 document.getElementById("ccEventsList").addEventListener("input", function(e){
@@ -6947,6 +8003,176 @@ document.getElementById("ccAddEvent").addEventListener("click", function(){
   var tas = document.querySelectorAll("#ccEventsList textarea[data-cc-part='name']");
   var last = tas[tas.length - 1]; if(last) last.focus();
 });
+/* Quiz rows: typing, mode switch, correct-option marking,
+   add/remove/reorder/copy — same pattern as the events editor. */
+document.getElementById("ccQuestionsList").addEventListener("input", function(e){
+  var t = e.target;
+  if(!t || (t.tagName !== "TEXTAREA" && t.tagName !== "INPUT")) return;
+  var i = +t.getAttribute("data-cc-q");
+  if(!cc.questions[i]) return;
+  var opt = t.getAttribute("data-cc-qopt");
+  if(opt !== null && opt !== undefined){ cc.questions[i].options[+opt] = t.value; }
+  else {
+    var part = t.getAttribute("data-cc-qpart");
+    if(part) cc.questions[i][part] = t.value;
+  }
+  ccRender();
+});
+document.getElementById("ccQuestionsList").addEventListener("click", function(e){
+  var modeBtn = e.target.closest("[data-cc-qmode]");
+  if(modeBtn){
+    var mi2 = +modeBtn.getAttribute("data-cc-qmode");
+    if(cc.questions[mi2]){ cc.questions[mi2].mode = modeBtn.getAttribute("data-cc-qmode-val"); ccBuildQuestionEditors(); ccRender(); }
+    return;
+  }
+  var corrBtn = e.target.closest("[data-cc-qcorrect]");
+  if(corrBtn){
+    var ci = +corrBtn.getAttribute("data-cc-qcorrect"), cv = +corrBtn.getAttribute("data-cc-qcorrect-val");
+    if(cc.questions[ci]){
+      cc.questions[ci].correct = cc.questions[ci].correct === cv ? -1 : cv;
+      ccBuildQuestionEditors(); ccRender();
+    }
+    return;
+  }
+  var rm = e.target.closest("[data-cc-q-remove]");
+  if(rm){
+    var i = +rm.getAttribute("data-cc-q-remove");
+    if(cc.questions.length > 1){ cc.questions.splice(i, 1); ccBuildQuestionEditors(); ccRender(); }
+    return;
+  }
+  var dp = e.target.closest("[data-cc-q-dup]");
+  if(dp){
+    var di = +dp.getAttribute("data-cc-q-dup");
+    if(cc.questions.length >= CC_MAX_QUESTIONS){ toast("সর্বোচ্চ ৬টি প্রশ্ন যোগ করা যাবে"); return; }
+    cc.questions.splice(di + 1, 0, ccNormalizeQuestion(JSON.parse(JSON.stringify(cc.questions[di]))));
+    ccBuildQuestionEditors(); ccRender();
+    toast("প্রশ্ন কপি হয়েছে — লেখা বদলে নিন");
+    return;
+  }
+  var mv = e.target.closest("[data-cc-q-move]");
+  if(mv){
+    var qi = +mv.getAttribute("data-cc-q-move"), dir = +mv.getAttribute("data-cc-dir");
+    var ni = qi + dir;
+    if(ni < 0 || ni >= cc.questions.length) return;
+    var tmp = cc.questions[qi]; cc.questions[qi] = cc.questions[ni]; cc.questions[ni] = tmp;
+    ccBuildQuestionEditors(); ccRender();
+  }
+});
+document.getElementById("ccAddQuestion").addEventListener("click", function(){
+  if(cc.questions.length >= CC_MAX_QUESTIONS){ toast("সর্বোচ্চ ৬টি প্রশ্ন যোগ করা যাবে"); return; }
+  cc.questions.push({q:"", mode:"options", options:["","","",""], correct:-1, answer:""});
+  ccBuildQuestionEditors(); ccRender();
+  var tas = document.querySelectorAll("#ccQuestionsList textarea[data-cc-qpart='q']");
+  var last = tas[tas.length - 1]; if(last) last.focus();
+});
+document.getElementById("ccAnswersSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ccanswers]"); if(!b) return;
+  cc.showAnswers = b.getAttribute("data-ccanswers") === "shown";
+  cc.captionAuto = true;
+  ccBuildQuestionEditors(); ccRender();
+  toast(cc.showAnswers ? "সঠিক উত্তর পোস্টারে দেখা যাবে — Answer key তৈরি" : "উত্তর লুকানো হয়েছে — কমেন্টে উত্তর নিন");
+});
+/* Structured-card fields + rows (mahfil / prayer / greeting / …) */
+document.getElementById("ccSpecialBody").addEventListener("input", function(e){
+  var t = e.target;
+  if(!t || (t.tagName !== "TEXTAREA" && t.tagName !== "INPUT")) return;
+  var fieldKey = t.getAttribute("data-cc-field");
+  if(fieldKey){
+    var parts = fieldKey.split(".");
+    if(cc.fields[parts[0]]) cc.fields[parts[0]][parts[1]] = t.value;
+    ccRender();
+    return;
+  }
+  var rowIx = t.getAttribute("data-cc-row");
+  if(rowIx !== null && rowIx !== undefined){
+    var rows = cc.rows[cc.structure] || [];
+    var part = t.getAttribute("data-cc-rowpart");
+    if(rows[+rowIx] && part){ rows[+rowIx][part] = t.value; ccRender(); }
+  }
+});
+document.getElementById("ccSpecialBody").addEventListener("click", function(e){
+  var schema = CC_FIELD_SCHEMAS[cc.structure];
+  if(!schema || !schema.rows) return;
+  var rows = cc.rows[cc.structure] || (cc.rows[cc.structure] = []);
+  if(e.target.closest("#ccAddRow")){
+    if(rows.length >= schema.rows.max){ toast("সর্বোচ্চ " + ccBnNum(schema.rows.max) + "টি যোগ করা যাবে"); return; }
+    var blank = {};
+    schema.rows.fields.forEach(function(f){ blank[f.key] = ""; });
+    rows.push(blank);
+    ccBuildSpecialEditor(); ccRender();
+    var inputs = document.querySelectorAll("#ccRowsList input, #ccRowsList textarea");
+    var last = inputs[inputs.length - schema.rows.fields.length]; if(last) last.focus();
+    return;
+  }
+  var rm = e.target.closest("[data-cc-row-remove]");
+  if(rm){
+    var i = +rm.getAttribute("data-cc-row-remove");
+    if(rows.length > 1){ rows.splice(i, 1); ccBuildSpecialEditor(); ccRender(); }
+    return;
+  }
+  var dp = e.target.closest("[data-cc-row-dup]");
+  if(dp){
+    var di = +dp.getAttribute("data-cc-row-dup");
+    if(rows.length >= schema.rows.max){ toast("সর্বোচ্চ " + ccBnNum(schema.rows.max) + "টি যোগ করা যাবে"); return; }
+    rows.splice(di + 1, 0, JSON.parse(JSON.stringify(rows[di])));
+    ccBuildSpecialEditor(); ccRender();
+    toast("কপি হয়েছে — লেখা বদলে নিন");
+    return;
+  }
+  var mv = e.target.closest("[data-cc-row-move]");
+  if(mv){
+    var mi = +mv.getAttribute("data-cc-row-move"), dir = +mv.getAttribute("data-cc-dir");
+    var ni = mi + dir;
+    if(ni < 0 || ni >= rows.length) return;
+    var tmp = rows[mi]; rows[mi] = rows[ni]; rows[ni] = tmp;
+    ccBuildSpecialEditor(); ccRender();
+  }
+});
+/* Drag to reorder quiz questions and structured rows, from the ⠿
+   handle only — same approach as events, so field text selection is
+   never hijacked. ↑ / ↓ buttons cover touch screens. */
+function ccWireDrag(listId, blockClass, blockAttr, dragAttr, getList, rebuild){
+  var list = document.getElementById(listId); if(!list) return;
+  var dragIdx = null;
+  list.addEventListener("mousedown", function(e){
+    var g = e.target.closest("[" + dragAttr + "]"); if(!g) return;
+    var blk = g.closest("." + blockClass); if(blk) blk.draggable = true;
+  });
+  list.addEventListener("dragstart", function(e){
+    var blk = e.target.closest("." + blockClass); if(!blk) return;
+    dragIdx = +blk.getAttribute(blockAttr);
+    blk.classList.add("dragging");
+    try{ e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(dragIdx)); }catch(err){}
+  });
+  list.addEventListener("dragover", function(e){
+    if(dragIdx === null) return;
+    var blk = e.target.closest("." + blockClass); if(!blk) return;
+    e.preventDefault();
+    var all = list.querySelectorAll("." + blockClass);
+    for(var i = 0; i < all.length; i++) all[i].classList.toggle("drag-over", all[i] === blk);
+  });
+  list.addEventListener("drop", function(e){
+    var blk = e.target.closest("." + blockClass); if(!blk || dragIdx === null) return;
+    e.preventDefault();
+    var to = +blk.getAttribute(blockAttr);
+    var arr = getList();
+    if(to !== dragIdx && arr[dragIdx]){
+      var moved = arr.splice(dragIdx, 1)[0];
+      arr.splice(to, 0, moved);
+      rebuild(); ccRender();
+    }
+    dragIdx = null;
+  });
+  list.addEventListener("dragend", function(){
+    dragIdx = null;
+    var all = list.querySelectorAll("." + blockClass);
+    for(var i = 0; i < all.length; i++){ all[i].classList.remove("dragging"); all[i].classList.remove("drag-over"); all[i].draggable = false; }
+  });
+}
+ccWireDrag("ccQuestionsList", "cc-q-block", "data-cc-qblock", "data-cc-drag-q",
+  function(){ return cc.questions; }, ccBuildQuestionEditors);
+ccWireDrag("ccSpecialBody", "cc-row-block", "data-cc-rowblock", "data-cc-drag-row",
+  function(){ return cc.rows[cc.structure] || []; }, ccBuildSpecialEditor);
 /* PASTE MUST KEEP LINE BREAKS: this handler is bound ONCE, by event
    delegation on the whole Custom Card section (#custom), so EVERY
    text field in the section gets it — the card title, the caption
@@ -7040,6 +8266,27 @@ function ccInsertPastedText(t, text){
   if(evIx !== null && evIx !== undefined){
     var ei = +evIx, part = t.getAttribute("data-cc-part");
     if(cc.events[ei] && part){ cc.events[ei][part] = t.value; ccRender(); }
+  }
+  var qIx = t.getAttribute ? t.getAttribute("data-cc-q") : null;
+  if(qIx !== null && qIx !== undefined && cc.questions[+qIx]){
+    var qOpt = t.getAttribute("data-cc-qopt");
+    if(qOpt !== null && qOpt !== undefined) cc.questions[+qIx].options[+qOpt] = t.value;
+    else {
+      var qPart = t.getAttribute("data-cc-qpart");
+      if(qPart) cc.questions[+qIx][qPart] = t.value;
+    }
+    ccRender();
+  }
+  var fKey = t.getAttribute ? t.getAttribute("data-cc-field") : null;
+  if(fKey){
+    var fParts = fKey.split(".");
+    if(cc.fields[fParts[0]]){ cc.fields[fParts[0]][fParts[1]] = t.value; ccRender(); }
+  }
+  var rIx = t.getAttribute ? t.getAttribute("data-cc-row") : null;
+  if(rIx !== null && rIx !== undefined){
+    var rRows = cc.rows[cc.structure] || [];
+    var rPart = t.getAttribute("data-cc-rowpart");
+    if(rRows[+rIx] && rPart){ rRows[+rIx][rPart] = t.value; ccRender(); }
   }
   ccPasteStamp = Date.now(); ccPasteTarget = t;
   return true;
@@ -7166,11 +8413,11 @@ document.getElementById("ccRatioSeg").addEventListener("click", function(e){
   var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
   ccRender();
 });
-document.getElementById("ccStructSeg").addEventListener("click", function(e){
-  var b = e.target.closest("[data-ccstruct]"); if(!b) return;
-  cc.structure = b.getAttribute("data-ccstruct") === "single" ? "single" : "multi";
+document.getElementById("ccStructSelect").addEventListener("change", function(){
+  cc.structure = CC_STRUCTURES.indexOf(this.value) >= 0 ? this.value : "multi";
   cc.tplActive = "";
-  var all = this.querySelectorAll("button"); for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i] === b);
+  cc.captionAuto = true;
+  ccSyncStructureUI();
   ccRender();
 });
 document.getElementById("ccBrandSeg").addEventListener("click", function(e){
@@ -7341,6 +8588,11 @@ function ccGetCards(){ return ccStoreGet("ccCards", ccMemCards); }
 function ccCardTitle(d){
   var h = (d && d.headline || "").trim();
   if(h) return h.split("\n")[0];
+  var qs = (d && d.questions || []).filter(function(q){ return (q.q || "").trim(); });
+  if(qs.length) return qs[0].q.trim();
+  var f = (d && d.fields) || {};
+  var fieldTitle = (f.obituary && f.obituary.name) || (f.offer && f.offer.business) || (f.notice && f.notice.institution) || "";
+  if(fieldTitle.trim()) return fieldTitle.trim();
   var evs = (d && d.events || []).filter(function(ev){ return (ev.name || "").trim(); });
   return evs.length ? evs[0].name.trim() : "নামহীন কার্ড";
 }
@@ -7359,7 +8611,29 @@ var CC_PRESET_TEMPLATES = [
   {name:"Breaking News", bn:"ব্রেকিং নিউজ", layout:"overlay", theme:0, ratio:"r45", badge:"ব্রেকিং নিউজ", headline:"", structure:"single", showBrand:true, headSize:110, font:"serif",
    meta:"Full Photo · ব্রেকিং লাল থিম · 4:5 · বড় শিরোনাম, নম্বর ছাড়া"},
   {name:"Feature / Did-you-know", bn:"ফিচার / জানেন কি?", layout:"split", theme:5, ratio:"r45", badge:"আপনি জানেন কি?", headline:"", structure:"single", showBrand:true, headSize:100, font:"serif",
-   meta:"Side Story · কাগজ ও সোনা থিম · 4:5 · পাশে ছবি, নম্বর ছাড়া"}
+   meta:"Side Story · কাগজ ও সোনা থিম · 4:5 · পাশে ছবি, নম্বর ছাড়া"},
+  {name:"Quiz", bn:"কুইজ / প্রশ্নোত্তর", layout:"hero", theme:7, ratio:"r45", badge:"কুইজ / প্রশ্নোত্তর", headline:"আজকের কুইজ", structure:"quiz", showBrand:true, showAnswers:false, headSize:100, font:"noto",
+   meta:"Photo Top · বেগুনি থিম · 4:5 · প্রশ্ন + ক খ গ ঘ অপশন, উত্তর লুকানো/দেখানো"},
+  {name:"Waz Mahfil", bn:"ওয়াজ মাহফিল", layout:"hero", theme:1, ratio:"r45", badge:"ওয়াজ মাহফিল", headline:"বার্ষিক ওয়াজ মাহফিল", structure:"mahfil", showBrand:true, headSize:100, font:"serif",
+   meta:"Photo Top · সবুজ থিম · 4:5 · বক্তা, তারিখ, সময়, স্থান, আয়োজক"},
+  {name:"Prayer Times", bn:"নামাজের সময়সূচি", layout:"hero", theme:8, ratio:"r45", badge:"নামাজের সময়সূচি", headline:"আজকের নামাজের সময়", structure:"prayer", showBrand:true, headSize:100, font:"noto",
+   meta:"Photo Top · টিল থিম · 4:5 · ফজর–এশা টেবিল, সূর্যোদয়/জুম্মা ঐচ্ছিক"},
+  {name:"Greeting", bn:"শুভেচ্ছা", layout:"overlay", theme:5, ratio:"r45", badge:"শুভেচ্ছা", headline:"জুম্মা মোবারক", structure:"greeting", showBrand:true, headSize:110, font:"serif",
+   meta:"Full Photo · কাগজ ও সোনা · 4:5 · বড় শুভেচ্ছা + দোয়া + প্রেরক"},
+  {name:"Weather", bn:"আবহাওয়া", layout:"hero", theme:3, ratio:"r45", badge:"আবহাওয়া", headline:"আজকের আবহাওয়া", structure:"weather", showBrand:true, headSize:100, font:"noto",
+   meta:"Photo Top · Ocean থিম · 4:5 · বড় তাপমাত্রা, অবস্থা, বৃষ্টির সম্ভাবনা"},
+  {name:"Quote / Hadith", bn:"উক্তি / আজকের হাদিস", layout:"overlay", theme:2, ratio:"r45", badge:"আজকের হাদিস", headline:"আজকের হাদিস", structure:"quote", showBrand:true, headSize:100, font:"serif",
+   meta:"Full Photo · গভীর রাত থিম · 4:5 · আরবি লাইন + বড় উক্তি + সূত্র"},
+  {name:"Obituary", bn:"শোক সংবাদ", layout:"hero", theme:6, ratio:"r45", badge:"শোক সংবাদ", headline:"শোক সংবাদ", structure:"obituary", showBrand:true, headSize:100, font:"serif",
+   meta:"Photo Top · শান্ত ধূসর থিম · 4:5 · নাম, জানাজা ও দোয়ার লাইন"},
+  {name:"Notice", bn:"বিজ্ঞপ্তি — ভর্তি/নিয়োগ", layout:"hero", theme:3, ratio:"r45", badge:"বিজ্ঞপ্তি", headline:"ভর্তি বিজ্ঞপ্তি", structure:"notice", showBrand:true, headSize:100, font:"noto",
+   meta:"Photo Top · Ocean থিম · 4:5 · প্রতিষ্ঠান, পয়েন্ট, শেষ তারিখ, যোগাযোগ"},
+  {name:"Opinion Poll", bn:"মতামত পোল", layout:"hero", theme:7, ratio:"r45", badge:"মতামত পোল", headline:"আপনার মতামত কী?", structure:"poll", showBrand:true, headSize:105, font:"noto",
+   meta:"Photo Top · বেগুনি থিম · 4:5 · বড় প্রশ্ন + পাশাপাশি দুটি অপশন"},
+  {name:"This Day in History", bn:"ইতিহাসের এই দিনে", layout:"split", theme:4, ratio:"r45", badge:"ইতিহাসের এই দিনে", headline:"ইতিহাসের এই দিনে", structure:"history", showBrand:true, headSize:100, font:"serif",
+   meta:"Side Story · মেরুন থিম · 4:5 · বড় তারিখ + সালসহ পয়েন্ট"},
+  {name:"Offer / Price List", bn:"অফার / প্রাইস লিস্ট", layout:"hero", theme:9, ratio:"r45", badge:"বিশেষ অফার", headline:"বিশেষ অফার", structure:"offer", showBrand:true, headSize:100, font:"noto",
+   meta:"Photo Top · অ্যাম্বার থিম · 4:5 · ব্যবসা, সার্ভিস/দামের তালিকা, ফোন"}
 ];
 function ccTplSettingsOf(t){
   if(t && t.draft) return t.draft;
@@ -7381,43 +8655,130 @@ function ccTplPreviewEl(s){
   var media = document.createElement("div"); media.className = "tp-media";
   if(s.layout === "split"){ media.style.cssText = "width:40%;height:auto;background:#3a382f;border-right:3px solid " + accent; }
   else if(overlay){ media.style.cssText = "position:absolute;inset:0;height:auto;background:#2b2b26"; }
-  else { media.style.cssText = "height:34%;background:#3a382f;border-bottom:3px solid " + accent; }
+  else { media.style.cssText = "height:" + (["mahfil","prayer","offer","obituary","notice"].indexOf(s.structure) >= 0 ? "24%" : "30%") + ";background:#3a382f;border-bottom:3px solid " + accent; }
   mid.appendChild(media);
   var body = document.createElement("div"); body.className = "tp-body";
   if(overlay) body.style.cssText = "position:relative;z-index:1;justify-content:flex-end;width:100%";
   if(s.layout === "split") body.style.flex = "1";
+  var st = s.structure || "multi";
   var badgeTxt = (s.badge || "").trim();
   if(badgeTxt){
     var bd = document.createElement("span"); bd.className = "tp-badge"; bd.style.background = accent; bd.textContent = badgeTxt;
     body.appendChild(bd);
   }
   var t1 = document.createElement("div"); t1.className = "tp-title"; t1.style.background = inkBar; body.appendChild(t1);
-  var t2 = document.createElement("div"); t2.className = "tp-title short"; t2.style.background = inkBar; body.appendChild(t2);
-  var multi = s.structure !== "single";
-  if(!multi){
-    /* Single structure renders unboxed on the card: accent rule,
-       standfirst line, details lines — the mini preview matches. */
-    var rule = document.createElement("div");
-    rule.style.cssText = "width:26%;height:3px;border-radius:99px;background:" + accent + ";margin-top:3px";
-    body.appendChild(rule);
-    var sl1 = document.createElement("div"); sl1.className = "tp-line"; sl1.style.background = inkBar; sl1.style.height = "6px"; body.appendChild(sl1);
-    var sl2 = document.createElement("div"); sl2.className = "tp-line dim"; sl2.style.background = inkBar; sl2.style.width = "82%"; body.appendChild(sl2);
-    var sl3 = document.createElement("div"); sl3.className = "tp-line dim"; sl3.style.background = inkBar; sl3.style.width = "64%"; body.appendChild(sl3);
+  var t2 = document.createElement("div"); t2.className = "tp-title short"; t2.style.background = inkBar;
+  if(["mahfil","prayer","offer","obituary","notice"].indexOf(st) < 0) body.appendChild(t2);
+  function tpLine(w, dim, h){
+    var l = document.createElement("div"); l.className = "tp-line" + (dim ? " dim" : "");
+    l.style.background = inkBar; if(w) l.style.width = w; if(h) l.style.height = h;
+    return l;
   }
-  var nBoxes = multi ? 3 : 0;
-  for(var bi = 0; bi < nBoxes; bi++){
+  function tpBox(){
     var bx = document.createElement("div"); bx.className = "tp-ev";
     bx.style.borderColor = accent;
     bx.style.background = overlay ? "rgba(0,0,0,.42)" : ccHexA(accent, 0.07);
-    if(multi){
-      var dot = document.createElement("span"); dot.className = "tp-dot"; dot.style.background = accent;
-      bx.appendChild(dot);
+    bx.style.flexDirection = "column";
+    return bx;
+  }
+  if(st === "single" || st === "greeting" || st === "quote"){
+    var rule = document.createElement("div");
+    rule.style.cssText = "width:26%;height:3px;border-radius:99px;background:" + accent + ";margin-top:3px";
+    body.appendChild(rule);
+    body.appendChild(tpLine("", false, "6px"));
+    body.appendChild(tpLine("82%", true));
+    body.appendChild(tpLine("64%", true));
+    if(st === "quote") body.appendChild(tpLine("45%", true));
+  } else if(st === "quiz"){
+    var qbx = tpBox();
+    var qHead = document.createElement("div"); qHead.className = "tp-row";
+    var qDot = document.createElement("span"); qDot.className = "tp-dot"; qDot.style.background = accent;
+    qHead.appendChild(qDot); qHead.appendChild(tpLine(""));
+    qbx.appendChild(qHead);
+    CC_OPT_LETTERS.forEach(function(letter, oi){
+      var opt = document.createElement("div");
+      opt.className = "tp-opt" + (oi === 1 ? " correct" : "");
+      var chip = document.createElement("span"); chip.className = "tp-letter"; chip.textContent = letter;
+      chip.style.borderColor = oi === 1 ? "#12805c" : accent;
+      chip.style.color = accent;
+      if(oi === 1) chip.style.background = "#12805c";
+      opt.appendChild(chip); opt.appendChild(tpLine(oi % 2 ? "62%" : "78%", oi !== 1));
+      qbx.appendChild(opt);
+    });
+    body.appendChild(qbx);
+  } else if(st === "poll"){
+    var poll = document.createElement("div"); poll.className = "tp-poll";
+    ["ক · পক্ষে", "খ · বিপক্ষে"].forEach(function(txt){
+      var sp = document.createElement("span"); sp.textContent = txt;
+      sp.style.borderColor = accent; sp.style.color = inkBar;
+      sp.style.background = overlay ? "rgba(0,0,0,.42)" : ccHexA(accent, 0.07);
+      poll.appendChild(sp);
+    });
+    body.appendChild(poll);
+    body.appendChild(tpLine("70%", true));
+  } else if(st === "weather"){
+    var wbx = tpBox(); wbx.style.alignItems = "center";
+    var big = document.createElement("div"); big.className = "tp-big tp-center";
+    big.textContent = "৩২°"; big.style.color = inkBar;
+    wbx.appendChild(big);
+    wbx.appendChild(tpLine("55%", true));
+    var stats = document.createElement("div"); stats.className = "tp-row"; stats.style.width = "100%";
+    ["৩৪°", "২৬°", "২০%"].forEach(function(v){
+      var sp2 = document.createElement("span"); sp2.textContent = v; sp2.style.color = inkBar; sp2.style.flex = "1"; sp2.style.textAlign = "center";
+      stats.appendChild(sp2);
+    });
+    wbx.appendChild(stats);
+    body.appendChild(wbx);
+  } else if(st === "prayer" || st === "offer"){
+    var tbx = tpBox();
+    var labels = st === "prayer" ? [["ফজর","৫:১৫"],["যোহর","১২:০৫"],["মাগরিব","৫:২০"]]
+                                  : [["পোস্টার","৳২০০"],["লোগো","৳৫০০"],["ভিডিও","৳৮০০"]];
+    labels.forEach(function(pair){
+      var row = document.createElement("div"); row.className = "tp-row";
+      var lab = document.createElement("span"); lab.textContent = pair[0]; lab.style.color = inkBar;
+      var val = document.createElement("span"); val.textContent = pair[1]; val.style.color = accent; val.style.marginLeft = "auto";
+      row.appendChild(lab); row.appendChild(tpLine("", true)); row.appendChild(val);
+      tbx.appendChild(row);
+    });
+    body.appendChild(tbx);
+  } else if(st === "history"){
+    var date = document.createElement("div"); date.className = "tp-big tp-center";
+    date.textContent = "১২ ডিসেম্বর"; date.style.color = inkBar; date.style.fontSize = "13px";
+    body.appendChild(date);
+    ["১৯১১", "১৯৬৩"].forEach(function(year){
+      var hbx = tpBox(); hbx.style.flexDirection = "row";
+      var y = document.createElement("span"); y.textContent = year; y.style.color = accent; y.style.fontSize = "8px"; y.style.fontWeight = "900";
+      hbx.appendChild(y);
+      var hl = document.createElement("div"); hl.className = "tp-lines";
+      hl.appendChild(tpLine("")); hl.appendChild(tpLine("70%", true));
+      hbx.appendChild(hl);
+      body.appendChild(hbx);
+    });
+  } else if(st === "mahfil" || st === "obituary" || st === "notice"){
+    if(st === "obituary"){
+      var nm = document.createElement("div"); nm.className = "tp-big tp-center";
+      nm.textContent = "মরহুমের নাম"; nm.style.color = inkBar; nm.style.fontSize = "12px";
+      body.appendChild(nm);
     }
-    var lines = document.createElement("div"); lines.className = "tp-lines";
-    var l1 = document.createElement("div"); l1.className = "tp-line"; l1.style.background = inkBar; lines.appendChild(l1);
-    var l2 = document.createElement("div"); l2.className = "tp-line dim"; l2.style.background = inkBar; l2.style.width = "70%"; lines.appendChild(l2);
-    bx.appendChild(lines);
-    body.appendChild(bx);
+    var ibx = tpBox();
+    var infoLabels = st === "mahfil" ? ["বক্তা", "তারিখ", "স্থান"] : st === "notice" ? ["১", "২", "৩"] : ["জানাজা", "দোয়া"];
+    infoLabels.forEach(function(lab2){
+      var row2 = document.createElement("div"); row2.className = "tp-row";
+      var ls = document.createElement("span"); ls.textContent = lab2; ls.style.color = accent; ls.style.minWidth = "26px";
+      row2.appendChild(ls); row2.appendChild(tpLine("", false));
+      ibx.appendChild(row2);
+    });
+    body.appendChild(ibx);
+  } else {
+    for(var bi = 0; bi < 3; bi++){
+      var bx2 = tpBox(); bx2.style.flexDirection = "row";
+      var dot2 = document.createElement("span"); dot2.className = "tp-dot"; dot2.style.background = accent;
+      bx2.appendChild(dot2);
+      var lines2 = document.createElement("div"); lines2.className = "tp-lines";
+      lines2.appendChild(tpLine("")); lines2.appendChild(tpLine("70%", true));
+      bx2.appendChild(lines2);
+      body.appendChild(bx2);
+    }
   }
   mid.appendChild(body);
   prev.appendChild(mid);
@@ -7435,7 +8796,8 @@ function ccTplMetaOf(s, fallback){
   var lay = s.layout === "overlay" ? "Full Photo" : s.layout === "split" ? "Side Story" : "Photo Top";
   var size = s.ratio === "r11" ? "1:1" : s.ratio === "r169" ? "16:9" : s.ratio === "r916" ? "9:16" : "4:5";
   var th = CC_THEMES[(typeof s.theme === "number" && CC_THEMES[s.theme]) ? s.theme : 0];
-  return lay + " · " + size + " · " + (s.structure === "single" ? "একক, নম্বর ছাড়া" : "একাধিক, নম্বরসহ বক্স") + (s.showBrand === false ? " · ব্র্যান্ডিং বন্ধ" : "") + " · " + th.name.split(" — ")[0];
+  var structNames = {multi:"একাধিক, নম্বরসহ বক্স", single:"একক, নম্বর ছাড়া", quiz:"কুইজ / প্রশ্নোত্তর", mahfil:"ওয়াজ মাহফিল", prayer:"নামাজের সময়সূচি", greeting:"শুভেচ্ছা", weather:"আবহাওয়া", quote:"উক্তি / হাদিস", obituary:"শোক সংবাদ", notice:"বিজ্ঞপ্তি", poll:"মতামত পোল", history:"ইতিহাসের এই দিনে", offer:"অফার / প্রাইস লিস্ট"};
+  return lay + " · " + size + " · " + (structNames[s.structure] || structNames.multi) + (s.structure === "quiz" ? (s.showAnswers ? " · উত্তর দেখানো" : " · উত্তর লুকানো") : "") + (s.showBrand === false ? " · ব্র্যান্ডিং বন্ধ" : "") + " · " + th.name.split(" — ")[0];
 }
 function ccRenderTopTemplates(){
   var grid = document.getElementById("ccTopTplGrid"); if(!grid) return;
@@ -7474,12 +8836,22 @@ function ccApplyPreset(i){
   var p = CC_PRESET_TEMPLATES[i]; if(!p) return;
   cc.layout = p.layout; cc.theme = p.theme; cc.ratio = p.ratio;
   cc.structure = p.structure; cc.showBrand = p.showBrand;
+  if(p.showAnswers !== undefined) cc.showAnswers = !!p.showAnswers;
   cc.headSize = p.headSize || 100; cc.font = p.font || "serif";
+  cc.captionAuto = true;
   document.getElementById("ccBadge").value = p.badge || "";
-  if(p.headline) document.getElementById("ccHeadline").value = p.headline;
+  /* The photo and the words already typed stay put. A preset only
+     fills the headline when it is empty or still holds the previous
+     template's auto headline — a headline the user typed is never
+     overwritten. */
+  var headEl = document.getElementById("ccHeadline");
+  if(p.headline && (!headEl.value.trim() || headEl.value.trim() === cc.headlineAuto)){
+    headEl.value = p.headline;
+    cc.headlineAuto = p.headline;
+  }
   ccMarkSeg("ccTplSeg", "data-layout", cc.layout);
   ccMarkSeg("ccRatioSeg", "data-ccratio", cc.ratio);
-  ccMarkSeg("ccStructSeg", "data-ccstruct", cc.structure);
+  ccSyncStructureUI();
   ccMarkSeg("ccBrandSeg", "data-ccbrand", cc.showBrand ? "on" : "off");
   var hs = document.getElementById("ccHeadSize"); if(hs){ hs.value = cc.headSize; document.getElementById("ccHeadSizeVal").textContent = cc.headSize < 92 ? "Small" : cc.headSize > 112 ? "Large" : "Medium"; }
   var fEl = document.getElementById("ccFont"); if(fEl) fEl.value = cc.font;
@@ -7488,7 +8860,7 @@ function ccApplyPreset(i){
   cc.tplActive = "p" + i;
   ccRenderTopTemplates();
   ccRender();
-  toast("“" + p.name + "” টেমপ্লেট বসেছে — এখন ছবি, শিরোনাম আর ডিটেইলস বদলেই ডাউনলোড করুন");
+  toast("“" + p.name + "” টেমপ্লেট বসেছে — ছবি আর লেখা থেকে গেছে, দরকারি ঘরগুলো বদলেই ডাউনলোড করুন");
 }
 function ccRenderTemplates(){
   ccRenderTopTemplates();
@@ -7667,10 +9039,28 @@ document.getElementById("ccLibInsert").addEventListener("click", function(){
   var it = (typeof findItemById === "function") ? findItemById(isNaN(+id) ? id : +id) : null;
   if(!it && typeof ITEMS !== "undefined"){ for(var i=0;i<ITEMS.length;i++) if(String(ITEMS[i].id) === String(id)){ it = ITEMS[i]; break; } }
   if(!it){ toast("বাণীটা পাওয়া যাচ্ছে না"); return; }
-  if(cc.events.length >= CC_MAX_EVENTS){ toast("সর্বোচ্চ ৬টি ইভেন্ট হয়ে গেছে — একটা মুছে তারপর বসান"); return; }
   var det = (it.ar ? it.ar + "\n" : "") + (it.ref || "");
-  cc.events.push({name:it.bnText || "", details:det});
-  ccBuildEventEditors(); ccRender();
+  if(cc.structure === "quiz"){
+    if(cc.questions.length >= CC_MAX_QUESTIONS){ toast("সর্বোচ্চ ৬টি প্রশ্ন হয়ে গেছে — একটা মুছে তারপর বসান"); return; }
+    cc.questions.push({q:it.bnText || "", mode:"qa", options:["","","",""], correct:-1, answer:det});
+    ccBuildQuestionEditors(); ccRender();
+  } else if(cc.structure === "quote"){
+    cc.fields.quote.arabic = it.ar || "";
+    cc.fields.quote.quote = it.bnText || "";
+    cc.fields.quote.source = it.ref || "";
+    ccBuildSpecialEditor(); ccRender();
+  } else if(cc.structure === "greeting"){
+    cc.fields.greeting.message = it.bnText || "";
+    ccBuildSpecialEditor(); ccRender();
+  } else {
+    if(cc.events.length >= CC_MAX_EVENTS){ toast("সর্বোচ্চ ৬টি ইভেন্ট হয়ে গেছে — একটা মুছে তারপর বসান"); return; }
+    cc.events.push({name:it.bnText || "", details:det});
+    ccBuildEventEditors(); ccRender();
+    if(cc.structure !== "multi" && cc.structure !== "single"){
+      toast("বাণীটা ইভেন্টে বসেছে — Single/Multi গঠনে গেলেই কার্ডে দেখা যাবে");
+      return;
+    }
+  }
   toast("লাইব্রেরি থেকে বাণী কার্ডে বসেছে — " + (it.ref || ""));
 });
 
@@ -7710,6 +9100,10 @@ function ccCollectDraft(){
     badge:document.getElementById("ccBadge").value || "",
     headline:document.getElementById("ccHeadline").value || "",
     events:cc.events.map(function(ev){ return {name:ev.name || "", details:ev.details || ""}; }),
+    questions:cc.questions.map(function(q){ return ccNormalizeQuestion(JSON.parse(JSON.stringify(q))); }),
+    fields:JSON.parse(JSON.stringify(cc.fields)),
+    rows:JSON.parse(JSON.stringify(cc.rows)),
+    showAnswers:!!cc.showAnswers, headlineAuto:cc.headlineAuto || "",
     body:ccVisibleEvents().map(function(ev){ return (ev.details || ""); }).join("\n"),
     source:document.getElementById("ccSource").value || "",
     chanName:document.getElementById("ccChanName").value || "",
@@ -7782,6 +9176,14 @@ function ccApplyDraft(d){
     if(!evSet || !cc.events.length) cc.events = [{name:"", details:""}];
   }
   ccBuildEventEditors();
+  if(Array.isArray(d.questions) && d.questions.length){
+    cc.questions = d.questions.slice(0, CC_MAX_QUESTIONS).map(ccNormalizeQuestion);
+  }
+  cc.fields = ccNormalizeFields(d.fields);
+  cc.rows = ccNormalizeRows(d.rows);
+  cc.showAnswers = !!d.showAnswers;
+  cc.headlineAuto = typeof d.headlineAuto === "string" ? d.headlineAuto : "";
+  cc.captionAuto = true;
   document.getElementById("ccSource").value = d.source || "";
   if(d.chanName){ document.getElementById("ccChanName").value = d.chanName; cc.nameTouched = true; }
   document.getElementById("ccChanHandle").value = d.chanHandle || "";
@@ -7795,8 +9197,8 @@ function ccApplyDraft(d){
   cc.headSize = +d.headSize || 100;
   cc.showDate = d.showDate !== false;
   cc.showBrand = d.showBrand !== false;
-  cc.structure = d.structure === "single" ? "single" : "multi";
-  ccMarkSeg("ccStructSeg", "data-ccstruct", cc.structure);
+  cc.structure = CC_STRUCTURES.indexOf(d.structure) >= 0 ? d.structure : "multi";
+  ccSyncStructureUI();
   ccMarkSeg("ccBrandSeg", "data-ccbrand", cc.showBrand ? "on" : "off");
   cc.font = CC_FONTS[d.font] ? d.font : "serif";
   cc.bright = (d.bright === undefined ? 100 : +d.bright) || 100;
@@ -7875,6 +9277,7 @@ document.getElementById("ccClearDraftBtn").addEventListener("click", function(){
 })();
 /* Init + keep branding in sync when the section comes into view */
 ccBuildEventEditors();
+ccSyncStructureUI();
 ccRenderHistory();
 ccLibRenderList();
 ccRenderTemplates();
