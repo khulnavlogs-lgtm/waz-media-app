@@ -17,10 +17,10 @@
 <meta name="geo.placename" content="Khulna">
 <!-- PWA: manifest, service worker and icons live beside index.html in the repo root -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e6b4a">
+<meta name="theme-color" content="#0a0a0c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Waz Media">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -221,8 +221,8 @@
      Critical: body/heading/Arabic. Poster-only families are a second sheet.
      (Manrope, Scheherazade New and Amiri Quran were loaded but never used — removed.) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@500;600;700&family=Lora:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Galada&family=Hind+Siliguri:wght@500;600;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DotGothic16&family=Galada&family=Hind+Siliguri:wght@500;600;700&family=Lora:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root, :root[data-theme="light"]{
   --bg:#faf7f0; --bg2:#f1ebdd; --surface:#fffdf7; --surface2:#f4efe1;
@@ -1239,6 +1239,384 @@ body.admin-open .wa-support,body.admin-open .update-banner{display:none !importa
 .date-card .hijri{font-size:14px;font-weight:700;color:var(--gold);margin:0 0 8px}
 .date-card p{margin:0 0 10px;font-size:15px;line-height:1.7;color:var(--ink2)}
 .date-card .next-date{font-size:14px;font-weight:700;color:var(--accent);margin:0}
+
+/* ============================================================
+   v3.8 — Premium dark glass redesign (web + installed PWA look
+   identical): near-black ambient background, frosted-glass
+   surfaces, dotted display headings with a red dot, large
+   rounded cards, pill chips, floating pill bottom nav and a
+   sticky mini action bar in the Custom Card editor.
+   Poster/card artwork keeps its own colours — chrome only.
+   backdrop-filter is kept to key surfaces (header, nav, bars,
+   dialogs) so cheap phones stay smooth; cards use translucent
+   glass tint + border + shadow, which reads the same over the
+   ambient gradient without the blur cost.
+   ============================================================ */
+:root, :root[data-theme="dark"]{
+  --bg:#0a0a0c; --bg2:#0d0d10;
+  --surface:rgba(255,255,255,.05); --surface2:rgba(255,255,255,.09);
+  --ink:#f6f3ec; --ink2:#d2cfc3; --muted:#a8a396;
+  --line:rgba(255,255,255,.10);
+  --accent:#45c985; --accent2:#5ad69a; --accent-ink:#04120a; --accent-soft:rgba(69,201,133,.16);
+  --gold:#e3b959; --gold-bright:#f0cd7e; --gold-soft:rgba(227,185,89,.15);
+  --hero1:transparent; --hero2:transparent; --hero3:transparent;
+  --danger:#ff8266; --used-bg:#45c985; --used-ink:#04120a;
+  --radius:20px; --radius-sm:14px;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  --glass:rgba(255,255,255,.05); --glass-strong:rgba(26,26,32,.80);
+  --glass-border:rgba(255,255,255,.11);
+  --glass-shadow:0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+  --header-bg:rgba(10,10,12,.66); --dot:#ff453a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0a0a0c; --bg2:#0d0d10;
+    --surface:rgba(255,255,255,.05); --surface2:rgba(255,255,255,.09);
+    --ink:#f6f3ec; --ink2:#d2cfc3; --muted:#a8a396;
+    --line:rgba(255,255,255,.10);
+    --accent:#45c985; --accent2:#5ad69a; --accent-ink:#04120a; --accent-soft:rgba(69,201,133,.16);
+    --gold:#e3b959; --gold-bright:#f0cd7e; --gold-soft:rgba(227,185,89,.15);
+    --hero1:transparent; --hero2:transparent; --hero3:transparent;
+    --danger:#ff8266; --used-bg:#45c985; --used-ink:#04120a;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+    --glass:rgba(255,255,255,.05); --glass-strong:rgba(26,26,32,.80);
+    --glass-border:rgba(255,255,255,.11);
+    --glass-shadow:0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+    --header-bg:rgba(10,10,12,.66); --dot:#ff453a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4efe3; --bg2:#efe8d8;
+  --surface:rgba(255,253,247,.66); --surface2:rgba(244,239,225,.82);
+  --ink:#1d2b21; --ink2:#3f5145; --muted:#5c6b5d;
+  --line:rgba(29,43,33,.13);
+  --accent:#1e6b4a; --accent2:#2a7d58; --accent-ink:#ffffff; --accent-soft:rgba(30,107,74,.13);
+  --gold:#7d5c0e; --gold-bright:#b8892a; --gold-soft:rgba(184,137,42,.16);
+  --hero1:transparent; --hero2:transparent; --hero3:transparent;
+  --danger:#b23a24; --used-bg:#1e6b4a; --used-ink:#ffffff;
+  --radius:20px; --radius-sm:14px;
+  --shadow:0 14px 34px rgba(29,43,33,.13);
+  --glass:rgba(255,253,247,.62); --glass-strong:rgba(255,253,247,.90);
+  --glass-border:rgba(29,43,33,.12);
+  --glass-shadow:0 14px 34px rgba(29,43,33,.12), inset 0 1px 0 rgba(255,255,255,.75);
+  --header-bg:rgba(250,247,240,.72); --dot:#d92d20;
+  color-scheme: light;
+}
+
+/* Ambient backdrop the glass floats over */
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(920px 540px at 88% -6%, rgba(227,185,89,.15), transparent 62%),
+    radial-gradient(1040px 620px at 6% -2%, rgba(46,168,102,.22), transparent 64%),
+    radial-gradient(860px 720px at 52% 112%, rgba(46,168,102,.11), transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+}
+:root[data-theme="light"] body{
+  background:
+    radial-gradient(920px 540px at 88% -6%, rgba(227,185,89,.28), transparent 62%),
+    radial-gradient(1040px 620px at 6% -2%, rgba(46,168,102,.20), transparent 64%),
+    radial-gradient(860px 720px at 52% 112%, rgba(227,185,89,.16), transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+}
+section.alt{background:transparent}
+.hero{background:transparent}
+footer{background:rgba(127,127,127,.05); border-top:1px solid var(--glass-border)}
+
+/* Glass surfaces */
+.card,.panel,.daily-card,.khulna-card,.price-card,.reader,.dash-card,.day,
+.book-card,.surah-card,.name-card,.date-card,.bulk-row,.sample-card,
+.cc-tt-card,.cc-outbox,.cc-lib-item,.faq-list details,.trust-strip,
+.date-controls,.add-task,.ap-card,.ap-stat-card,.ap-frame,.ap-user,
+.cc-ev-block,.cc-q-block,.cc-row-block,.sched-row,.qstat,.firebase-box,
+.brand-locked,.dash-stat,.prayer-cell,.cc-drop,.cc-ver,.empty{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:22px;
+  box-shadow:var(--glass-shadow);
+}
+.reader,.daily-card,.ap-frame{border-radius:26px}
+.daily-card::after{inset:10px; border-radius:18px; border-color:var(--glass-border)}
+.card::before{background:linear-gradient(90deg,var(--accent),var(--gold)); height:3px}
+.card .arabic-wrap{background:rgba(127,127,127,.08); border:1px solid var(--glass-border); border-radius:16px}
+.empty{border-style:dashed}
+.cc-drop{border-style:dashed; border-color:color-mix(in srgb, var(--gold) 55%, transparent)}
+.cc-drop.has-img{border-style:solid; border-color:var(--glass-border); background:var(--glass)}
+.prayer-cell.next{background:var(--accent-soft); border-color:var(--accent)}
+.dash-stat,.qstat,.prayer-cell,.name-card{border-radius:18px}
+.surah-num{background:var(--accent-soft); border:1px solid var(--glass-border); border-radius:14px}
+.stat{background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:14px 16px; box-shadow:var(--glass-shadow)}
+.hero-stats{border-top:0; padding-top:0}
+.g-item{border-radius:20px}
+.sample-card canvas{border-radius:16px}
+.cc-tt-prev{border-radius:14px; border-color:var(--glass-border)}
+.cc-card{border-radius:20px}
+.poster{border-radius:20px}
+.faq-list summary::after{
+  content:"+"; width:34px; height:34px; flex:none; display:grid; place-items:center;
+  border-radius:50%; background:var(--surface2); border:1px solid var(--glass-border);
+  font-size:20px; color:var(--accent);
+}
+.faq-list details[open] summary::after{content:"–"}
+
+/* Header: frosted glass bar */
+header{
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--glass-border);
+}
+.logo{font-family:"DotGothic16","Noto Sans Bengali",sans-serif; font-weight:400; letter-spacing:.05em; gap:11px}
+.logo::after{content:""; width:7px; height:7px; border-radius:50%; background:var(--dot); margin-left:-4px; align-self:flex-start; margin-top:4px}
+.logo-mark{background:linear-gradient(140deg,#2ea866,#17603c); border-radius:12px; box-shadow:0 8px 20px rgba(23,96,60,.45), inset 0 1px 0 rgba(255,255,255,.35)}
+nav.main a{border-radius:999px}
+nav.main a:hover,nav.main a.active{background:var(--surface2); color:var(--ink)}
+.icon-btn{background:var(--glass); border:1px solid var(--glass-border); border-radius:14px}
+.icon-btn:hover{background:var(--surface2)}
+.user-chip{background:var(--glass); border:1px solid var(--glass-border)}
+nav.main.open{
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid var(--glass-border);
+  border-radius:0 0 24px 24px;
+}
+nav.main.open a{border-radius:14px; padding:13px 14px}
+
+/* Display headings: dotted Latin + Galada Bangla + red dot */
+.hero h1{font-family:"Noto Serif Bengali","Lora",Georgia,serif; font-weight:800}
+.hero h1::after{content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--dot); margin-left:8px}
+.sec-head h2,.samples-head h2,.reader-head h3{
+  font-family:"DotGothic16","Galada","Noto Serif Bengali",serif;
+  font-weight:400; letter-spacing:.015em; line-height:1.45;
+}
+.sec-head h2{font-size:clamp(27px,3.6vw,38px)}
+.samples-head h2{font-size:clamp(24px,3.2vw,33px)}
+.sec-head h2::after,.samples-head h2::after{
+  content:""; display:inline-block; width:9px; height:9px; border-radius:50%;
+  background:var(--dot); margin-left:9px; vertical-align:baseline;
+}
+.stat b,.dash-stat b,.qstat b,.price,.ap-stat-num,.ap-donut-c b{
+  font-family:"DotGothic16","Noto Sans Bengali",sans-serif; font-weight:400; letter-spacing:.02em;
+}
+
+/* Buttons & chips: pills, filled active state */
+.btn{border-radius:999px; padding:11px 20px}
+.btn-sm{padding:8px 16px}
+:root:not([data-theme="light"]) .btn-primary{background:#f6f3ec; color:#0a0a0c; box-shadow:0 10px 26px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .btn-primary:hover{filter:brightness(.94)}
+:root:not([data-theme="light"]) .field label.btn-primary{color:#0a0a0c}
+.btn-gold{background:linear-gradient(135deg,#eec96f,#c99a35); color:#1c1607; box-shadow:0 10px 26px rgba(201,154,53,.28)}
+.field label.btn-gold{color:#1c1607}
+.btn-ghost{background:var(--glass); border:1px solid var(--glass-border); color:var(--ink)}
+.btn-ghost:hover{background:var(--surface2)}
+.chip,.seg button,.cc-brand-chip,.brand-profiles button,.hide-used-toggle,.cc-q-mode button{
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:999px; color:var(--ink2); padding:9px 17px;
+}
+.chip.active,.seg button.active,.cc-brand-chip.active,.brand-profiles button.active,
+.hide-used-toggle.active,.cc-q-mode button.active{
+  background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:700;
+}
+.cc-brand-chip i,.brand-profiles button i{box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.toggle{background:var(--glass); border:1px solid var(--glass-border)}
+.toggle button.active{background:var(--surface2); color:var(--ink); box-shadow:none}
+.auth-tabs{background:var(--glass); border:1px solid var(--glass-border); border-radius:999px}
+.auth-tabs button{border-radius:999px}
+.auth-tabs button.active{background:var(--surface2); color:var(--ink); box-shadow:none}
+.tag,.lang-chip,.repeat-tag{border:1px solid var(--glass-border)}
+.card .ref{background:var(--accent-soft); border:1px solid var(--glass-border)}
+.cc-tpl button,.cc-bg-grid button,.cc-palettes button{
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;
+}
+.cc-tpl button.active,.cc-bg-grid button.active,.cc-palettes button.active{
+  border-color:var(--accent); background:var(--accent-soft); color:var(--ink);
+}
+.swatch{border-radius:14px}
+
+/* Inputs & search: glass fields */
+.search{background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; min-height:52px}
+.search input{min-height:50px}
+select.sel{background:var(--glass); border:1px solid var(--glass-border); border-radius:14px}
+.field textarea,.field input[type=text],.field input[type=email],.field input[type=password],
+.cc-outbox textarea,.ap-input,.date-controls input[type=date],.add-task input[type=text],
+.ap-topsearch input,.ap-search input{
+  background:color-mix(in srgb, var(--ink) 5%, transparent);
+  border:1px solid var(--glass-border); border-radius:14px;
+}
+.ap-topsearch input{border-radius:999px}
+input[type=range]{accent-color:var(--accent)}
+
+/* Dialogs, toast, banners: strong frosted glass */
+dialog{
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--glass-border); border-radius:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
+}
+dialog::backdrop{background:rgba(4,6,5,.62)}
+#toast{
+  background:var(--glass-strong); color:var(--ink);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--glass-border); border-radius:999px; padding:13px 20px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+.update-banner{
+  background:var(--glass-strong); color:var(--ink);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--glass-border); border-radius:22px;
+}
+.wa-support{
+  background:rgba(16,128,68,.92); border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px rgba(6,60,32,.45);
+}
+.back-top{
+  background:var(--glass-strong); border:1px solid var(--glass-border); color:var(--ink);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px rgba(0,0,0,.4);
+}
+.lib-tools{
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header,nav.main.open,dialog,#toast,.update-banner,.back-top{background:var(--bg2)}
+  .mobile-nav,#ccMiniBar{background:#17171c}
+  :root[data-theme="light"] .mobile-nav,:root[data-theme="light"] #ccMiniBar{background:#fffdf7}
+}
+
+/* Sticky mini action bar (Custom Card editor, phone) */
+#ccMiniBar{display:none}
+
+/* ===== Phone: floating pill nav + editor layout ===== */
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  section{padding:42px 0}
+  .hero{padding:34px 0 30px}
+  .sec-head h2{font-size:29px}
+  .samples-head h2{font-size:26px}
+  .panel{padding:18px}
+  .daily-card{padding:26px 20px 22px}
+  body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+
+  /* Floating pill bottom navigation */
+  .mobile-nav{
+    left:12px; right:12px;
+    bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid var(--glass-border);
+    border-radius:30px;
+    padding:7px;
+    gap:4px;
+    box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .mobile-nav a,.mobile-nav button{
+    border-radius:22px; min-height:56px; padding:7px 2px; gap:3px; position:relative;
+  }
+  .mobile-nav a.active{
+    background:var(--accent); color:var(--accent-ink);
+    box-shadow:0 8px 20px rgba(46,168,102,.4);
+  }
+  .mobile-nav a.active::after{
+    content:""; position:absolute; bottom:5px; left:50%; transform:translateX(-50%);
+    width:5px; height:5px; border-radius:50%; background:var(--dot);
+  }
+
+  /* Floating helpers sit clear of the pill nav (and the mini bar) */
+  .wa-support{
+    left:14px; bottom:calc(94px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    width:54px; height:54px; min-height:54px; padding:0; border-radius:50%;
+    display:grid; place-items:center;
+  }
+  .wa-support span{display:none}
+  .wa-support svg{width:26px; height:26px}
+  .back-top{right:14px; bottom:calc(94px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  #toast{bottom:calc(94px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  .update-banner{bottom:calc(160px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  body.cc-bar-on .wa-support,body.cc-bar-on .back-top{
+    bottom:calc(168px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  body.cc-bar-on #toast{bottom:calc(168px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+
+  /* Mini action bar above the pill nav while editing a card */
+  #ccMiniBar{
+    display:none; align-items:center; gap:10px;
+    position:fixed; left:12px; right:12px; z-index:49;
+    bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid var(--glass-border); border-radius:26px;
+    padding:10px; box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  #ccMiniBar.show{display:flex; animation:ccBarIn .25s ease}
+  @keyframes ccBarIn{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+  #ccMiniBar .cc-mini-label{display:flex; align-items:center; gap:9px; min-width:0; padding-left:4px}
+  #ccMiniBar .cc-mini-ic{
+    width:40px; height:40px; flex:none; border-radius:13px; display:grid; place-items:center;
+    background:linear-gradient(140deg,#2ea866,#17603c); color:#fff;
+  }
+  #ccMiniBar .cc-mini-ic svg{width:20px; height:20px}
+  #ccMiniBar .cc-mini-label b{display:block; font-size:13.5px; line-height:1.25; white-space:nowrap}
+  #ccMiniBar .cc-mini-label span{display:block; font-size:11.5px; color:var(--muted); line-height:1.25; white-space:nowrap}
+  #ccMiniBar .btn{flex:1 1 0; min-height:50px; padding:10px 8px; font-size:14.5px; white-space:nowrap}
+  body.admin-open #ccMiniBar{display:none}
+
+  /* Custom Card editor: preview pinned at top, controls below */
+  .cc-grid{display:flex; flex-direction:column; gap:18px}
+  .cc-stage{display:contents}
+  .cc-stage>.cc-card{
+    order:1; position:sticky; top:74px; z-index:6; align-self:center;
+    width:100%; max-width:min(540px,100%,40dvh);
+    box-shadow:0 26px 56px rgba(0,0,0,.5);
+  }
+  .cc-stage>.cc-card.r916{max-width:min(340px,100%,26dvh)}
+  .cc-stage>.cc-card.r169{max-width:min(660px,100%,64dvh)}
+  .cc-stage>.cc-overflow{order:2; align-self:center; width:100%}
+  .cc-grid>.panel{order:3}
+  .cc-stage>.poster-actions{order:4}
+  .cc-stage>.cc-outbox{order:5; align-self:center; width:100%}
+  .cc-stage>div{order:6; align-self:center; width:100%}
+  .cc-stage>.cc-size-note{order:7}
+  .cc-tt-grid{grid-template-columns:repeat(2,1fr); gap:12px}
+  .cc-tt-card{padding:10px; border-radius:20px}
+  .sample-grid{grid-template-columns:repeat(2,1fr); gap:12px}
+
+  /* Poster Studio: preview pinned at top too */
+  .studio-grid{display:flex; flex-direction:column; gap:18px}
+  .poster-stage{display:contents}
+  .poster-stage>.studio-used-banner{order:1; align-self:center}
+  .poster-stage>.poster{
+    order:2; position:sticky; top:74px; z-index:6; align-self:center;
+    width:100%; max-width:min(540px,100%,42dvh);
+  }
+  .poster-stage>.poster.r916{max-width:min(350px,100%,27dvh)}
+  .studio-grid>.panel{order:3}
+  .poster-stage>.poster-actions{order:4}
+  .poster-stage>p{order:5; align-self:center}
+  .preview-jump{display:none}
+
+  /* Roomier list rows */
+  .bulk-row,.sched-row,.cc-lib-item{padding:15px 16px}
+  .surah-card,.book-card{border-radius:20px}
+  .card-actions .btn{min-height:48px}
+  .hero-actions .btn{flex:1 1 150px; min-height:52px; white-space:nowrap; padding:11px 12px}
+}
+@media (prefers-reduced-motion: reduce){
+  #ccMiniBar.show{animation:none}
+}
 </style>
 </head>
 <body>
@@ -2718,10 +3096,28 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
   <a href="#custom" data-spy="custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg><span>কার্ড</span></a>
   <button type="button" id="mobileMoreBtn" aria-label="More sections" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>আরও</span></button>
 </nav>
+
+<!-- Sticky mini action bar: appears above the pill nav while the
+     Custom Card editor is on screen (phone only, like a mini-player) -->
+<div id="ccMiniBar" aria-label="কার্ডের দ্রুত অ্যাকশন">
+  <div class="cc-mini-label">
+    <span class="cc-mini-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+    <span><b>Custom Card</b><span>4K তৈরি</span></span>
+  </div>
+  <button class="btn btn-gold" id="ccMiniDl" type="button" aria-label="Download card as PNG">Download</button>
+  <button class="btn btn-primary" id="ccMiniShare" type="button" aria-label="Share card">Share</button>
+</div>
 <button class="back-top" id="backTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 
 <dialog id="whatsNewDlg" class="changelog">
   <h3>নতুন কী এসেছে — What's new</h3>
+  <h4>১৪ ডিসেম্বর ২০২৬ · v3.8 — Premium dark glass look</h4>
+  <ul>
+    <li><b>নতুন ডার্ক গ্লাস ডিজাইন:</b> পুরো অ্যাপ এখন প্রিমিয়াম near-black ব্যাকগ্রাউন্ডে frosted-glass কার্ড, বড় rounded কোণা আর pill বাটন দিয়ে সাজানো — ওয়েবসাইট আর ইনস্টল করা অ্যাপে (PWA) হুবহু একই look, ফোন আর কম্পিউটার দুটোতেই।</li>
+    <li><b>ভাসমান pill নেভিগেশন:</b> ফোনে নিচের মেনু এখন ভাসমান glass pill — কোন সেকশনে আছেন তা সবুজ pill আর লাল dot দিয়ে পরিষ্কার বোঝা যাবে।</li>
+    <li><b>Custom Card এডিটর আরও সহজ:</b> ফোনে কার্ডের প্রিভিউ উপরে আটকে (sticky) থাকবে, নিচে সব কন্ট্রোল; আর স্ক্রল করার সময়ও Download / Share বাটন mini bar-এ হাতের কাছে থাকবে। Poster Studio-তেও প্রিভিউ উপরে থাকবে।</li>
+    <li>পোস্টার আর কার্ডের নিজের ডিজাইন আগের মতোই আছে — শুধু অ্যাপের চেহারা বদলেছে। হালকা (light) থিম চাইলে উপরের থিম বাটনে চাপ দিন।</li>
+  </ul>
   <h4>১৪ ডিসেম্বর ২০২৬ · v3.7 — Multi-niche Custom Card</h4>
   <ul>
     <li><b>৫টি ব্র্যান্ড প্রোফাইল:</b> Sealion Lovers, Khulna Vlogs, Cine Explain, Waz Media আর TechCare Khulna — প্রতিটার নিজের লোগো, handle আর রঙ। Custom Card-এ এক চাপে ব্র্যান্ড বদলান, কার্ডের বার আর ক্যাপশন নিজে নিজে বদলে যাবে।</li>
@@ -2783,7 +3179,7 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 var SUPPORT_WHATSAPP = "8801311198501";
 var SUPPORT_WHATSAPP_MSG = "আসসালামু আলাইকুম, Waz Media নিয়ে একটা প্রশ্ন ছিল";
 var SITE_URL = "https://khulnavlogs-lgtm.github.io/waz-media-app/";
-var APP_VERSION = "3.6.0";
+var APP_VERSION = "3.8.0";
 function bn(n){ var t = String(n); if(/^\d{4,}$/.test(t)) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ","); return t.replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
 
 /* ---------- Data: one source of truth ---------- */
@@ -3028,8 +3424,10 @@ var PLAN = [
     var btn = document.getElementById("themeToggle");
     if(btn) btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
   }
-  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(prefersDark ? "dark" : "light");
+  /* v3.8: the premium dark glass look is the default everywhere —
+     phone, desktop browser and the installed PWA all open the same.
+     The header toggle still switches to the light paper theme. */
+  applyTheme("dark");
   document.addEventListener("DOMContentLoaded", function(){ applyTheme(root.getAttribute("data-theme")||"light"); });
   window.__applyTheme = applyTheme;
 })();
@@ -11343,6 +11741,32 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   if(b) b.addEventListener("click", openWhatsNew);
   var f = document.getElementById("footWhatsNew");
   if(f) f.addEventListener("click", openWhatsNew);
+})();
+
+/* ---------- Custom Card mini action bar (phone) ----------
+   Floats above the pill nav while the editor section crosses the
+   middle of the screen; buttons proxy the real Download/Share. */
+(function(){
+  var bar = document.getElementById("ccMiniBar");
+  var sec = document.getElementById("custom");
+  if(!bar || !sec) return;
+  var dl = document.getElementById("ccMiniDl"), sh = document.getElementById("ccMiniShare");
+  if(dl) dl.addEventListener("click", function(){
+    var b = document.getElementById("ccDlPng"); if(b) b.click();
+  });
+  if(sh) sh.addEventListener("click", function(){
+    var b = document.getElementById("ccShareBtn"); if(b) b.click();
+  });
+  function setBar(on){
+    bar.classList.toggle("show", on);
+    document.body.classList.toggle("cc-bar-on", on);
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ setBar(en.isIntersecting); });
+    }, {rootMargin:"-38% 0px -38% 0px", threshold:0});
+    io.observe(sec);
+  }
 })();
 
 /* ---------- PWA: install button + service worker (network-first) ----------
