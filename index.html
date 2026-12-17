@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- v3.12.1 security: Content-Security-Policy. GitHub Pages cannot set
+     response headers, so the policy rides in a meta tag (which also
+     means frame-ancestors / report-uri are unavailable — those need a
+     real header). Allowlist is exactly what the app uses:
+       scripts  self + Firebase SDK (gstatic) + JSZip (cdnjs), both
+                pinned with SRI hashes at their loaders below
+       styles   self + Google Fonts CSS
+       fonts    Google Fonts files (gstatic)
+       images   self + data:/blob: (uploads, canvas poster export)
+       connect  self (pool.json) + AlQuran Cloud + jsDelivr hadith API
+                + Firebase Auth/Firestore endpoints
+       frame    the Firebase authDomain helper frame only
+     'unsafe-inline' for script/style is unavoidable in this single-file
+     app: the whole UI is inline script/style blocks, inline style
+     attributes and the font preload onload handlers. Everything else
+     (objects, base hijack, form posts off-site) is locked down. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://waz-media-6d6c6.firebaseapp.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="color-scheme" content="light dark">
 <script>
 /* v3.9 speed: spot a low-end phone / slow connection BEFORE first paint
@@ -3619,7 +3636,7 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 var SUPPORT_WHATSAPP = "8801311198501";
 var SUPPORT_WHATSAPP_MSG = "আসসালামু আলাইকুম, Waz Media নিয়ে একটা প্রশ্ন ছিল";
 var SITE_URL = "https://khulnavlogs-lgtm.github.io/waz-media-app/";
-var APP_VERSION = "3.12.0";
+var APP_VERSION = "3.12.1";
 function bn(n){ var t = String(n); if(/^\d{4,}$/.test(t)) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ","); return t.replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
 
 /* ---------- Data: one source of truth ---------- */
@@ -5938,6 +5955,9 @@ function loadJsZip(cb){
   jszipLoading = true;
   var sc = document.createElement("script");
   sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+  /* SRI: pin the exact JSZip 3.10.1 bytes — a tampered CDN file is refused */
+  sc.integrity = "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG";
+  sc.crossOrigin = "anonymous";
   sc.onload = function(){ jszipLoading = false; cb(typeof JSZip !== "undefined"); };
   sc.onerror = function(){ jszipLoading = false; cb(false); };
   document.head.appendChild(sc);
@@ -6555,17 +6575,27 @@ function fbSdkPresent(){
 }
 function loadFirebaseSdk(cb){
   if(fbSdkPresent()){ cb(true); return; }
+  /* SRI hashes pin the exact Firebase 10.12.5 compat bytes — if the
+     CDN ever serves anything else, the browser refuses to run it.
+     (Google Fonts CSS is generated per browser, so it cannot take
+     SRI; the CSP style-src allowlist covers it instead.) */
   var urls = [
-    "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
-    "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
-    "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"
+    ["https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
+     "sha384-mLD+wdwynYnAhgHAkdPP5hroWJXJTNy5C2OhPKM55zuiV2vjzFD1LtBohaHq2Ex8"],
+    ["https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
+     "sha384-NiuRnBs5Z0OgJ12kYJLSeWxANeJN369zH3+Zn0TGVPaCH/TKmbPFqfOmmLtrj+wg"],
+    ["https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js",
+     "sha384-/SBCyt0JELVRyyrOp+QG5CdnpVoAry+uw9hdherLgyZxxePtHjOvQmJU5CHymUhT"]
   ];
   var i = 0;
   (function next(){
     if(fbSdkPresent()){ cb(true); return; }
     if(i >= urls.length){ cb(fbSdkPresent()); return; }
     var s = document.createElement("script");
-    s.src = urls[i]; i++;
+    s.src = urls[i][0];
+    s.integrity = urls[i][1];
+    s.crossOrigin = "anonymous";
+    i++;
     s.async = false;
     s.onload = function(){ next(); };
     s.onerror = function(){ cb(false); };
