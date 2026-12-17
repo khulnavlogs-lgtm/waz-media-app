@@ -20,6 +20,34 @@
   if (lite) document.documentElement.className += " perf-lite";
 })();
 </script>
+<script>
+/* v3.12 — separate pages. The site used to be one long page and
+   scrolling drifted from one section into the next. Now every main
+   section is its own page (only one visible at a time) and the hash
+   is the address of the page: #library, #custom, #quran ... The
+   page is picked from the hash here, before first paint, so a deep
+   link or a refresh opens straight on the right page with no flash
+   of the others. The full router lives at the end of <body>. */
+(function(){
+  var map = {"":"home","top":"home","home":"home","samples":"home",
+    "khulna":"home","dashboard":"home","library":"library",
+    "quran":"quran","hadith":"hadith","names":"names","dates":"dates",
+    "studio":"studio","bulk":"bulk","custom":"custom",
+    "planner":"planner","gallery":"gallery","pricing":"pricing",
+    "faq":"faq"};
+  window.__wazPageMap = map;
+  var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+  document.documentElement.setAttribute("data-page", map[h] || "home");
+  /* Early stub so any control can switch page; the router at the
+     end of <body> replaces it with the full version. */
+  window.wazGoto = function(hash){
+    hash = String(hash || "").replace(/^#/, "").toLowerCase();
+    if (!(hash in map)) return;
+    if (location.hash === "#" + hash) window.scrollTo(0, 0);
+    else location.hash = hash;
+  };
+})();
+</script>
 <link rel="icon" href="data:,">
 <title>Waz Media — ইসলামিক পোস্টার, কুরআনের আয়াত, হাদিস, দোয়া ও নামাজের সময়সূচি খুলনা | Islamic Poster Maker</title>
 <meta name="description" content="Waz Media — যাচাইকৃত ইসলামিক বাণীর ফ্রি পোস্টার টুল: ৩,১৫০টি বাণী (কুরআনের আয়াত ১,৮১৬, সহীহ হাদিস ১,২৩৯, দোয়া ৬৯, উক্তি ২৬), সম্পূর্ণ কুরআন (১১৪ সূরা, ৬,২৩৬ আয়াত), হাদিসের কিতাব, আল্লাহর ৯৯ নাম (আসমাউল হুসনা), খুলনার নামাজের সময়সূচি আর আজকের দোয়া। কুইজ পোস্টার, ওয়াজ মাহফিল পোস্টার ও খুলনার ‘আজ খুলনায়’ নিউজ কার্ড বানান নিজের ছবি-লোগোসহ, 4K ডাউনলোডে। Free Islamic poster maker: 3,150 verified sayings, Full Quran, 99 Names of Allah, Khulna prayer times, quiz & waz mahfil posters.">
@@ -167,7 +195,7 @@
           "name": "Pro কীভাবে কিনবো / চালু করবো?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pro-এর দাম মাসে ৳১৯৯, বছরে ৳১,৯৯০। পেমেন্ট হয় ম্যানুয়ালি bKash-এ: Pricing সেকশনে “Get Pro” চাপুন অথবা WhatsApp সাপোর্টে মেসেজ করুন — পেমেন্টের নম্বর আর নিয়ম জানিয়ে দেওয়া হবে। পেমেন্টের পর আপনার নাম, যে নম্বর থেকে পাঠিয়েছেন আর Transaction ID পাঠালে যাচাই করে আপনার অ্যাকাউন্টে Pro চালু করে দেওয়া হবে। মেয়াদ গণনা হবে যাচাইয়ের দিন থেকে।"
+            "text": "Pro-এর দাম মাসে ৳১৯৯, বছরে ৳১,৯৯০। পেমেন্ট হয় ম্যানুয়ালি bKash-এ: Pricing পেজে “Get Pro” চাপুন অথবা WhatsApp সাপোর্টে মেসেজ করুন — পেমেন্টের নম্বর আর নিয়ম জানিয়ে দেওয়া হবে। পেমেন্টের পর আপনার নাম, যে নম্বর থেকে পাঠিয়েছেন আর Transaction ID পাঠালে যাচাই করে আপনার অ্যাকাউন্টে Pro চালু করে দেওয়া হবে। মেয়াদ গণনা হবে যাচাইয়ের দিন থেকে।"
           }
         },
         {
@@ -1886,6 +1914,89 @@ html.perf-lite *,html.perf-lite *::before,html.perf-lite *::after{
 html.perf-lite .cc-m-sticky{
   -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--bg2);
 }
+
+/* ============================================================
+   v3.12 — Separate pages. Each main section is its own page;
+   only the page named by html[data-page] (set from the hash
+   before first paint, then kept in sync by the router) is
+   shown, so scrolling inside a page can never drift into
+   another section. Hidden pages are display:none — the
+   browser does not lay out or paint them at all, which keeps
+   the v3.9 speed work (lazy pool, lazy grids, lazy editor)
+   exactly as it was: their IntersectionObservers simply fire
+   when their page is opened. Nothing is re-created on a page
+   switch, so drafts, filters, login and brand choices all
+   survive leaving a page and coming back.
+   ============================================================ */
+main [data-page]{display:none}
+html[data-page="home"] main [data-page="home"]:not(#dashboard),
+html[data-page="library"] main [data-page="library"],
+html[data-page="quran"] main [data-page="quran"],
+html[data-page="hadith"] main [data-page="hadith"],
+html[data-page="names"] main [data-page="names"],
+html[data-page="dates"] main [data-page="dates"],
+html[data-page="studio"] main [data-page="studio"],
+html[data-page="bulk"] main [data-page="bulk"],
+html[data-page="custom"] main [data-page="custom"],
+html[data-page="planner"] main [data-page="planner"],
+html[data-page="gallery"] main [data-page="gallery"],
+html[data-page="pricing"] main [data-page="pricing"],
+html[data-page="faq"] main [data-page="faq"]{display:block}
+/* The dashboard keeps its own logged-in show/hide logic on Home */
+html:not([data-page="home"]) #dashboard{display:none !important}
+/* Extra menu entries (dates / planner / gallery) live in the
+   dropdown menu only, so the desktop header stays uncluttered */
+nav.main a.nav-extra{display:none}
+@media (max-width:1150px){
+  nav.main.open a.nav-extra{display:inline-flex}
+  nav.main.open{max-height:calc(100dvh - 76px); overflow-y:auto}
+}
+/* "More" pill lights up on every page that is not one of the
+   four pill shortcuts, so the current page is always clear */
+@media (max-width:900px){
+  .mobile-nav button.active{
+    background:var(--accent); color:var(--accent-ink);
+    box-shadow:0 8px 20px rgba(46,168,102,.4);
+  }
+}
+/* Home: quick shortcuts to every tool page */
+.home-tools{padding:46px 0 6px}
+.home-tools .sec-head{margin-bottom:20px}
+.tool-grid{
+  display:grid; gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));
+}
+.tool-card{
+  display:flex; gap:14px; align-items:flex-start;
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:22px; box-shadow:var(--glass-shadow);
+  padding:18px; text-decoration:none; color:var(--ink);
+  min-height:96px;
+}
+.tool-card:hover{border-color:var(--accent)}
+.tool-ic{
+  flex:none; width:46px; height:46px; border-radius:15px;
+  display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent);
+  border:1px solid var(--glass-border);
+}
+.tool-ic svg{width:23px; height:23px}
+.tool-card b{display:block; font-size:16.5px; line-height:1.4}
+.tool-txt{display:block; min-width:0}
+.tool-txt>span{display:block; font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:3px}
+.tool-card .tool-go{margin-left:auto; flex:none; color:var(--accent); font-weight:800; font-size:18px; line-height:1.4}
+@media (max-width:900px){
+  .home-tools{padding:34px 0 2px}
+  .tool-grid{grid-template-columns:1fr 1fr; gap:10px}
+  .tool-card{flex-direction:column; gap:10px; padding:15px; min-height:0}
+  .tool-card .tool-go{display:none}
+  .tool-card b{font-size:15.5px}
+  .tool-txt>span{font-size:12.5px}
+}
+@media (max-width:380px){
+  .tool-grid{grid-template-columns:1fr}
+  .tool-card{flex-direction:row; align-items:center}
+}
 </style>
 </head>
 <body>
@@ -1899,14 +2010,18 @@ html.perf-lite .cc-m-sticky{
     </a>
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="main" id="mainNav" aria-label="প্রধান মেনু">
+      <a href="#top">হোম</a>
       <a href="#library">বাণীর লাইব্রেরি</a>
       <a href="#quran">সম্পূর্ণ কুরআন</a>
       <a href="#hadith">হাদিসের কিতাব</a>
       <a href="#khulna">আজ খুলনায়</a>
       <a href="#names">আল্লাহর ৯৯ নাম</a>
+      <a href="#dates" class="nav-extra">ইসলামিক গুরুত্বপূর্ণ দিন</a>
       <a href="#studio">পোস্টার স্টুডিও</a>
       <a href="#bulk">বাল্ক প্যাক</a>
       <a href="#custom">কাস্টম কার্ড</a>
+      <a href="#planner" class="nav-extra">Planner — পরিকল্পনা</a>
+      <a href="#gallery" class="nav-extra">My Gallery — আমার গ্যালারি</a>
       <a href="#pricing">মূল্য</a>
       <a href="#faq">সাধারণ জিজ্ঞাসা</a>
     </nav>
@@ -1931,7 +2046,7 @@ html.perf-lite .cc-m-sticky{
 <main id="top">
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero" data-page="home">
     <div class="wrap hero-grid">
       <div>
         <h1><span class="hl">সুন্দর ইসলামিক পোস্টার</span> প্রতিদিনের জন্য, মাত্র কয়েক ক্লিকে</h1>
@@ -1964,8 +2079,32 @@ html.perf-lite .cc-m-sticky{
     </div>
   </div>
 
+  <!-- QUICK SHORTCUTS: every tool is its own page now -->
+  <section class="home-tools" data-page="home" aria-label="সব টুলের শর্টকাট">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>কোন কাজটা করবেন?</h2>
+        <p>প্রতিটা টুল এখন আলাদা পেজে — যেটায় চাপ দেবেন শুধু সেটাই খুলবে, স্ক্রল করে অন্য অংশে চলে যাওয়ার ঝামেলা আর নেই।</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="#library"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span><span class="tool-txt"><b>বাণীর লাইব্রেরি</b><span>৩,১৫০টি যাচাইকৃত আয়াত, হাদিস, দোয়া ও উক্তি — খুঁজে বেছে নিন</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#studio"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="tool-txt"><b>পোস্টার স্টুডিও</b><span>বাণী দিয়ে এক ক্লিকে সুন্দর পোস্টার — Download বা Share</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#custom"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><span class="tool-txt"><b>কাস্টম কার্ড</b><span>২৬টি টেমপ্লেটে নিজের ছবি-লেখা দিয়ে 4K কার্ড বানান</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#bulk"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="tool-txt"><b>বাল্ক প্যাক</b><span>পুরো সপ্তাহ বা মাসের পোস্টার একবারে ZIP আকারে</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#quran"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg></span><span class="tool-txt"><b>সম্পূর্ণ কুরআন</b><span>১১৪ সূরা, ৬,২৩৬ আয়াত — যেকোনো আয়াত দিয়ে পোস্টার</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#hadith"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h13v18H6Z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M10 8h5M10 12h5"/></svg></span><span class="tool-txt"><b>হাদিসের কিতাব</b><span>সহীহ বুখারী, মুসলিমসহ প্রধান হাদিসের বইগুলো পড়ুন</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#names"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l2.2 4.8L19.5 9l-3.8 3.6.9 5.2L12 15.4l-4.6 2.4.9-5.2L4.5 9l5.3-1.2Z"/></svg></span><span class="tool-txt"><b>আল্লাহর ৯৯ নাম</b><span>আসমাউল হুসনা — আরবি, উচ্চারণ ও অর্থসহ</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#dates"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tool-txt"><b>ইসলামিক গুরুত্বপূর্ণ দিন</b><span>রমজান, ঈদ, শবে বরাত, শবে কদর — তারিখসহ</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#planner"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg></span><span class="tool-txt"><b>Planner — পরিকল্পনা</b><span>৭ দিনের কনটেন্ট প্ল্যান সাজিয়ে টিক দিয়ে রাখুন</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#gallery"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg></span><span class="tool-txt"><b>My Gallery</b><span>সেভ করা পোস্টারগুলো এখানে — আবার খুলে এডিট করুন</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#pricing"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="tool-txt"><b>মূল্য — Pricing</b><span>Free আর Pro প্ল্যানের পার্থক্য ও দাম</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+        <a class="tool-card" href="#faq"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="tool-txt"><b>সাধারণ জিজ্ঞাসা — FAQ</b><span>পোস্টার, পেমেন্ট আর ওয়াটারমার্ক নিয়ে প্রশ্নের উত্তর</span></span><span class="tool-go" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- SAMPLE GALLERY: real template output, tap to open that template -->
-  <section class="samples-sec" id="samples" aria-label="নমুনা পোস্টার">
+  <section class="samples-sec" id="samples" data-page="home" aria-label="নমুনা পোস্টার">
     <div class="wrap">
       <div class="samples-head">
         <div>
@@ -1980,7 +2119,7 @@ html.perf-lite .cc-m-sticky{
 
 
   <!-- আজ খুলনায়: Khulna prayer times + daily dua -->
-  <section id="khulna" aria-label="আজ খুলনায় — নামাজের সময়সূচি ও আজকের দোয়া">
+  <section id="khulna" data-page="home" aria-label="আজ খুলনায় — নামাজের সময়সূচি ও আজকের দোয়া">
     <div class="wrap">
       <div class="sec-head">
         <h2>আজ খুলনায় — নামাজের সময়সূচি ও আজকের দোয়া</h2>
@@ -2014,7 +2153,7 @@ html.perf-lite .cc-m-sticky{
     </div>
   </section>
 
-  <div class="wrap dash" id="dashboard">
+  <div class="wrap dash" id="dashboard" data-page="home">
     <div class="dash-card">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
         <h2 style="margin:0;font-family:'Lora',Georgia,serif;font-size:22px">Assalamu Alaikum, <span id="dashName"></span></h2>
@@ -2097,11 +2236,11 @@ html.perf-lite .cc-m-sticky{
   </div>
 
   <!-- LIBRARY -->
-  <section id="library">
+  <section id="library" data-page="library">
     <div class="wrap">
       <div class="sec-head">
         <h2>বাণীর লাইব্রেরি — <span class="js-pool-total-bn">৩,১৫০</span>টি যাচাইকৃত বাণী</h2>
-        <p>এখন মোট <b><span class="js-pool-total-bn">৩,১৫০</span>টি বাণী</b> — কুরআনের আয়াত <b class="js-pool-quran-bn">১,৮১৬</b>টি, সহীহ হাদিস <b class="js-pool-hadith-bn">১,২৩৯</b>টি, দোয়া <b class="js-pool-dua-bn">৬৯</b>টি আর মনীষীদের উক্তি <b class="js-pool-quote-bn">২৬</b>টি। প্রতিটির সঙ্গে আছে আরবি মূল পাঠ, বাংলা অনুবাদ আর পূর্ণ সূত্র — সূরা ও আয়াত নম্বর, অথবা হাদিসের কিতাবের নাম ও হাদিস নম্বর — যাতে শেয়ার করার আগে নিজেই যাচাই করে নিতে পারেন। এত বাণী দিয়ে <b><span class="js-pool-months-bn">১০৫</span>টি পূর্ণ মাসিক প্যাক</b> হবে, একটাও পুনরাবৃত্তি ছাড়া। এখানেই শেষ নয়: নিচের <a href="#quran"><b>সম্পূর্ণ কুরআন</b></a> অংশে আছে সব <b>৬,২৩৬টি আয়াত</b> আর <a href="#hadith"><b>হাদিসের কিতাব</b></a> অংশে আরও হাজারো হাদিস — <b>প্রতিটিই পোস্টার করা যাবে</b>। কোনো বাণী দিয়ে পোস্টার বানালেই তা <b>✓ Done</b> চিহ্নিত হয়ে যাবে, যাতে ভুলে একই আয়াত বা হাদিস আবার ব্যবহার না হয়। <span lang="en">3,150 verified sayings with Arabic, Bangla translation and full references.</span></p>
+        <p>এখন মোট <b><span class="js-pool-total-bn">৩,১৫০</span>টি বাণী</b> — কুরআনের আয়াত <b class="js-pool-quran-bn">১,৮১৬</b>টি, সহীহ হাদিস <b class="js-pool-hadith-bn">১,২৩৯</b>টি, দোয়া <b class="js-pool-dua-bn">৬৯</b>টি আর মনীষীদের উক্তি <b class="js-pool-quote-bn">২৬</b>টি। প্রতিটির সঙ্গে আছে আরবি মূল পাঠ, বাংলা অনুবাদ আর পূর্ণ সূত্র — সূরা ও আয়াত নম্বর, অথবা হাদিসের কিতাবের নাম ও হাদিস নম্বর — যাতে শেয়ার করার আগে নিজেই যাচাই করে নিতে পারেন। এত বাণী দিয়ে <b><span class="js-pool-months-bn">১০৫</span>টি পূর্ণ মাসিক প্যাক</b> হবে, একটাও পুনরাবৃত্তি ছাড়া। এখানেই শেষ নয়: <a href="#quran"><b>সম্পূর্ণ কুরআন</b></a> পেজে আছে সব <b>৬,২৩৬টি আয়াত</b> আর <a href="#hadith"><b>হাদিসের কিতাব</b></a> পেজে আরও হাজারো হাদিস — <b>প্রতিটিই পোস্টার করা যাবে</b>। কোনো বাণী দিয়ে পোস্টার বানালেই তা <b>✓ Done</b> চিহ্নিত হয়ে যাবে, যাতে ভুলে একই আয়াত বা হাদিস আবার ব্যবহার না হয়। <span lang="en">3,150 verified sayings with Arabic, Bangla translation and full references.</span></p>
         <p style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="used-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Done = already used</span><span id="usedSummary" style="font-size:14.5px;color:var(--muted)"></span></p>
       </div>
       <div class="lib-tools">
@@ -2140,7 +2279,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- FULL QURAN -->
-  <section id="quran" class="alt">
+  <section id="quran" data-page="quran" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <h2>Full Quran — সম্পূর্ণ কুরআন</h2>
@@ -2194,7 +2333,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- HADITH BOOKS -->
-  <section id="hadith">
+  <section id="hadith" data-page="hadith">
     <div class="wrap">
       <div class="sec-head">
         <h2>Hadith Books — হাদিসের কিতাব</h2>
@@ -2232,7 +2371,7 @@ html.perf-lite .cc-m-sticky{
 
 
   <!-- আসমাউল হুসনা: 99 Names of Allah -->
-  <section id="names" class="alt" aria-label="আল্লাহর ৯৯ নাম — আসমাউল হুসনা">
+  <section id="names" data-page="names" class="alt" aria-label="আল্লাহর ৯৯ নাম — আসমাউল হুসনা">
     <div class="wrap">
       <div class="sec-head">
         <h2>আল্লাহর ৯৯ নাম — আসমাউল হুসনা</h2>
@@ -2250,7 +2389,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- ইসলামিক গুরুত্বপূর্ণ দিন -->
-  <section id="dates" aria-label="ইসলামিক গুরুত্বপূর্ণ দিন">
+  <section id="dates" data-page="dates" aria-label="ইসলামিক গুরুত্বপূর্ণ দিন">
     <div class="wrap">
       <div class="sec-head">
         <h2>ইসলামিক গুরুত্বপূর্ণ দিন</h2>
@@ -2271,7 +2410,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- STUDIO -->
-  <section id="studio" class="alt">
+  <section id="studio" data-page="studio" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <h2>Poster Studio — Paper &amp; Type Style</h2>
@@ -2374,11 +2513,11 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- BULK PACK -->
-  <section id="bulk">
+  <section id="bulk" data-page="bulk">
     <div class="wrap">
       <div class="sec-head">
         <h2>Bulk Pack — Weekly &amp; Monthly <span class="zip-badge">1 ZIP DOWNLOAD</span></h2>
-        <p>Generate a whole week (7 posters) or a whole month (30 posters) in one go — the Library now has <b><span class="js-pool-total-bn">৩,১৫০</span>টি বাণী</b>, so a full Monthly 30 pack is now <b>all unique, zero repeats</b> — Quran-only and Hadith-only Monthly packs are all-unique too. Choose the pack source — <b>All / Quran only / Hadith only / Dua only</b> — and pick your <b>custom start date</b> below. Every poster is scheduled date-wise: <b>কোন দিন কোনটা পোস্ট করতে হবে</b> তা প্রতিটি row-তে, ফাইলের নামে, আর ZIP-এর ভিতরের <b>SCHEDULE.txt</b> ফাইলে পরিষ্কার লেখা থাকবে। Download is <b>one single ZIP file</b> — each poster inside is named like <b>Day01_2026-12-05_Saturday_… .png</b>. Downloaded posters auto-mark <b>✓ Done</b>. <b>Poster size:</b> posters are made <b>4:5 (1080×1350)</b> by default — the size that performs best in the Facebook feed — and you can switch to <b>1:1 (1080×1080)</b> or <b>9:16 (1080×1920)</b> with the size buttons below. <b>আরও আছে:</b> উপরের <a href="#quran"><b>Full Quran</b></a> সেকশনে যেকোনো সূরা খুলে <b>“Poster pack from this surah”</b> চাপলেই সেই সূরার আয়াত দিয়েই পুরো প্যাক তৈরি হয়ে যাবে — মোট <b>৬,২৩৬টি আয়াতের যেকোনোটি</b> দিয়েই এখন পোস্টার হবে।</p>
+        <p>Generate a whole week (7 posters) or a whole month (30 posters) in one go — the Library now has <b><span class="js-pool-total-bn">৩,১৫০</span>টি বাণী</b>, so a full Monthly 30 pack is now <b>all unique, zero repeats</b> — Quran-only and Hadith-only Monthly packs are all-unique too. Choose the pack source — <b>All / Quran only / Hadith only / Dua only</b> — and pick your <b>custom start date</b> below. Every poster is scheduled date-wise: <b>কোন দিন কোনটা পোস্ট করতে হবে</b> তা প্রতিটি row-তে, ফাইলের নামে, আর ZIP-এর ভিতরের <b>SCHEDULE.txt</b> ফাইলে পরিষ্কার লেখা থাকবে। Download is <b>one single ZIP file</b> — each poster inside is named like <b>Day01_2026-12-05_Saturday_… .png</b>. Downloaded posters auto-mark <b>✓ Done</b>. <b>Poster size:</b> posters are made <b>4:5 (1080×1350)</b> by default — the size that performs best in the Facebook feed — and you can switch to <b>1:1 (1080×1080)</b> or <b>9:16 (1080×1920)</b> with the size buttons below. <b>আরও আছে:</b> <a href="#quran"><b>Full Quran</b></a> পেজে যেকোনো সূরা খুলে <b>“Poster pack from this surah”</b> চাপলেই সেই সূরার আয়াত দিয়েই পুরো প্যাক তৈরি হয়ে যাবে — মোট <b>৬,২৩৬টি আয়াতের যেকোনোটি</b> দিয়েই এখন পোস্টার হবে।</p>
       </div>
       <div class="date-controls" id="bulkDateControls">
         <div class="dc-field">
@@ -2432,7 +2571,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- CUSTOM CARD DESIGN -->
-  <section id="custom" class="alt">
+  <section id="custom" data-page="custom" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <h2>Custom Card Design — নিজের পোস্টার নিজেই বানান <span class="cc-4k">4K DOWNLOAD</span></h2>
@@ -2841,7 +2980,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- PLANNER -->
-  <section id="planner">
+  <section id="planner" data-page="planner">
     <div class="wrap">
       <div class="sec-head">
         <h2>7-Day Content Planner</h2>
@@ -2863,7 +3002,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- GALLERY -->
-  <section id="gallery" class="alt">
+  <section id="gallery" data-page="gallery" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <h2>My Gallery</h2>
@@ -2875,7 +3014,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- PRICING -->
-  <section id="pricing">
+  <section id="pricing" data-page="pricing">
     <div class="wrap">
       <div class="sec-head">
         <h2>Pricing</h2>
@@ -2919,7 +3058,7 @@ html.perf-lite .cc-m-sticky{
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="alt">
+  <section id="faq" data-page="faq" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <h2>সাধারণ জিজ্ঞাসা — FAQ</h2>
@@ -2936,7 +3075,7 @@ html.perf-lite .cc-m-sticky{
         </details>
         <details>
           <summary>Pro কীভাবে কিনবো / চালু করবো?</summary>
-          <p>Pro-এর দাম মাসে ৳১৯৯, বছরে ৳১,৯৯০। পেমেন্ট হয় ম্যানুয়ালি bKash-এ: Pricing সেকশনে “Get Pro” চাপুন অথবা WhatsApp সাপোর্টে মেসেজ করুন — পেমেন্টের নম্বর আর নিয়ম জানিয়ে দেওয়া হবে। পেমেন্টের পর আপনার নাম, যে নম্বর থেকে পাঠিয়েছেন আর Transaction ID পাঠালে যাচাই করে আপনার অ্যাকাউন্টে Pro চালু করে দেওয়া হবে। মেয়াদ গণনা হবে যাচাইয়ের দিন থেকে।</p>
+          <p>Pro-এর দাম মাসে ৳১৯৯, বছরে ৳১,৯৯০। পেমেন্ট হয় ম্যানুয়ালি bKash-এ: Pricing পেজে “Get Pro” চাপুন অথবা WhatsApp সাপোর্টে মেসেজ করুন — পেমেন্টের নম্বর আর নিয়ম জানিয়ে দেওয়া হবে। পেমেন্টের পর আপনার নাম, যে নম্বর থেকে পাঠিয়েছেন আর Transaction ID পাঠালে যাচাই করে আপনার অ্যাকাউন্টে Pro চালু করে দেওয়া হবে। মেয়াদ গণনা হবে যাচাইয়ের দিন থেকে।</p>
         </details>
         <details>
           <summary>ওয়াটারমার্ক কোথায় থাকে?</summary>
@@ -3386,6 +3525,13 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 
 <dialog id="whatsNewDlg" class="changelog">
   <h3>নতুন কী এসেছে — What's new</h3>
+  <h4>১৭ ডিসেম্বর ২০২৬ · v3.12 — প্রতিটা অংশ এখন আলাদা পেজ</h4>
+  <ul>
+    <li><b>লম্বা এক পেজের ঝামেলা শেষ:</b> লাইব্রেরি, পোস্টার স্টুডিও, বাল্ক প্যাক, কাস্টম কার্ড, কুরআন, হাদিস, ৯৯ নাম, Planner, Gallery, Pricing, FAQ — প্রতিটা এখন নিজের আলাদা পেজ। একবারে একটা পেজই দেখাবে; স্ক্রল করলে অন্য অংশে চলে যাবে না।</li>
+    <li><b>হোমপেজ এখন পরিষ্কার:</b> উপরে পরিচিতি আর আজকের বাণী, তারপর সব টুলের শর্টকাট কার্ড, নমুনা পোস্টার আর আজ খুলনায় (নামাজের সময় ও আজকের দোয়া)।</li>
+    <li><b>Back বাটন কাজ করে:</b> পেজ বদলালে ঠিকানা (hash) বদলে যায় — ব্রাউজারের Back/Forward দিয়ে আগের পেজে ফেরা যাবে, কোনো পেজের লিংক শেয়ার করলে সরাসরি সেই পেজই খুলবে, আর refresh করলেও একই পেজে থাকবেন।</li>
+    <li><b>কাজ হারাবে না:</b> কাস্টম কার্ডের লেখা, লাইব্রেরির খোঁজ-ফিল্টার, লগইন আর ব্র্যান্ড বাছাই — পেজ বদলে ফিরে এলেও সব আগের মতোই থাকবে। ফোনে নিচের pill মেনু আর কাস্টম কার্ড এডিটর আগের মতোই আছে।</li>
+  </ul>
   <h4>১৭ ডিসেম্বর ২০২৬ · v3.11 — ফোনে সহজ কার্ড এডিটর</h4>
   <ul>
     <li><b>মোবাইলে পোস্টার বানানো এখন ধাপে ধাপে:</b> Custom Card-এ ফোনে উপরে বড় প্রিভিউ আটকে (sticky) থাকবে — লিখতে লিখতেই কার্ডটা চোখের সামনে বদলাবে। নিচে ছয়টা ট্যাব: <b>টেমপ্লেট → লেখা → ছবি → স্টাইল → ব্র্যান্ড → শেষ</b>। একবারে একটা ধাপই দেখাবে, লম্বা স্ক্রল আর নেই; ট্যাব বদলালে লেখা হারাবে না।</li>
@@ -3473,7 +3619,7 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 var SUPPORT_WHATSAPP = "8801311198501";
 var SUPPORT_WHATSAPP_MSG = "আসসালামু আলাইকুম, Waz Media নিয়ে একটা প্রশ্ন ছিল";
 var SITE_URL = "https://khulnavlogs-lgtm.github.io/waz-media-app/";
-var APP_VERSION = "3.11.0";
+var APP_VERSION = "3.12.0";
 function bn(n){ var t = String(n); if(/^\d{4,}$/.test(t)) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ","); return t.replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
 
 /* ---------- Data: one source of truth ---------- */
@@ -3861,7 +4007,7 @@ function dailyGuard(){
 }
 document.getElementById("dailyNext").addEventListener("click", function(){ if (!dailyGuard()) return; dailyTouched = true; dailyIdx = (dailyIdx+1) % ITEMS.length; renderDaily(); });
 document.getElementById("dailyCopy").addEventListener("click", function(){ if (!dailyGuard()) return; copyText(captionOf(ITEMS[dailyIdx]), "Verse of the day copied"); });
-document.getElementById("dailyUse").addEventListener("click", function(){ if (!dailyGuard()) return; loadIntoStudio(ITEMS[dailyIdx]); document.getElementById("studio").scrollIntoView({behavior:"smooth"}); });
+document.getElementById("dailyUse").addEventListener("click", function(){ if (!dailyGuard()) return; loadIntoStudio(ITEMS[dailyIdx]); wazGoto("studio"); });
 
 /* ---------- Library ---------- */
 var topicSel = document.getElementById("topicSelect");
@@ -3952,7 +4098,7 @@ function renderLibrary(){
     var ref = document.createElement("p"); ref.className="ref"; ref.style.margin="0"; ref.textContent = it.ref; card.appendChild(ref);
     var acts = document.createElement("div"); acts.className="card-actions";
     var use = document.createElement("button"); use.className="btn btn-primary btn-sm"; use.textContent= used ? "Make poster again" : "Make poster";
-    use.addEventListener("click", function(){ loadIntoStudio(it); document.getElementById("studio").scrollIntoView({behavior:"smooth"}); if(used) toast("Careful — this one is already Done / used"); });
+    use.addEventListener("click", function(){ loadIntoStudio(it); wazGoto("studio"); if(used) toast("Careful — this one is already Done / used"); });
     var cp = document.createElement("button"); cp.className="btn btn-ghost btn-sm"; cp.textContent="Copy";
     cp.addEventListener("click", function(){ copyText(captionOf(it)); });
     acts.appendChild(use); acts.appendChild(cp);
@@ -4635,7 +4781,7 @@ function renderGallery(){
       var all = swWrap.querySelectorAll(".swatch");
       for (var j=0;j<all.length;j++) all[j].classList.toggle("active", j===g.theme);
       renderPoster(); updateUsedSummary();
-      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+      wazGoto("studio");
       toast("Opened in Studio");
     });
     grid.appendChild(d);
@@ -5133,8 +5279,7 @@ if(brandColorEl) brandColorEl.addEventListener("input", function(){
 });
 var brandUpgradeBtnEl = document.getElementById("brandUpgradeBtn");
 if(brandUpgradeBtnEl) brandUpgradeBtnEl.addEventListener("click", function(){
-  var p = document.getElementById("pricing");
-  if(p) p.scrollIntoView({behavior:"smooth"});
+  wazGoto("pricing");
 });
 
 document.getElementById("loginBtn").addEventListener("click", function(){ openAuth("login"); });
@@ -5233,7 +5378,7 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   u.pass=np; setCurrentUser(u); document.getElementById("authDlg").close(); toast("Password changed and you are logged in");
 });
 document.getElementById("logoutBtn").addEventListener("click", function(){ if(firebaseReady && fbAuth){ fbAuth.signOut().catch(function(){}); } setCurrentUser(null); toast("Logged out — see you again"); });
-document.getElementById("dashUpgrade").addEventListener("click", function(){ document.getElementById("pricing").scrollIntoView({behavior:"smooth"}); });
+document.getElementById("dashUpgrade").addEventListener("click", function(){ wazGoto("pricing"); });
 
 /* Planner: custom task + dashboard sync */
 (function(){
@@ -5647,7 +5792,7 @@ function renderBulk(){
       var all = swWrap.querySelectorAll(".swatch");
       for (var j=0;j<all.length;j++) all[j].classList.toggle("active", j===e.theme);
       loadIntoStudio(it);
-      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+      wazGoto("studio");
     });
     var sh = document.createElement("button"); sh.className = "btn btn-ghost btn-sm"; sh.textContent = "Share";
     sh.addEventListener("click", function(){
@@ -5751,7 +5896,7 @@ window.__surahPack = function(surahN, ayahs){
   renderBulk(); renderDashboardSchedule();
   var endD = new Date(start.getFullYear(), start.getMonth(), start.getDate()+count-1);
   document.getElementById("bulkStatus").textContent = "Quran pack ready — সূরা " + (meta?meta[3]:"") + " থেকে " + bn(count) + "টি আয়াতের পোস্টার, " + bulkDateLabel(start) + " → " + bulkDateLabel(endD) + " (প্রতিদিন ১টি)। " + (count>pool.length ? "এই সূরায় " + bn(pool.length) + "টি আয়াত আছে, তাই শেষেরগুলো Repeat হয়েছে — বড় সূরা বেছে নিলে সবগুলোই আলাদা হবে।" : "সবগুলো আয়াতই আলাদা — কোনো Repeat নেই।") + " এখন “Download ZIP” চাপলেই তারিখসহ পুরো প্যাক ডাউনলোড হবে।";
-  document.getElementById("bulk").scrollIntoView({behavior:"smooth"});
+  wazGoto("bulk");
   toast("Surah pack generated — " + count + " ayah posters from সূরা " + (meta?meta[3]:""));
 };
 document.getElementById("bulkBookBtn").addEventListener("click", function(){
@@ -5909,8 +6054,8 @@ function renderDashboardSchedule(){
     for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i].getAttribute("data-bmode")===bulk.mode);
     syncDateInputs((dInp&&dInp.value)||todayISO, false);
     generateBulk(false);
-    document.getElementById("bulk").scrollIntoView({behavior:"smooth"});
-    toast("Pack generated from Dashboard date — scroll to Bulk Pack for ZIP download");
+    wazGoto("bulk");
+    toast("Pack generated — Bulk Pack পেজে ZIP download করুন");
   });
   var dashZip=document.getElementById("dashZipBtn");
   if(dashZip) dashZip.addEventListener("click", function(){
@@ -7213,7 +7358,7 @@ function adminSetPackMode(mode){
   for(var i=0;i<all.length;i++) all[i].classList.toggle("active", all[i].getAttribute("data-bmode")===mode);
   var ds = document.getElementById("dashPackSize"); if(ds) ds.value = mode;
   generateBulk(false);
-  document.getElementById("bulk").scrollIntoView({behavior:"smooth"});
+  wazGoto("bulk");
 }
 document.getElementById("adminGenWeekly").addEventListener("click", function(){ adminSetPackMode("weekly"); });
 document.getElementById("adminGenMonthly").addEventListener("click", function(){ adminSetPackMode("monthly"); });
@@ -7224,27 +7369,8 @@ document.getElementById("adminClearGallery").addEventListener("click", function(
 
 /* ---------- UX: scroll-spy, back-to-top, dialog & menu behaviour ---------- */
 (function(){
-  /* Highlight the current section in the top nav and the mobile bottom nav */
-  var spyLinks = document.querySelectorAll("nav.main a[href^='#'], .mobile-nav a[data-spy]");
-  function setActive(id){
-    spyLinks.forEach(function(a){
-      var on = a.getAttribute("href") === "#" + id;
-      a.classList.toggle("active", on);
-      if(on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
-    });
-  }
-  if("IntersectionObserver" in window){
-    var seen = {};
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
-      var best = "", bestR = 0;
-      for(var k in seen){ if(seen[k] > bestR){ bestR = seen[k]; best = k; } }
-      if(best) setActive(best);
-    }, {rootMargin:"-30% 0px -55% 0px", threshold:[0, .25, .5]});
-    ["library","quran","hadith","studio","bulk","custom","planner","gallery","pricing"].forEach(function(id){
-      var s = document.getElementById(id); if(s) io.observe(s);
-    });
-  }
+  /* Nav highlighting is owned by the page router (end of <body>):
+     the active page, not the scroll position, decides it. */
   /* Back to top */
   var bt = document.getElementById("backTop");
   var btTick = false;
@@ -7264,8 +7390,8 @@ document.getElementById("adminClearGallery").addEventListener("click", function(
     }
     if(e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName || "")){
       e.preventDefault();
-      document.getElementById("library").scrollIntoView({behavior:"smooth"});
-      setTimeout(function(){ document.getElementById("searchInput").focus(); }, 450);
+      wazGoto("library");
+      setTimeout(function(){ document.getElementById("searchInput").focus(); }, 80);
     }
   });
   window.addEventListener("resize", function(){
@@ -7435,7 +7561,7 @@ function buildAyahRow(surahN, ayah){
   if(ayah.bn){ var bnp = document.createElement("p"); bnp.className = "a-bn"; bnp.textContent = ayah.bn; row.appendChild(bnp); }
   var acts = document.createElement("div"); acts.className = "ayah-acts";
   var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-primary btn-sm"; pb.textContent = "Make poster";
-  pb.addEventListener("click", function(){ loadIntoStudio(ayahPosterItem(surahN, ayah)); document.getElementById("studio").scrollIntoView({behavior:"smooth"}); });
+  pb.addEventListener("click", function(){ loadIntoStudio(ayahPosterItem(surahN, ayah)); wazGoto("studio"); });
   var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn btn-ghost btn-sm"; cp.textContent = "Copy";
   cp.addEventListener("click", function(){ copyText(captionOf(ayahPosterItem(surahN, ayah))); });
   acts.appendChild(pb); acts.appendChild(cp); row.appendChild(acts);
@@ -7523,7 +7649,7 @@ async function quranSearch(){
         }catch(e2){}
         var it = {id:"q" + m.surah.number + "-" + m.numberInSurah, cat:"quran", topic:(meta ? meta[3] : m.surah.englishName), ar:stripBismillah(arText, m.surah.number, m.numberInSurah), bnText:m.text, ref:"সূরা " + (meta ? meta[3] : m.surah.englishName) + ", আয়াত " + bn(m.numberInSurah)};
         loadIntoStudio(it);
-        document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+        wazGoto("studio");
         pb.disabled = false; pb.textContent = "Make poster";
       });
       acts.appendChild(ob); acts.appendChild(pb); row.appendChild(acts);
@@ -7712,7 +7838,7 @@ function renderHPage(){
       var it = {id:"h-" + book.slug + "-" + h.hadithnumber, cat:"hadith", topic:book.bn, ar:"", bnText:clipped, ref:book.bn + ", হাদিস " + bn(h.hadithnumber)};
       loadIntoStudio(it);
       if(clipped !== full) toast("Long hadith — the poster uses the first part; the full text stays here in the book");
-      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+      wazGoto("studio");
     });
     var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn btn-ghost btn-sm"; cp.textContent = "Copy";
     cp.addEventListener("click", function(){ copyText((h.text || "") + "\n— " + book.bn + ", হাদিস " + bn(h.hadithnumber)); });
@@ -12042,7 +12168,7 @@ document.getElementById("ccTopTplGrid").addEventListener("click", function(e){
       cc.tplActive = "s" + ix;
       ccApplyDraft(JSON.parse(JSON.stringify(t.draft)));
       ccRenderTopTemplates();
-      document.getElementById("custom").scrollIntoView({behavior:"smooth", block:"start"});
+      wazGoto("custom");
       toast("টেমপ্লেট খোলা হয়েছে — এখন আজকের ছবি আর লেখা বসান");
     }
   }
@@ -12066,7 +12192,7 @@ document.getElementById("ccCardsList").addEventListener("click", function(e){
   var c = list[+btn.getAttribute(ed ? "data-cc-card-edit" : "data-cc-card-dl")];
   if(!c || !c.draft) return;
   ccApplyDraft(JSON.parse(JSON.stringify(c.draft)));
-  document.getElementById("custom").scrollIntoView({behavior:"smooth", block:"start"});
+  wazGoto("custom");
   if(dl){
     ccEnsureFonts().then(function(){ setTimeout(function(){ ccDownload("jpeg"); }, 350); });
   } else toast("কার্ডটি এডিটরে খোলা হয়েছে");
@@ -12641,7 +12767,7 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
     var i = parseInt(btn.getAttribute("data-sample-preset"), 10);
     if(typeof ccHeavyInit === "function") ccHeavyInit();
     ccApplyPreset(i);
-    document.getElementById("custom").scrollIntoView({behavior:"smooth"});
+    wazGoto("custom");
   });
 
   var rendered = false;
@@ -12870,8 +12996,7 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
       if (typeof ccSyncStructureUI === "function") ccSyncStructureUI();
       if (typeof ccRender === "function") ccRender();
     }catch(e){}
-    var sec = document.getElementById("custom");
-    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    wazGoto("custom");
   });
 
   /* ---------- আজকের দোয়া: rotates daily through the dua library ---------- */
@@ -12907,8 +13032,7 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   if (duaUse) duaUse.addEventListener("click", function(){
     var it = renderDailyDua(); if (!it) return;
     if (typeof loadIntoStudio === "function") loadIntoStudio(it);
-    var sec = document.getElementById("studio");
-    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    wazGoto("studio");
   });
   var duaCopy = document.getElementById("dailyDuaCopy");
   if (duaCopy) duaCopy.addEventListener("click", function(){
@@ -13317,6 +13441,150 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
         setTimeout(function(){ scrollField(document.activeElement); }, 60);
       }
     });
+  }
+})();
+</script>
+<script>
+"use strict";
+/* ================================================================
+   v3.12 — Page router. Every main section is its own page; the
+   hash is the page address (#library, #custom, #quran ...), so
+   Back/Forward, deep links and refresh all land on the right
+   page. Switching page only toggles which [data-page] blocks
+   are displayed — nothing is rebuilt or re-rendered — so the
+   Custom Card draft, library filters, login/Admin state and
+   brand selection all survive leaving a page and coming back.
+   Home keeps the hero, tool shortcuts, sample gallery, আজ
+   খুলনায় and the dashboard; #khulna / #samples / #dashboard
+   open Home scrolled to that part, exactly like the old links.
+   ================================================================ */
+(function(){
+  var PAGE_OF = window.__wazPageMap || {};
+  var ANCHOR = {samples:"samples", khulna:"khulna", dashboard:"dashboard"};
+  var PILL = {library:1, studio:1, bulk:1, custom:1};
+  var homeTitle = document.title;
+  var TITLES = {
+    home: homeTitle,
+    library: "বাণীর লাইব্রেরি — Waz Media",
+    quran: "সম্পূর্ণ কুরআন — Waz Media",
+    hadith: "হাদিসের কিতাব — Waz Media",
+    names: "আল্লাহর ৯৯ নাম — Waz Media",
+    dates: "ইসলামিক গুরুত্বপূর্ণ দিন — Waz Media",
+    studio: "পোস্টার স্টুডিও — Waz Media",
+    bulk: "বাল্ক প্যাক — Waz Media",
+    custom: "কাস্টম কার্ড — Waz Media",
+    planner: "Planner — Waz Media",
+    gallery: "My Gallery — Waz Media",
+    pricing: "মূল্য — Pricing — Waz Media",
+    faq: "সাধারণ জিজ্ঞাসা — FAQ — Waz Media"
+  };
+  var current = null;
+
+  function hashName(){
+    return (location.hash || "").replace(/^#/, "").toLowerCase();
+  }
+  function closeMenu(){
+    var nav = document.getElementById("mainNav");
+    if (nav) nav.classList.remove("open");
+    ["menuBtn", "mobileMoreBtn"].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  function setActive(page, hash){
+    var links = document.querySelectorAll(
+      "nav.main a[href^='#'], .mobile-nav a[href^='#']");
+    var exact = false, i, a, h;
+    for (i = 0; i < links.length; i++){
+      h = links[i].getAttribute("href").slice(1).toLowerCase();
+      if (h === hash || ((hash === "" || hash === "home") && h === "top")) exact = true;
+    }
+    for (i = 0; i < links.length; i++){
+      a = links[i];
+      h = a.getAttribute("href").slice(1).toLowerCase();
+      var on = exact
+        ? (h === hash || ((hash === "" || hash === "home") && h === "top"))
+        : (PAGE_OF[h] === page && (h === page || h === "top"));
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    var more = document.getElementById("mobileMoreBtn");
+    if (more){
+      var moreOn = !PILL[page];
+      more.classList.toggle("active", moreOn);
+      if (moreOn) more.setAttribute("aria-current", "page");
+      else more.removeAttribute("aria-current");
+    }
+  }
+  function show(hash, scroll){
+    var page = PAGE_OF[hash] || "home";
+    current = page;
+    document.documentElement.setAttribute("data-page", page);
+    document.body.setAttribute("data-page", page);
+    document.title = TITLES[page] || homeTitle;
+    setActive(page, hash);
+    closeMenu();
+    if (page !== "custom"){
+      /* The editor's bottom bar belongs to the Custom Card page */
+      var bar = document.getElementById("ccMiniBar");
+      if (bar) bar.classList.remove("show");
+      document.body.classList.remove("cc-bar-on");
+    }
+    if (scroll){
+      var anchor = ANCHOR[hash];
+      var el = anchor ? document.getElementById(anchor) : null;
+      if (el && el.offsetParent !== null){
+        el.scrollIntoView({behavior:"auto", block:"start"});
+        /* Content above the anchor (sample posters, fonts) can
+           settle a moment later and shift it; if it ends up far
+           from where it should sit under the header, settle once. */
+        setTimeout(function(){
+          if (hashName() !== hash) return;
+          var t = el.getBoundingClientRect().top;
+          if (Math.abs(t - 84) > 220)
+            el.scrollIntoView({behavior:"auto", block:"start"});
+        }, 180);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+  window.wazGoto = function(hash){
+    hash = String(hash || "").replace(/^#/, "").toLowerCase();
+    if (!(hash in PAGE_OF)) return;
+    if (location.hash === "#" + hash) show(hash, true);
+    else location.hash = hash; /* hashchange does the switch */
+  };
+  window.wazPage = function(){ return current; };
+
+  /* Every in-site link switches page instead of scrolling the
+     long page. Links that are not page addresses (in-page jumps
+     like #posterPreview, dialog openers, "#") keep their old
+     behaviour untouched. */
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest
+      ? e.target.closest("a[href^='#']") : null;
+    if (!a || a.hasAttribute("data-open")) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#") return;
+    var hash = href.slice(1).toLowerCase();
+    if (!(hash in PAGE_OF)) return;
+    e.preventDefault();
+    window.wazGoto(hash);
+  });
+  window.addEventListener("hashchange", function(){
+    show(hashName(), true);
+  });
+
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  show(hashName(), true);
+  /* A deep link to a Home anchor (#khulna) can shift a little as
+     fonts land; settle on it once, right after load. */
+  if (ANCHOR[hashName()]){
+    setTimeout(function(){
+      if (ANCHOR[hashName()]) show(hashName(), true);
+    }, 120);
   }
 })();
 </script>
