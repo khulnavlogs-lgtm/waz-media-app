@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <script>
 /* v3.9 speed: spot a low-end phone / slow connection BEFORE first paint
@@ -1686,6 +1686,206 @@ html.perf-lite #ccMiniBar.show{animation:none}
 html.perf-lite *,html.perf-lite *::before,html.perf-lite *::after{
   transition:none !important;
 }
+
+/* ============================================================
+   v3.11 — Mobile Custom Card editor. On a phone the editor is
+   rebuilt (by the script at the end of <body>, moving the very
+   same controls, so no edit is ever lost) as: a large preview
+   pinned under the header (~42% of the viewport height, card
+   fully visible), six step tabs under it — Template / Text /
+   Photo / Style / Brand / Finish — one pane at a time instead
+   of one endless scroll, and the Download / Share / Caption
+   bar pinned at the bottom. Desktop keeps the two-column
+   layout untouched. No new blur: the sticky strip reuses the
+   header's frosted glass, panes are solid glass like the rest.
+   ============================================================ */
+@media (max-width:900px){
+  #custom{padding:30px 0 42px; contain-intrinsic-block-size:auto 2600px}
+  #custom .sec-head{margin-bottom:14px}
+  #custom .sec-head h2{font-size:25px}
+  #custom .sec-head p{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden; font-size:15px; line-height:1.6;
+  }
+  body.cc-m-on .cc-grid{display:none}
+
+  /* Pinned preview + tabs */
+  .cc-m-sticky{
+    position:sticky; top:64px; z-index:30;
+    margin:0 -16px; padding:10px 16px;
+    background:color-mix(in srgb, var(--bg2) 92%, transparent);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .cc-m-preview{display:flex; justify-content:center}
+  .cc-m-preview .cc-card{
+    --cc-ar:.8; width:min(100%, calc(42dvh * var(--cc-ar)));
+    max-width:100%; margin:0 auto; flex:none;
+  }
+  .cc-m-preview .cc-card.r11{--cc-ar:1}
+  .cc-m-preview .cc-card.r169{--cc-ar:1.7778}
+  .cc-m-preview .cc-card.r916{--cc-ar:.5625}
+  .cc-m-sticky .cc-overflow{max-width:100%; margin-top:8px; padding:9px 12px; font-size:13.5px}
+  .cc-m-tabs{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:10px}
+  .cc-m-tabs button{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    min-height:56px; padding:7px 1px; border-radius:16px; cursor:pointer;
+    background:var(--glass); border:1px solid var(--glass-border);
+    color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.15;
+  }
+  .cc-m-tabs button svg{width:20px; height:20px; flex:none}
+  .cc-m-tabs button.active{
+    background:var(--accent); color:var(--accent-ink); border-color:transparent;
+    box-shadow:0 8px 20px rgba(46,168,102,.35);
+  }
+
+  /* One step at a time */
+  .cc-m-panes{padding-top:16px}
+  .cc-m-pane{
+    background:var(--glass); border:1px solid var(--glass-border);
+    border-radius:20px; box-shadow:var(--glass-shadow); padding:16px;
+  }
+  .cc-m-pane[hidden]{display:none}
+  .cc-m-pane-head h3{margin:0; font-size:18px; line-height:1.35}
+  .cc-m-pane-head p{margin:4px 0 16px; font-size:13.5px; color:var(--muted); line-height:1.55}
+  .cc-m-next{width:100%; min-height:56px; margin-top:8px; font-size:16px; border-radius:16px}
+  .cc-m-pane .field{margin-bottom:18px}
+  .cc-m-pane .field>label{font-size:15px; margin-bottom:8px}
+  .cc-m-pane .cc-panel-sec{margin-top:6px; padding-top:16px}
+  .cc-m-pane .cc-outbox{max-width:100%; width:100%; margin-bottom:14px; padding:14px}
+  .cc-m-pane .cc-lib-list,.cc-m-pane .cc-lib-empty{max-width:100%}
+  .cc-m-pane .cc-size-note{text-align:left; margin-top:10px}
+
+  /* Template step: search + thumb-friendly grid */
+  .cc-m-pane .cc-templates-top{margin:0}
+  .cc-m-pane .cc-tt-head{margin-bottom:10px}
+  .cc-m-pane .cc-tt-head h3{display:none}
+  .cc-m-pane .cc-tt-head p{display:none}
+  .cc-m-search{margin-bottom:12px}
+  .cc-m-search input{
+    width:100%; min-height:52px; padding:12px 14px; font-size:16px;
+    background:color-mix(in srgb, var(--ink) 5%, transparent);
+    border:1px solid var(--glass-border); border-radius:14px; color:var(--ink);
+  }
+  .cc-m-search span{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
+  .cc-m-pane .cc-tt-grid{grid-template-columns:repeat(2,1fr); gap:12px}
+  .cc-m-pane .cc-tt-card{padding:10px; border-radius:18px; min-height:44px}
+  .cc-m-pane .cc-tt-card b.tt-name{font-size:15px}
+  .cc-m-pane .cc-tt-card span.tt-meta{font-size:12.5px}
+  .cc-m-pane .cc-tt-del{width:44px; height:44px; min-height:44px; top:4px; right:4px}
+
+  /* Touch-first controls: 48px+ targets, 16px inputs (no zoom) */
+  #custom input[type=text],#custom input[type=email],#custom textarea,#custom select.sel{
+    font-size:16px;
+  }
+  .cc-m-pane input[type=text],.cc-m-pane select.sel{min-height:52px; padding:12px 14px}
+  .cc-m-pane textarea{padding:12px 14px; line-height:1.6}
+  .cc-m-pane .cc-outbox textarea{font-size:16px}
+  .cc-m-pane .btn{min-height:50px; font-size:15px}
+  .cc-m-pane .seg{gap:8px}
+  .cc-m-pane .seg button{
+    flex:1 1 132px; min-height:52px; padding:10px 12px;
+    border-radius:14px; font-size:15px; line-height:1.35;
+  }
+  #ccRatioSeg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  #ccRatioSeg button{min-height:56px; font-size:15.5px; font-weight:700}
+  #ccQualitySeg button{min-height:56px; font-weight:700}
+  .cc-m-pane .cc-brand-chip{min-height:52px; padding:10px 16px; font-size:15px}
+  .cc-m-pane .swatch{width:50px; height:50px}
+  .cc-m-pane .cc-palettes{gap:8px}
+  .cc-m-pane .cc-palettes button{width:calc(33.333% - 6px); min-height:66px; padding:8px}
+  .cc-m-pane .cc-palettes .pal-strip{height:30px}
+  .cc-m-pane .cc-palettes b{font-size:12px}
+  .cc-m-pane .cc-bg-grid{grid-template-columns:1fr 1fr; gap:10px}
+  .cc-m-pane .cc-bg-grid button{padding:8px; min-height:44px}
+  .cc-m-pane .cc-bg-grid .bg-thumb{height:56px}
+  .cc-m-pane .cc-bg-grid b{font-size:14px}
+  .cc-m-pane .cc-bg-grid small{font-size:12px}
+  .cc-m-pane .cc-tpl{gap:8px}
+  .cc-m-pane .cc-tpl button{min-height:104px; padding:10px 6px 8px}
+  .cc-m-pane .cc-tpl b{font-size:13.5px}
+  .cc-m-pane .cc-tpl small{font-size:11.5px}
+
+  /* Photo step */
+  .cc-m-pane .cc-drop{padding:16px}
+  .cc-m-pane .cc-drop label.btn{width:100%; min-height:56px; font-size:16px}
+  .cc-m-pane .cc-drop .btn{min-height:50px}
+  .cc-m-pane .cc-samples button img{height:64px}
+  .cc-m-pane .cc-samples button span{font-size:13px; padding:8px 2px}
+  .cc-m-pane .cc-history button{width:56px; height:48px}
+  .cc-m-pane .cc-history .btn{flex:1 1 auto; width:auto !important; height:auto !important}
+  .cc-m-pane .cc-logo-row .btn{min-height:50px}
+
+  /* Sliders a thumb can actually drag */
+  .cc-m-pane input[type=range]{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:48px; min-height:48px; background:transparent; cursor:pointer;
+  }
+  .cc-m-pane input[type=range]::-webkit-slider-runnable-track{
+    height:8px; border-radius:99px; background:var(--surface2);
+    border:1px solid var(--glass-border);
+  }
+  .cc-m-pane input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:30px; height:30px; margin-top:-12px; border-radius:50%;
+    background:var(--accent); border:3px solid var(--bg);
+    box-shadow:0 3px 10px rgba(0,0,0,.4);
+  }
+  .cc-m-pane input[type=range]::-moz-range-track{
+    height:8px; border-radius:99px; background:var(--surface2);
+    border:1px solid var(--glass-border);
+  }
+  .cc-m-pane input[type=range]::-moz-range-thumb{
+    width:26px; height:26px; border-radius:50%;
+    background:var(--accent); border:3px solid var(--bg);
+    box-shadow:0 3px 10px rgba(0,0,0,.4);
+  }
+
+  /* Event / question / row blocks */
+  .cc-m-pane .cc-ev-block,.cc-m-pane .cc-q-block,.cc-m-pane .cc-row-block{
+    padding:14px; border-radius:18px; margin-bottom:14px;
+  }
+  .cc-m-pane .cc-ev-act{min-height:48px; min-width:48px; padding:8px 12px; font-size:14px}
+  .cc-m-pane .cc-drag-handle{
+    width:44px; height:44px; display:grid; place-items:center;
+    font-size:20px; padding:0;
+  }
+  .cc-m-pane .cc-q-mode button{flex:1 1 140px; min-height:52px; border-radius:14px; font-size:14.5px}
+  .cc-m-pane .cc-q-correct{min-height:48px; padding:8px 14px; font-size:14px}
+  .cc-m-pane .cc-lib-item .btn{flex:1 1 100px; min-height:48px}
+  #ccAddEvent,#ccAddQuestion,#ccAddRow{width:100%; min-height:56px; font-size:15.5px}
+
+  /* Finish step */
+  .cc-m-pane .poster-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px}
+  .cc-m-pane .poster-actions .btn{min-height:56px; font-size:15.5px; width:100%}
+
+  /* Bottom action bar takes the pill nav's place while editing,
+     so Download / Share / Caption sit at the very bottom. */
+  body.cc-bar-on .mobile-nav{display:none}
+  body.cc-bar-on{padding-bottom:calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  #ccMiniBar{
+    bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    gap:8px; padding:8px;
+  }
+  #ccMiniBar .btn{flex:1 1 0; min-height:54px; padding:10px 6px; font-size:15px; border-radius:18px; white-space:nowrap}
+  body.cc-bar-on .wa-support,body.cc-bar-on .back-top{
+    bottom:calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  body.cc-bar-on #toast{
+    bottom:calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+
+  /* Keyboard open: preview shrinks to a thumbnail, tabs and bars
+     step aside, the field being edited stays in view. */
+  body.cc-kb .cc-m-tabs{display:none}
+  body.cc-kb .cc-m-sticky{padding:6px 16px}
+  body.cc-kb .cc-m-preview .cc-card{width:min(100%, calc(104px * var(--cc-ar)))}
+  body.cc-kb #ccMiniBar,body.cc-kb .mobile-nav,
+  body.cc-kb .wa-support,body.cc-kb .back-top{display:none !important}
+}
+html.perf-lite .cc-m-sticky{
+  -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--bg2);
+}
 </style>
 </head>
 <body>
@@ -2248,7 +2448,7 @@ html.perf-lite *,html.perf-lite *::before,html.perf-lite *::after{
       <div class="cc-grid">
         <div class="panel">
           <h3>Design your card</h3>
-          <div class="cc-ver"><b>Custom Card v3.10 — Update Poster</b><span>২৬টি টেমপ্লেট — নতুন বোল্ড আপডেট পোস্টার (আবহাওয়া/নিউজ: বড় অ্যাকসেন্ট হেডলাইন, গ্লাস প্যানেলে বোল্ড লেখা, তাপমাত্রা/বৃষ্টি/বাতাসের চিপ, ৩টি রঙ, চাইলে নিচে ছবির স্ট্রিপ), ৫টি ব্র্যান্ড প্রোফাইল, ছবি ছাড়া abstract ব্যাকগ্রাউন্ড (gradient, Islamic pattern, arch, paper, halftone, waves), typography কার্ড (*শব্দ* হাইলাইট, brush underline, outline/gradient লেখা), ৮টি বাংলা + ৪টি English ফন্ট আর এক-ক্লিক colour palette। লেখা ছোট হলে কার্ড নিজে বড় হয়ে ভরে যাবে — ফাঁকা জায়গা থাকবে না, প্রিভিউ আর 4K/2K ডাউনলোড হুবহু একই হবে।</span></div>
+          <div class="cc-ver"><b>Custom Card v3.11 — Mobile Editor</b><span>ফোনে এখন ধাপে ধাপে কার্ড বানানো: উপরে বড় প্রিভিউ আটকে থাকবে, নিচে টেমপ্লেট / লেখা / ছবি / স্টাইল / ব্র্যান্ড / শেষ — ছয়টা ট্যাব, আর Download / Share / ক্যাপশন সবসময় নিচের বারে। ২৬টি টেমপ্লেট — বোল্ড আপডেট পোস্টার (আবহাওয়া/নিউজ: বড় অ্যাকসেন্ট হেডলাইন, গ্লাস প্যানেলে বোল্ড লেখা, তাপমাত্রা/বৃষ্টি/বাতাসের চিপ, ৩টি রঙ, চাইলে নিচে ছবির স্ট্রিপ), ৫টি ব্র্যান্ড প্রোফাইল, ছবি ছাড়া abstract ব্যাকগ্রাউন্ড (gradient, Islamic pattern, arch, paper, halftone, waves), typography কার্ড (*শব্দ* হাইলাইট, brush underline, outline/gradient লেখা), ৮টি বাংলা + ৪টি English ফন্ট আর এক-ক্লিক colour palette। লেখা ছোট হলে কার্ড নিজে বড় হয়ে ভরে যাবে — ফাঁকা জায়গা থাকবে না, প্রিভিউ আর 4K/2K ডাউনলোড হুবহু একই হবে।</span></div>
           <a class="btn btn-ghost btn-sm preview-jump" href="#ccPreview">See the live preview ↓</a>
 
           <div class="field">
@@ -3178,17 +3378,21 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 <!-- Sticky mini action bar: appears above the pill nav while the
      Custom Card editor is on screen (phone only, like a mini-player) -->
 <div id="ccMiniBar" aria-label="কার্ডের দ্রুত অ্যাকশন">
-  <div class="cc-mini-label">
-    <span class="cc-mini-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
-    <span><b>Custom Card</b><span>4K তৈরি</span></span>
-  </div>
-  <button class="btn btn-gold" id="ccMiniDl" type="button" aria-label="Download card as PNG">Download</button>
+  <button class="btn btn-gold" id="ccMiniDl" type="button" aria-label="Download card as PNG">4K Download</button>
   <button class="btn btn-primary" id="ccMiniShare" type="button" aria-label="Share card">Share</button>
+  <button class="btn btn-ghost" id="ccMiniCaption" type="button" aria-label="Copy Facebook caption">ক্যাপশন কপি</button>
 </div>
 <button class="back-top" id="backTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 
 <dialog id="whatsNewDlg" class="changelog">
   <h3>নতুন কী এসেছে — What's new</h3>
+  <h4>১৭ ডিসেম্বর ২০২৬ · v3.11 — ফোনে সহজ কার্ড এডিটর</h4>
+  <ul>
+    <li><b>মোবাইলে পোস্টার বানানো এখন ধাপে ধাপে:</b> Custom Card-এ ফোনে উপরে বড় প্রিভিউ আটকে (sticky) থাকবে — লিখতে লিখতেই কার্ডটা চোখের সামনে বদলাবে। নিচে ছয়টা ট্যাব: <b>টেমপ্লেট → লেখা → ছবি → স্টাইল → ব্র্যান্ড → শেষ</b>। একবারে একটা ধাপই দেখাবে, লম্বা স্ক্রল আর নেই; ট্যাব বদলালে লেখা হারাবে না।</li>
+    <li><b>টেমপ্লেট খোঁজা যায়:</b> ২৬টা টেমপ্লেটের উপরে সার্চ বক্স — “আবহাওয়া” বা “কুইজ” লিখলেই মিলে যাওয়া টেমপ্লেটগুলো আসবে। একটায় চাপ দিলেই নিজে নিজে লেখার ধাপে নিয়ে যাবে।</li>
+    <li><b>Download / Share / ক্যাপশন সবসময় হাতের কাছে:</b> এডিটরে থাকলে নিচের বারে তিনটাই থাকবে, যেকোনো ধাপ থেকে চাপ দেওয়া যাবে। বড় বাটন, বড় স্লাইডার, আর লেখার ঘরে চাপ দিলে পেজ জুম হবে না; কীবোর্ড খুললে প্রিভিউ ছোট হয়ে ঘরটা দেখা যাবে।</li>
+    <li>কম্পিউটারে আগের লেআউটই আছে; ওয়েবসাইট আর ইনস্টল করা অ্যাপে (PWA) একই।</li>
+  </ul>
   <h4>১৬ ডিসেম্বর ২০২৬ · v3.10 — বোল্ড আপডেট পোস্টার</h4>
   <ul>
     <li><b>নতুন টেমপ্লেট (মোট ২৬টি):</b> আবহাওয়া/নিউজ আপডেটের জন্য বোল্ড পোস্টার — উপরে আপনার পেজের লোগো-নাম আর তারিখ/স্থানের pill, বড় অ্যাকসেন্ট হেডলাইন, গ্লাস প্যানেলে বোল্ড সাদা লেখা, আর তাপমাত্রা/বৃষ্টি/বাতাসের চিপ। পেছনে আপনার নিজের ব্র্যান্ডের নামই বড় হালকা outline watermark হয়ে থাকবে।</li>
@@ -3269,7 +3473,7 @@ Transaction ID:</textarea></div><p style="display:flex; gap:10px; flex-wrap:wrap
 var SUPPORT_WHATSAPP = "8801311198501";
 var SUPPORT_WHATSAPP_MSG = "আসসালামু আলাইকুম, Waz Media নিয়ে একটা প্রশ্ন ছিল";
 var SITE_URL = "https://khulnavlogs-lgtm.github.io/waz-media-app/";
-var APP_VERSION = "3.10.0";
+var APP_VERSION = "3.11.0";
 function bn(n){ var t = String(n); if(/^\d{4,}$/.test(t)) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ","); return t.replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
 
 /* ---------- Data: one source of truth ---------- */
@@ -12298,12 +12502,16 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   var bar = document.getElementById("ccMiniBar");
   var sec = document.getElementById("custom");
   if(!bar || !sec) return;
-  var dl = document.getElementById("ccMiniDl"), sh = document.getElementById("ccMiniShare");
+  var dl = document.getElementById("ccMiniDl"), sh = document.getElementById("ccMiniShare"),
+      cap = document.getElementById("ccMiniCaption");
   if(dl) dl.addEventListener("click", function(){
     var b = document.getElementById("ccDlPng"); if(b) b.click();
   });
   if(sh) sh.addEventListener("click", function(){
     var b = document.getElementById("ccShareBtn"); if(b) b.click();
+  });
+  if(cap) cap.addEventListener("click", function(){
+    var b = document.getElementById("ccCopyBtn"); if(b) b.click();
   });
   function setBar(on){
     bar.classList.toggle("show", on);
@@ -12312,7 +12520,7 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ setBar(en.isIntersecting); });
-    }, {rootMargin:"-38% 0px -38% 0px", threshold:0});
+    }, {rootMargin:"-20% 0px -20% 0px", threshold:0});
     io.observe(sec);
   }
 })();
@@ -12337,7 +12545,8 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   });
   if(installBtn) installBtn.addEventListener("click", function(){
     if(!deferredPrompt) return;
-    deferredPrompt.prompt();
+    /* PWA install sheet (BeforeInstallPromptEvent) — not a dialog. */
+    try{ deferredPrompt.prompt(); }catch(e){ deferredPrompt = null; return; }
     deferredPrompt.userChoice.then(function(choice){
       if(choice && choice.outcome === "accepted") installBtn.hidden = true;
       deferredPrompt = null;
@@ -12814,6 +13023,301 @@ document.getElementById("ccShareBtn").addEventListener("click", function(){
   }
   if (window.requestIdleCallback) requestIdleCallback(fillHijriDates, {timeout: 6000});
   else setTimeout(fillHijriDates, 2500);
+})();
+</script>
+<script>
+/* ---------- Custom Card mobile editor (v3.11) ----------
+   On a phone (<=900px) the Custom Card controls are moved — the
+   very same DOM nodes, listeners and typed values, so switching
+   tabs or rotating the phone never loses an edit — into a
+   step-by-step editor: preview pinned at the top, six tabs
+   (Template / Text / Photo / Style / Brand / Finish), one pane
+   at a time. On wider screens everything is put back exactly
+   where it was and the desktop two-column layout is untouched. */
+(function(){
+  "use strict";
+  var sec = document.getElementById("custom");
+  if(!sec || !window.matchMedia) return;
+  var mq = window.matchMedia("(max-width: 900px)");
+  function $(id){ return document.getElementById(id); }
+  function fieldOf(id){ var e = $(id); return e ? e.closest(".field") : null; }
+  function secOf(id){ var e = $(id); return e ? e.closest(".cc-panel-sec") : null; }
+  function icon(paths){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' + paths + "</svg>";
+  }
+  var TABS = [
+    {id:"template", label:"টেমপ্লেট", title:"১ · টেমপ্লেট বেছে নিন",
+     hint:"একটা টেমপ্লেটে চাপ দিলেই ডিজাইনটা উপরের প্রিভিউতে বসে যাবে, তারপর নিজে নিজেই লেখার ধাপে নিয়ে যাবে। আপনার লেখা আর ব্র্যান্ড থেকে যাবে।",
+     icon:icon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')},
+    {id:"text", label:"লেখা", title:"২ · লেখা বসান",
+     hint:"শিরোনাম আর ইভেন্ট/প্রশ্নের লেখা এখানে। লিখতে লিখতেই উপরের প্রিভিউ বদলে যাবে।",
+     icon:icon('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>')},
+    {id:"photo", label:"ছবি", title:"৩ · ছবি অথবা ছবি-ছাড়া",
+     hint:"নিজের ছবি আপলোড করুন, অথবা ছবি না থাকলে No-photo বেছে abstract ব্যাকগ্রাউন্ড নিন — দুটোই এখানে।",
+     icon:icon('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>')},
+    {id:"style", label:"স্টাইল", title:"৪ · রঙ, ফন্ট আর সাইজ",
+     hint:"Colour palette, ফন্ট, কার্ডের সাইজ (4:5 / 1:1 / 16:9 / 9:16) আর ডাউনলোডের মান (4K / 2K) এখানে বদলান।",
+     icon:icon('<path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/>')},
+    {id:"brand", label:"ব্র্যান্ড", title:"৫ · কোন পেজের কার্ড?",
+     hint:"এক চাপে ব্র্যান্ড বদলান — কার্ডের নিচের বার, লোগো, রঙ আর ক্যাপশনে সেই পেজের নাম-handle বসে যাবে।",
+     icon:icon('<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.6"/>')},
+    {id:"finish", label:"শেষ", title:"৬ · ডাউনলোড ও শেয়ার",
+     hint:"নিচের বার থেকে যেকোনো ধাপেই Download / Share / ক্যাপশন করা যায়। এখানে ক্যাপশন বদলানো, আগের কার্ড আর সেভ-এর অপশনও আছে।",
+     icon:icon('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>')}
+  ];
+  var active = "template", built = false, moved = [], editor = null;
+  var panes = {}, tabBtns = {}, searchWrap = null;
+
+  function move(node, pane){
+    if(!node || !pane) return;
+    for(var i = 0; i < moved.length; i++) if(moved[i].node === node) return;
+    moved.push({node:node, parent:node.parentNode, next:node.nextSibling});
+    pane.appendChild(node);
+  }
+  function scrollEditor(){
+    if(!editor) return;
+    var y = editor.getBoundingClientRect().top + window.scrollY - 64;
+    if(Math.abs(window.scrollY - y) > 4){
+      window.scrollTo({top:y, behavior:document.body.classList.contains("cc-kb") ? "auto" : "smooth"});
+    }
+  }
+  function select(id, scroll){
+    active = id;
+    TABS.forEach(function(t){
+      if(panes[t.id]) panes[t.id].hidden = t.id !== id;
+      if(tabBtns[t.id]){
+        tabBtns[t.id].classList.toggle("active", t.id === id);
+        tabBtns[t.id].setAttribute("aria-selected", t.id === id ? "true" : "false");
+      }
+    });
+    if(scroll) scrollEditor();
+  }
+  function syncQuality(){
+    var b = document.querySelector("#ccQualitySeg button.active");
+    var dl = $("ccMiniDl");
+    if(dl) dl.textContent = (b && b.getAttribute("data-ccquality") === "2k" ? "2K" : "4K") + " Download";
+  }
+
+  function build(){
+    if(built) return;
+    var wrap = sec.querySelector(".wrap"), grid = sec.querySelector(".cc-grid");
+    if(!wrap || !grid) return;
+    built = true;
+    editor = document.createElement("div");
+    editor.className = "cc-m-editor"; editor.id = "ccMobileEditor";
+    var sticky = document.createElement("div"); sticky.className = "cc-m-sticky";
+    var preview = document.createElement("div"); preview.className = "cc-m-preview";
+    var tabs = document.createElement("div");
+    tabs.className = "cc-m-tabs"; tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "কার্ড বানানোর ধাপ");
+    var panesWrap = document.createElement("div"); panesWrap.className = "cc-m-panes";
+    TABS.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", t.title);
+      b.innerHTML = t.icon + "<span>" + t.label + "</span>";
+      b.addEventListener("click", function(){ select(t.id, true); });
+      tabs.appendChild(b); tabBtns[t.id] = b;
+      var pane = document.createElement("div");
+      pane.className = "cc-m-pane"; pane.setAttribute("role", "tabpanel");
+      var head = document.createElement("div"); head.className = "cc-m-pane-head";
+      var h = document.createElement("h3"); h.textContent = t.title;
+      var p = document.createElement("p"); p.textContent = t.hint;
+      head.appendChild(h); head.appendChild(p); pane.appendChild(head);
+      panesWrap.appendChild(pane); panes[t.id] = pane;
+    });
+    sticky.appendChild(preview);
+    editor.appendChild(sticky); editor.appendChild(panesWrap);
+    wrap.insertBefore(editor, grid);
+
+    /* Preview pinned at the top, overflow warning under it, tabs below. */
+    move($("ccPreview"), preview);
+    move($("ccOverflowWarn"), sticky);
+    sticky.appendChild(tabs);
+
+    /* ১ Template — the 26 templates, with a search box on top. */
+    move($("ccTemplatesTop"), panes.template);
+    searchWrap = document.createElement("div"); searchWrap.className = "cc-m-search";
+    var sInput = document.createElement("input");
+    sInput.type = "text"; sInput.id = "ccTplSearch";
+    sInput.placeholder = "টেমপ্লেট খুঁজুন — যেমন: আবহাওয়া, কুইজ, অফার";
+    sInput.setAttribute("aria-label", "টেমপ্লেট খুঁজুন");
+    var sCount = document.createElement("span");
+    searchWrap.appendChild(sInput); searchWrap.appendChild(sCount);
+    var tplTop = $("ccTemplatesTop"), tplGrid = $("ccTopTplGrid");
+    if(tplTop && tplGrid) tplTop.insertBefore(searchWrap, tplGrid);
+    function filterTpl(){
+      var q = sInput.value.trim().toLowerCase(), shown = 0, total = 0;
+      var cards = sec.querySelectorAll(".cc-tt-card");
+      cards.forEach(function(c){
+        total++;
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.style.display = hit ? "" : "none";
+        if(hit) shown++;
+      });
+      sCount.textContent = q
+        ? shown + "টি টেমপ্লেট পাওয়া গেছে"
+        : total + "টি টেমপ্লেট — একটায় চাপ দিলেই পরের ধাপে যাবে";
+    }
+    sInput.addEventListener("input", filterTpl);
+    filterTpl();
+
+    /* ২ Text */
+    move(fieldOf("ccStructSelect"), panes.text);
+    move(fieldOf("ccBadge"), panes.text);
+    move(fieldOf("ccHeadline"), panes.text);
+    move($("ccEventsField"), panes.text);
+    move($("ccQuizField"), panes.text);
+    move($("ccSpecialField"), panes.text);
+    move(fieldOf("ccSource"), panes.text);
+    move(secOf("ccLibSearch"), panes.text);
+
+    /* ৩ Photo / no-photo */
+    move(fieldOf("ccBgModeSeg"), panes.photo);
+    move($("ccPhotoTools"), panes.photo);
+    move($("ccAbstractTools"), panes.photo);
+    move($("ccPosterTools"), panes.photo);
+    move($("ccLayoutField"), panes.photo);
+
+    /* ৪ Style */
+    move(fieldOf("ccHeadSize"), panes.style);
+    move(fieldOf("ccFont"), panes.style);
+    move(fieldOf("ccArabicFont"), panes.style);
+    move(secOf("ccAlignSeg"), panes.style);
+    move(fieldOf("ccSafeSeg"), panes.style);
+    move(fieldOf("ccDateSeg"), panes.style);
+    move(fieldOf("ccPalettes"), panes.style);
+    move(fieldOf("ccSwatches"), panes.style);
+    move(fieldOf("ccRatioSeg"), panes.style);
+    move(fieldOf("ccQualitySeg"), panes.style);
+
+    /* ৫ Brand */
+    move(fieldOf("ccBrandSwitch"), panes.brand);
+    move(fieldOf("ccLogoPreview"), panes.brand);
+
+    /* ৬ Finish — download/share/copy, caption, alt text, My Cards,
+       save-as-template, then anything left in the stage (notes). */
+    move(secOf("ccTplName"), panes.finish);
+    var dlBtn = $("ccDlPng");
+    move(dlBtn ? dlBtn.closest(".poster-actions") : null, panes.finish);
+    var capBox = $("ccCaptionBox");
+    move(capBox ? capBox.closest(".cc-outbox") : null, panes.finish);
+    var alt = $("ccAltText");
+    move(alt ? alt.closest(".cc-outbox") : null, panes.finish);
+    var cardsList = $("ccCardsList");
+    move(cardsList ? cardsList.parentNode : null, panes.finish);
+    var saveBtn = $("ccSaveBtn");
+    move(saveBtn ? saveBtn.closest(".poster-actions") : null, panes.finish);
+    var stage = sec.querySelector(".cc-stage");
+    if(stage) Array.prototype.slice.call(stage.children).forEach(function(n){ move(n, panes.finish); });
+
+    /* "Next step" button at the foot of every pane but the last. */
+    TABS.forEach(function(t, i){
+      if(i >= TABS.length - 1) return;
+      var nb = document.createElement("button");
+      nb.type = "button"; nb.className = "btn btn-primary cc-m-next";
+      nb.textContent = "পরের ধাপ: " + TABS[i + 1].label + " →";
+      nb.addEventListener("click", function(){ select(TABS[i + 1].id, true); });
+      panes[t.id].appendChild(nb);
+    });
+
+    document.body.classList.add("cc-m-on");
+    select(active, false);
+    syncQuality();
+  }
+
+  function teardown(){
+    if(!built) return;
+    built = false;
+    if(searchWrap) searchWrap.remove();
+    searchWrap = null;
+    sec.querySelectorAll(".cc-tt-card").forEach(function(c){ c.style.display = ""; });
+    for(var i = moved.length - 1; i >= 0; i--){
+      var m = moved[i];
+      if(m.next && m.next.parentNode === m.parent) m.parent.insertBefore(m.node, m.next);
+      else m.parent.appendChild(m.node);
+    }
+    moved = [];
+    if(editor) editor.remove();
+    editor = null; panes = {}; tabBtns = {};
+    document.body.classList.remove("cc-m-on", "cc-kb");
+  }
+  function apply(){ if(mq.matches) build(); else teardown(); }
+  if(mq.addEventListener) mq.addEventListener("change", apply);
+  else if(mq.addListener) mq.addListener(apply);
+  apply();
+
+  /* Picking a template moves straight to the Text step. */
+  var tplGridEl = $("ccTopTplGrid");
+  if(tplGridEl) tplGridEl.addEventListener("click", function(e){
+    if(!built || e.target.closest("[data-cc-tt-del]")) return;
+    if(e.target.closest("[data-cc-tt-preset],[data-cc-tt-saved]")){
+      setTimeout(function(){ select("text", true); }, 80);
+    }
+  });
+  /* Quality choice is mirrored on the bottom Download button. */
+  var qSeg = $("ccQualitySeg");
+  if(qSeg) qSeg.addEventListener("click", function(){ setTimeout(syncQuality, 30); });
+  syncQuality();
+
+  /* Adding an event/question/row focuses the new field, ready to type. */
+  sec.addEventListener("click", function(e){
+    if(!built) return;
+    var sel = null;
+    if(e.target.closest("#ccAddEvent")) sel = "#ccEventsList textarea[data-cc-part='name']";
+    else if(e.target.closest("#ccAddQuestion")) sel = "#ccQuestionsList textarea[data-cc-qpart='q']";
+    else if(e.target.closest("#ccAddRow")) sel = "#ccSpecialBody .cc-row-block textarea, #ccSpecialBody .cc-row-block input[type=text]";
+    if(!sel) return;
+    setTimeout(function(){
+      var list = sec.querySelectorAll(sel);
+      var last = list[list.length - 1];
+      if(last){ try{ last.focus({preventScroll:true}); }catch(err){ last.focus(); } scrollField(last); }
+    }, 60);
+  });
+
+  /* Keyboard: shrink the preview, hide the bars, and keep the
+     field being edited visible above the keyboard. */
+  function isField(e){
+    return !!e && sec.contains(e) &&
+      (e.tagName === "TEXTAREA" ||
+       (e.tagName === "INPUT" && e.type !== "range" && e.type !== "file" && e.type !== "color"));
+  }
+  function scrollField(el){
+    if(!el || !editor) return;
+    var sticky = editor.querySelector(".cc-m-sticky");
+    var top = (sticky ? sticky.getBoundingClientRect().bottom : 64) + 10;
+    var r = el.getBoundingClientRect();
+    var vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if(r.top < top || r.bottom > vvH - 10){
+      window.scrollBy({top:r.top - top, behavior:"auto"});
+    }
+  }
+  var maxVv = 0;
+  function checkKb(){
+    var vv = window.visualViewport;
+    if(!vv) return;
+    maxVv = Math.max(maxVv, vv.height);
+    var kb = built && isField(document.activeElement) &&
+      vv.height < Math.max(window.innerHeight, maxVv) * 0.8;
+    document.body.classList.toggle("cc-kb", !!kb);
+  }
+  sec.addEventListener("focusin", function(e){
+    if(!built || !isField(e.target)) return;
+    setTimeout(function(){ checkKb(); scrollField(e.target); }, 340);
+  });
+  sec.addEventListener("focusout", function(){
+    setTimeout(function(){
+      if(!isField(document.activeElement)) document.body.classList.remove("cc-kb");
+    }, 140);
+  });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize", function(){
+      checkKb();
+      if(document.body.classList.contains("cc-kb") && isField(document.activeElement)){
+        setTimeout(function(){ scrollField(document.activeElement); }, 60);
+      }
+    });
+  }
 })();
 </script>
 </body>
